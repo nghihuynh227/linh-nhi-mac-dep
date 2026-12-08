@@ -79,6 +79,7 @@ if (screen) {
   const video = screen.querySelector("video");
   const backdrop = document.querySelector(".reel-backdrop");
   const detail = document.querySelector("[data-reel-detail]");
+  const originalClip = document.querySelector("[data-reel-original]");
   const favorite = screen.querySelector("[data-favorite]");
   const purchase = document.querySelector("[data-reel-buy]");
   const reels = [...document.querySelectorAll("[data-reel]")];
@@ -94,6 +95,7 @@ if (screen) {
       video.setAttribute("aria-label", reel.dataset.title);
       video.querySelector("source").src = `/media/${id}.mp4`;
       detail.href = reel.href;
+      if (originalClip) originalClip.href = `https://www.tiktok.com/@linhnhi.2k04/video/${id}`;
       favorite.dataset.favorite = id;
       updateFavorites();
       const template = reel.closest("li").querySelector("template");

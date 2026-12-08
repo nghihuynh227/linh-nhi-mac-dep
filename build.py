@@ -45,6 +45,7 @@ GROUPS = {
     ]),
     "Váy nữ": ("vay-nu", "Váy nữ theo dáng", "Chọn váy nữ theo vòng eo và chiều dài", [
         ("Xem vòng eo trước khi chọn size", "Xác định eo váy ở ngang eo, trên eo hay dưới ngực. So số đo đúng vị trí với bảng của shop và xem phần eo co giãn hay có khóa kéo."),
+        ("Vòng eo nằm giữa hai size thì chọn sao?", "Ví dụ: eo bạn 69 cm, bảng vòng eo người mặc ghi S 65–68 cm và M 69–72 cm. Với váy ôm eo ít co giãn, thử xét M trước rồi đối chiếu thêm ngực và hông. Nếu bảng ghi số đo của váy, hãy hỏi shop cần chừa bao nhiêu để cử động thoải mái. Bạn có thể hỏi: ‘Eo em 69 cm. Bảng ghi số đo người mặc hay của váy? Phần eo có co giãn không ạ?’"),
         ("Ướm chiều dài trước gương", "Dùng thước hoặc một chiếc váy đang có để ướm vị trí gấu. Nếu mẫu có xẻ tà, kiểm tra chiều cao đường xẻ khi ngồi và khi bước."),
         ("Xem chuyển động của vải", "Đoạn quay bước đi hoặc xoay người cho thấy độ rủ và độ bung của váy. Với chất liệu sáng màu, xem thêm thông tin về lót váy."),
     ]),
@@ -56,7 +57,7 @@ GROUPS = {
     "Set đồ nữ": ("set-do-nu", "Set đồ nữ và cách tách set", "Chọn set đồ nữ khi áo và quần cần size khác nhau", [
         ("Kiểm tra cả áo lẫn phần dưới", "So vai và ngực cho phần áo, sau đó so eo và hông cho quần hoặc chân váy. Nếu chỉ được chọn một size, kiểm tra xem shop có bán rời từng món hay không."),
         ("Xác nhận set bao gồm những gì", "Xem ảnh phân loại và tên biến thể trước khi đặt. Phụ kiện trong clip có thể chỉ dùng để phối, nên hãy kiểm tra số món ghi ở lựa chọn mua."),
-        ("Thử tách set với tủ đồ sẵn có", "Chọn một chiếc áo trơn mặc cùng phần dưới và một chiếc quần hoặc váy có sẵn mặc cùng áo của set. Nếu cả hai cách đều hợp, bạn có nhiều dịp để mặc lại."),
+
     ]),
 }
 with open("videos.csv", encoding="utf-8-sig", newline="") as file:
@@ -176,7 +177,8 @@ if featured:
     <div class="reel-screen" id="clip-noi-bat"><div class="media">{video_player(vid)}{favorite_button(vid)}</div></div></div>
     <aside class="reel-aside"><h2 id="video-noi-bat">Chọn một look</h2><ul class="reel-list">{entries}</ul>
     <div class="reel-product" data-reel-buy>{purchase_panel(videos_by_id[vid])}</div>
-    <a class="reel-detail" data-reel-detail href="/{slug}/">Gợi ý phối look này</a></aside>'''
+    <a class="reel-detail" data-reel-detail href="/{slug}/">Gợi ý phối look này</a>
+    <div class="guide-actions"><a class="secondary" data-reel-original href="{CHANNEL}/video/{vid}" target="_blank" rel="noopener noreferrer">Xem clip này trên TikTok</a></div></aside>'''
 count = len(inline_videos)
 category_filters = "".join(
     f'<button type="button" data-feed="{escape(tag)}" aria-pressed="false">{escape(tag)}</button>'
@@ -258,6 +260,12 @@ for tag, (slug, label, headline, tips) in GROUPS.items():
     matching = [item for item in inline_videos.values() if tag in item["Nhóm theo caption"].split(" / ")]
     body = "".join(f'<section><h2>{title}</h2><p>{detail}</p></section>' for title, detail in tips)
     related_videos = f'<section class="wrap section"><h2>Video {tag.lower()}</h2>{cards(matching, defer_posters=True)}</section>' if matching else ""
+    if slug == "set-do-nu":
+        body = """<section><h2>Thử một set theo 3 cách</h2><ol>
+<li><strong>Mặc nguyên set:</strong> Thử với giày trơn và túi nhỏ khi muốn lên đồ nhanh.</li>
+<li><strong>Giữ áo, đổi phần dưới:</strong> Phối cùng quần jeans cạp cao có sẵn; nếu áo đủ dài, thử sơ vin nhẹ phía trước.</li>
+<li><strong>Giữ phần dưới, đổi áo:</strong> Phối quần hoặc chân váy với áo thun trơn. Nếu phần dưới có họa tiết, thử áo cùng một màu trong họa tiết.</li>
+</ol><p>Đây là gợi ý để thử với tủ đồ của bạn, không phải danh sách món trong clip.</p></section>""" + body
     description = f"{headline}. Tham khảo các điểm cần kiểm tra trước khi mua."
     if matching:
         description += f" Xem video {tag.lower()} của Linh Nhi."
