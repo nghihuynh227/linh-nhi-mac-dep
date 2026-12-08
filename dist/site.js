@@ -74,38 +74,6 @@ if (library) {
   apply();
 }
 
-const screen = document.querySelector(".reel-screen");
-if (screen) {
-  const video = screen.querySelector("video");
-  const backdrop = document.querySelector(".reel-backdrop");
-  const detail = document.querySelector("[data-reel-detail]");
-  const originalClip = document.querySelector("[data-reel-original]");
-  const favorite = screen.querySelector("[data-favorite]");
-  const purchase = document.querySelector("[data-reel-buy]");
-  const reels = [...document.querySelectorAll("[data-reel]")];
-  for (const reel of reels) reel.addEventListener("click", event => {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const id = reel.dataset.reel;
-    if (!/^\d{19}$/.test(id)) return;
-    event.preventDefault();
-    if (reel.getAttribute("aria-current") !== "true") {
-      video.pause();
-      for (const other of reels) other.setAttribute("aria-current", String(reel === other));
-      video.poster = backdrop.src = `/media/${id}.jpg`;
-      video.setAttribute("aria-label", reel.dataset.title);
-      video.querySelector("source").src = `/media/${id}.mp4`;
-      detail.href = reel.href;
-      if (originalClip) originalClip.href = `https://www.tiktok.com/@linhnhi.2k04/video/${id}`;
-      favorite.dataset.favorite = id;
-      updateFavorites();
-      const template = reel.closest("li").querySelector("template");
-      purchase.replaceChildren(template.content.cloneNode(true));
-      video.load();
-    }
-    video.play().catch(() => { /* Native controls remain available. */ });
-  });
-}
-
 const fitForm = document.querySelector("[data-fit]");
 if (fitForm) {
   fitForm.hidden = false;
@@ -132,3 +100,4 @@ if (fitForm) {
       : `Áo của shop ${delta > 0 ? "rộng" : "hẹp"} hơn ${pretty} cm khi đặt phẳng. Kiểm tra thêm vai, vạt và độ co giãn trước khi chọn.`;
   });
 }
+

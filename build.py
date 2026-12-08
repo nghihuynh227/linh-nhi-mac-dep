@@ -84,7 +84,7 @@ inline_videos = {
 }
 
 def nav(path):
-    links = ['<a href="/#video">Video</a>'] if inline_videos else []
+    links = ['<a href="/#video">Lookbook</a>'] if inline_videos else []
     for tag, (slug, *_rest) in GROUPS.items():
         current = ' aria-current="page"' if f'/{slug}/' == path else ''
         links.append(f'<a href="/{slug}/"{current}>{tag}</a>')
@@ -99,10 +99,10 @@ def shell(path, title, desc, main, poster=None):
 <link rel="canonical" href="{canonical}"><meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN"><meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}">{share_image}
-<meta name="theme-color" content="#140f15"><link rel="icon" href="/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#faf7f2"><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v={STYLE_REV}"><script src="/site.js?v={SCRIPT_REV}" defer></script></head>
 <body><a class="skip" href="#noi-dung">Đến nội dung</a>
-<header class="top"><div class="wrap bar"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">L</span><span>Linh Nhi <i>Mặc Đẹp</i></span></a>
+<header class="top"><div class="wrap bar"><a class="brand" href="/"><span class="wordmark">Linh Nhi<span aria-hidden="true">.</span></span><span class="brand-sub">Mặc Đẹp</span></a>
 <nav aria-label="Danh mục">{nav(path)}</nav><a class="saved-link" href="/?da-luu=1#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg><span>Đã lưu</span></a></div></header>
 <main id="noi-dung">{main}</main>
 <footer class="footer"><div class="wrap foot"><div><a class="brand" href="/">Linh Nhi <i>Mặc Đẹp</i></a><p>Video phối đồ và mẹo chọn size.</p></div>
@@ -161,24 +161,11 @@ tiles = "".join(
 )
 featured = [(vid, *FEATURED[vid]) for vid in FEATURED if vid in inline_videos]
 reel_labels = {"7691706191306607880": "Váy chấm bi", "7691647235691498760": "Áo thun đen", "7687581792450170133": "Gợi ý phối đồ"}
-reels = ""
-if featured:
-    vid, slug, title, tip, category = featured[0]
-    entries = "".join(
-        f'''<li><a href="/{slug}/" class="reel-option" data-reel="{vid}" data-title="{escape(title)}"
-        data-tag="{escape(inline_videos[vid]["Nhóm theo caption"])}" data-tip="{escape(tip)}" aria-current="{'true' if n==0 else 'false'}">
-        <img src="/media/{vid}.jpg" width="52" height="64" alt="">
-        <span><small>{escape(inline_videos[vid]["Nhóm theo caption"])}</small><strong>{escape(reel_labels.get(vid, title))}</strong></span>
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.7v10.6L13.3 8Z" fill="currentColor"/></svg></a>
-        <template data-buy-for="{vid}">{purchase_panel(videos_by_id[vid])}</template></li>'''
-        for n, (vid, slug, title, tip, category) in enumerate(featured)
-    )
-    reels = f'''<div class="reel-stage"><img class="reel-backdrop" src="/media/{vid}.jpg" alt="" aria-hidden="true">
-    <div class="reel-screen" id="clip-noi-bat"><div class="media">{video_player(vid)}{favorite_button(vid)}</div></div></div>
-    <aside class="reel-aside"><h2 id="video-noi-bat">Chọn một look</h2><ul class="reel-list">{entries}</ul>
-    <div class="reel-product" data-reel-buy>{purchase_panel(videos_by_id[vid])}</div>
-    <a class="reel-detail" data-reel-detail href="/{slug}/">Gợi ý phối look này</a>
-    <div class="guide-actions"><a class="secondary" data-reel-original href="{CHANNEL}/video/{vid}" target="_blank" rel="noopener noreferrer">Xem clip này trên TikTok</a></div></aside>'''
+spotlights = "".join(
+    f'<article class="spot"><div class="media">{video_player(vid, lazy=True)}{favorite_button(vid)}</div>'
+    f'<a class="spot-title" href="/{slug}/">{escape(reel_labels[vid])}<span aria-hidden="true">↗</span></a></article>'
+    for vid, slug, title, tip, category in featured
+)
 count = len(inline_videos)
 category_filters = "".join(
     f'<button type="button" data-feed="{escape(tag)}" aria-pressed="false">{escape(tag)}</button>'
@@ -230,10 +217,12 @@ write(CAMPAIGN_PATH, "Mặc đẹp không đoán size | Linh Nhi Mặc Đẹp",
 <section class="wrap campaign-grid" aria-label="Ba clip phối đồ nữ">{campaign_html}</section>''', poster=CAMPAIGN[0][-1])
 write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
       "Xem video phối đồ của Linh Nhi ngay trên web. Tìm cảm hứng mặc đẹp và mẹo chọn size áo thun, áo nữ, váy, áo khoác và set đồ.",
-      f'''<section class="wrap discovery"><div class="discovery-intro"><p class="eyebrow"><span class="now-dot"></span> Video phối đồ cùng Linh Nhi</p>
-<h1>Thử một look <i>mới.</i></h1><p class="lede">Xem đồ lên dáng trong clip. Lưu lại look hợp với bạn.</p><div class="guide-actions">{tiktok_link(CHANNEL, "Xem thêm outfit trên TikTok")}
-<a class="secondary" href="{CAMPAIGN_PATH}">Xem mẹo chọn size và phối đồ</a></div></div>
-<div class="reel-layout">{reels}</div></section>
+      f'''<section class="cover wrap" aria-labelledby="cover-title"><div class="cover-copy">
+<p class="kicker">Lookbook của Linh Nhi</p><h1 id="cover-title">Nhật ký<br><i>mặc đẹp.</i></h1>
+<p class="cover-desc">Cùng Nhi thử đồ, ngắm từng phom váy và lưu lại những cách phối bạn muốn mặc.</p>
+<div class="cover-actions"><a class="primary" href="#video-noi-bat">Xem lookbook <span aria-hidden="true">↓</span></a><a class="text-link" href="{CHANNEL}" target="_blank" rel="noopener">TikTok của Nhi ↗</a></div></div>
+<figure class="cover-photo"><img src="/media/linh-nhi-cover.webp" fetchpriority="high" alt="Linh Nhi mặc váy kem đính hoa nổi" width="720" height="1280"><figcaption>Váy hoa nổi</figcaption></figure></section>
+<section class="wrap edit section" id="video-noi-bat"><div class="section-head"><div><p class="eyebrow">Video phối đồ</p><h2>Look Nhi chọn</h2></div><a class="text-link" href="#video">Tất cả video ↓</a></div><div class="spot-grid">{spotlights}</div></section>
 {campaign_teaser}
 {video_section}
 <section class="category-band" aria-labelledby="danh-muc"><div class="wrap section"><div class="section-head"><div><p class="eyebrow">Cẩm nang</p><h2 id="danh-muc">Chọn đồ vừa vặn</h2></div></div><div class="tiles">{tiles}</div></div></section>''')
@@ -315,3 +304,4 @@ guide_image = f"<image:image><image:loc>{xml_escape(BASE + '/media/cach-do-ngang
     f"<url><loc>{xml_escape(BASE + url)}</loc>{video_entries.get(url, '')}{guide_image if url == '/ao-thun/' else ''}</url>" for url in urls
 ) + "</urlset>", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+
