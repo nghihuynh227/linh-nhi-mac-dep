@@ -4,6 +4,7 @@ from html import escape
 from os import environ
 from pathlib import Path
 from urllib.parse import urlparse
+from xml.sax.saxutils import escape as xml_escape
 import hashlib
 
 BASE = (environ.get("RENDER_EXTERNAL_URL") or "https://linh-nhi-mac-dep.onrender.com").rstrip("/")
@@ -115,7 +116,7 @@ def purchase_button(item):
     assert link.scheme == "https" and link.hostname and link.hostname.endswith(".tiktok.com")
     return f'<a class="primary" href="{escape(url)}" rel="sponsored noopener" target="_blank">Xem sản phẩm trên TikTok Shop</a><p class="affiliate-note">Linh Nhi có thể nhận hoa hồng khi bạn mua qua liên kết này.</p>'
 
-def cards(items):
+def cards(items, defer_posters=False):
     result = []
     for item in items:
         vid = video_id(item)
@@ -125,7 +126,7 @@ def cards(items):
             title = f'<a href="/{slug}/">{escape(name)}</a>'
         else:
             title = escape(item["Nhóm theo caption"])
-        result.append(f"""<li class="card" data-clip="{vid}" data-categories="{escape(item["Nhóm theo caption"])}"><div class="media">{video_player(vid)}{favorite_button(vid)}</div>
+        result.append(f"""<li class="card" data-clip="{vid}" data-categories="{escape(item["Nhóm theo caption"])}"><div class="media">{video_player(vid, lazy=defer_posters)}{favorite_button(vid)}</div>
 <div class="card-heading"><p class="eyebrow">{escape(item["Nhóm theo caption"])}</p><h3>{title}</h3>{purchase_button(item)}</div></li>""")
     return '<ul class="cards">' + "".join(result) + "</ul>"
 
@@ -133,13 +134,14 @@ def purchase_panel(item):
     button = purchase_button(item)
     return button if button else '<p class="product-pending">Chưa có link mua được xác minh cho look này.</p>'
 
-def video_player(vid):
+def video_player(vid, lazy=False):
     item = inline_videos[vid]
     featured = FEATURED.get(vid)
     name = featured[1] if featured else item["Nhóm theo caption"]
     poster = f' poster="/media/{vid}.jpg"' if (OUT / "media" / f"{vid}.jpg").is_file() else ""
     preload = "none" if poster else "metadata"
-    return f"""<video class="inline-video" aria-label="{escape(name)}" controls playsinline preload="{preload}"{poster}>
+    lazy_attr = ' loading="lazy"' if lazy else ''
+    return f"""<video class="inline-video" aria-label="{escape(name)}" controls playsinline preload="{preload}"{poster}{lazy_attr}>
 <source src="/media/{vid}.mp4" type="video/mp4">
 Trình duyệt hiện tại không hỗ trợ phát video MP4.</video>"""
 
@@ -204,10 +206,16 @@ campaign_teaser = f'''<aside class="wrap campaign-teaser" aria-labelledby="serie
 <p>Ba mẹo chọn váy, áo thun và set đồ trước khi mua.</p></div>
 <a class="secondary" href="{CAMPAIGN_PATH}">Khám phá series</a></aside>'''
 campaign_jumps = "".join(f'<a class="secondary" href="#{key}">{label}</a>' for key,label,*_ in CAMPAIGN)
+campaign_guides = {
+    "vay": ("/vay-nu/", "Cách đo eo và chọn chiều dài váy"),
+    "ao-thun": ("/ao-thun/#ngang-nguc-50-cm", "Ngang ngực áo 50 cm nghĩa là gì?"),
+    "set-do": ("/set-do-nu/", "Xem 3 cách phối set đồ"),
+}
 campaign_html = "".join(
     f'''<article class="campaign-card" id="{key}"><div class="media">{video_player(vid)}{favorite_button(vid)}</div>
     <div class="campaign-card-copy"><p class="eyebrow">{label}</p><h2>{title}</h2><p>{body}</p>
-    {tiktok_link(CHANNEL + "/video/" + vid, "Xem clip gốc trên TikTok")}</div></article>'''
+    <div class="guide-actions">{tiktok_link(CHANNEL + "/video/" + vid, "Xem clip gốc trên TikTok")}
+    <a class="secondary" href="{campaign_guides[key][0]}">{campaign_guides[key][1]}</a></div></div></article>'''
     for key,label,title,body,vid in CAMPAIGN
 )
 write(CAMPAIGN_PATH, "Mặc đẹp không đoán size | Linh Nhi Mặc Đẹp",
@@ -221,7 +229,8 @@ write(CAMPAIGN_PATH, "Mặc đẹp không đoán size | Linh Nhi Mặc Đẹp",
 write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
       "Xem video phối đồ của Linh Nhi ngay trên web. Tìm cảm hứng mặc đẹp và mẹo chọn size áo thun, áo nữ, váy, áo khoác và set đồ.",
       f'''<section class="wrap discovery"><div class="discovery-intro"><p class="eyebrow"><span class="now-dot"></span> Video phối đồ cùng Linh Nhi</p>
-<h1>Thử một look <i>mới.</i></h1><p class="lede">Xem đồ lên dáng trong clip. Lưu lại look hợp với bạn.</p><a class="secondary" href="{CAMPAIGN_PATH}">Xem mẹo chọn size và phối đồ</a></div>
+<h1>Thử một look <i>mới.</i></h1><p class="lede">Xem đồ lên dáng trong clip. Lưu lại look hợp với bạn.</p><div class="guide-actions">{tiktok_link(CHANNEL, "Xem thêm outfit trên TikTok")}
+<a class="secondary" href="{CAMPAIGN_PATH}">Xem mẹo chọn size và phối đồ</a></div></div>
 <div class="reel-layout">{reels}</div></section>
 {campaign_teaser}
 {video_section}
@@ -231,6 +240,12 @@ GUIDE_SEO = {
  "vay-nu": ("Cách chọn size váy nữ khi mua online", "Kiểm tra vòng eo, chiều dài và độ rủ trước khi chọn váy đi tiệc. Xem clip váy chấm bi của Linh Nhi để hình dung phom.", CAMPAIGN[0]),
  "set-do-nu": ("Cách phối set đồ nữ thành 3 kiểu mặc", "Mặc nguyên bộ hoặc tách phần trên và phần dưới để phối với đồ có sẵn. Xem clip phối đồ của Linh Nhi.", CAMPAIGN[2]),
 }
+flat_width_answer = """<section id="ngang-nguc-50-cm" class="fit-box">
+<h2>Ngang ngực áo 50 cm là vòng ngực bao nhiêu?</h2>
+<p>Nếu shop đo ngang áo đặt phẳng từ nách này sang nách kia, 50 cm tương đương khoảng 100 cm <strong>quanh thân áo</strong>. Đó không phải số đo cơ thể và không tự suy ra size M hay L.</p>
+<p>Trải chiếc áo đang mặc vừa, vuốt phẳng mà không kéo giãn rồi đo cùng vị trí. Nếu áo bạn ngang 48,5 cm và áo shop ngang 50 cm, áo shop rộng hơn 1,5 cm khi đặt phẳng.</p>
+<p>Nếu shop ghi không rõ, hỏi: “50 cm là ngang áo đặt phẳng hay số đo người mặc? Áo dài bao nhiêu cm?” Không nhập số đo cơ thể vào công cụ so áo bên dưới. Hai áo cùng chiều ngang vẫn có thể mặc khác do độ co giãn và phom.</p>
+</section>"""
 fit_tool = """<section class="fit-box"><h2>So ngang áo trước khi mua</h2>
 <p>Đặt áo phẳng, đo từ nách này sang nách kia. Cả hai số nhập phải là <strong>ngang áo</strong>, không phải vòng ngực cơ thể.</p>
 <form data-fit hidden>
@@ -242,7 +257,7 @@ fit_tool = """<section class="fit-box"><h2>So ngang áo trước khi mua</h2>
 for tag, (slug, label, headline, tips) in GROUPS.items():
     matching = [item for item in inline_videos.values() if tag in item["Nhóm theo caption"].split(" / ")]
     body = "".join(f'<section><h2>{title}</h2><p>{detail}</p></section>' for title, detail in tips)
-    related_videos = f'<section class="wrap section"><h2>Video {tag.lower()}</h2>{cards(matching)}</section>' if matching else ""
+    related_videos = f'<section class="wrap section"><h2>Video {tag.lower()}</h2>{cards(matching, defer_posters=True)}</section>' if matching else ""
     description = f"{headline}. Tham khảo các điểm cần kiểm tra trước khi mua."
     if matching:
         description += f" Xem video {tag.lower()} của Linh Nhi."
@@ -257,16 +272,31 @@ for tag, (slug, label, headline, tips) in GROUPS.items():
 <a class="secondary" href="{CAMPAIGN_PATH}#{key}">Xem trên web</a></div></aside>'''
     write(f"/{slug}/", f"{headline} | Linh Nhi Mặc Đẹp", description,
           f"""<article class="wrap guide"><a class="back" href="/">Trang chủ</a><p class="eyebrow">{tag}</p><h1>{headline}</h1><div class="tips">{body}</div>
-{fit_tool if slug=="ao-thun" else ""}{further}</article>{related_videos}""",poster=poster)
+{flat_width_answer + fit_tool if slug=="ao-thun" else ""}{further}</article>{related_videos}""",poster=poster)
 
+video_entries = {}
 for vid, (slug, title, tip, category) in FEATURED.items():
+    poster = vid if vid in inline_videos and (OUT / "media" / f"{vid}.jpg").is_file() else None
     player = f'<div class="watch-video"><div class="media">{video_player(vid)}{favorite_button(vid)}</div></div>' if vid in inline_videos else '<p class="empty">Video chưa thể phát trên trang này.</p>'
     write(f"/{slug}/", f"{title} | Linh Nhi Mặc Đẹp", f"{title}. {tip}",
           f"""<article class="wrap watch"><a class="back" href="/#video-noi-bat">Video nổi bật</a>
 <div class="watch-layout">{player}<div class="watch-copy"><p class="eyebrow">Video phối đồ</p><h1>{escape(title)}</h1>
+<div class="guide-actions">{tiktok_link(CHANNEL + "/video/" + vid, "Xem clip gốc trên TikTok")}</div>
 {purchase_panel(videos_by_id[vid])}<section class="watch-tip"><h2>Gợi ý khi xem</h2><p>{tip}</p>
 <a class="secondary" href="/{category}/">Xem hướng dẫn phối đồ</a></section>
-<p class="credit">Nguồn video: @linhnhi.2k04</p><a class="secondary" href="{CAMPAIGN_PATH}">Xem series Mặc đẹp không đoán size</a></div></div></article>""")
+<p class="credit">Nguồn video: @linhnhi.2k04</p><a class="secondary" href="{CAMPAIGN_PATH}">Xem series Mặc đẹp không đoán size</a></div></div></article>""", poster=poster)
+    if poster:
+        fields = {
+            "thumbnail_loc": f"{BASE}/media/{vid}.jpg",
+            "title": title,
+            "description": tip,
+            "content_loc": f"{BASE}/media/{vid}.mp4",
+        }
+        video_entries[f"/{slug}/"] = "<video:video>" + "".join(
+            f"<video:{key}>{xml_escape(value)}</video:{key}>" for key, value in fields.items()
+        ) + "</video:video>"
 urls = ["/", CAMPAIGN_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in FEATURED.values())]
-(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}{url}</loc></url>" for url in urls) + "</urlset>", encoding="utf-8")
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">' + "".join(
+    f"<url><loc>{xml_escape(BASE + url)}</loc>{video_entries.get(url, '')}</url>" for url in urls
+) + "</urlset>", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
