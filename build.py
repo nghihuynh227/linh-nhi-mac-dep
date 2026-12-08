@@ -155,15 +155,15 @@ def write(path, title, desc, content, poster=None):
     target.write_text(shell(path, title, desc, content, poster), encoding="utf-8")
 
 tiles = "".join(
-    f'<a class="tile" href="/{slug}/"><span class="tile-mark" aria-hidden="true">{icon}</span>'
+    f'<a class="tile" href="/{slug}/">'
     f'<strong>{tag}</strong><span>{label}</span></a>'
-    for (tag, (slug, label, *_rest)), icon in zip(GROUPS.items(), ("✦", "◈", "❀", "◇", "✳"))
+    for tag, (slug, label, *_rest) in GROUPS.items()
 )
 featured = [(vid, *FEATURED[vid]) for vid in FEATURED if vid in inline_videos]
 reel_labels = {"7691706191306607880": "Váy chấm bi", "7691647235691498760": "Áo thun đen", "7687581792450170133": "Gợi ý phối đồ"}
 spotlights = "".join(
     f'<article class="spot"><div class="media">{video_player(vid, lazy=True)}{favorite_button(vid)}</div>'
-    f'<a class="spot-title" href="/{slug}/">{escape(reel_labels[vid])}<span aria-hidden="true">↗</span></a></article>'
+    f'<a class="spot-title" href="/{slug}/">{escape(reel_labels[vid])}<span class="arrow-icon" aria-hidden="true"></span></a></article>'
     for vid, slug, title, tip, category in featured
 )
 count = len(inline_videos)
@@ -220,11 +220,11 @@ write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
       f'''<section class="studio" aria-labelledby="studio-title">
 <div class="studio-inner"><h1 id="studio-title">Linh <em>Nhi</em></h1>
 <div class="prints">
-<a class="print print-left" href="/video-vay-nu/"><img src="/media/7691706191306607880.jpg" alt="" width="360" height="640"><span>Váy chấm bi <b aria-hidden="true">▶</b></span></a>
+<a class="print print-left" href="/video-vay-nu/"><img src="/media/7691706191306607880.jpg" alt="" width="360" height="640"><span>Váy chấm bi <b class="play-icon" aria-hidden="true"></b></span></a>
 <figure class="print print-main"><img src="/media/linh-nhi-cover.webp" alt="Linh Nhi trong chiếc váy kem đính hoa nổi" width="720" height="1280" fetchpriority="high"><figcaption>Váy hoa nổi</figcaption></figure>
-<a class="print print-right" href="/video-ao-thun/"><img src="/media/7691647235691498760.jpg" alt="" width="360" height="640"><span>Áo thun đen <b aria-hidden="true">▶</b></span></a>
-</div></div><div class="studio-foot"><p>Nhật ký <i>phối đồ.</i></p><div><a class="studio-play" href="#video-noi-bat"><b aria-hidden="true">▶</b> Xem lookbook</a><a class="studio-social" href="{CHANNEL}" target="_blank" rel="noopener">TikTok của Nhi ↗</a></div></div></section>
-<section class="wrap edit section" id="video-noi-bat"><div class="section-head"><div><p class="eyebrow">Video phối đồ</p><h2>Look Nhi chọn</h2></div><a class="text-link" href="#video">Tất cả video ↓</a></div><div class="spot-grid">{spotlights}</div></section>
+<a class="print print-right" href="/video-ao-thun/"><img src="/media/7691647235691498760.jpg" alt="" width="360" height="640"><span>Áo thun đen <b class="play-icon" aria-hidden="true"></b></span></a>
+</div></div><div class="studio-foot"><p>Nhật ký <i>phối đồ.</i></p><div><a class="studio-play" href="#video-noi-bat"><b class="play-icon" aria-hidden="true"></b> Xem lookbook</a><a class="studio-social" href="{CHANNEL}" target="_blank" rel="noopener">TikTok của Nhi <span class="arrow-icon" aria-hidden="true"></span></a></div></div></section>
+<section class="wrap edit section" id="video-noi-bat"><div class="section-head"><div><p class="eyebrow">Video phối đồ</p><h2>Look Nhi chọn</h2></div><a class="text-link" href="#video">Tất cả video</a></div><div class="spot-grid">{spotlights}</div></section>
 {campaign_teaser}
 {video_section}
 <section class="category-band" aria-labelledby="danh-muc"><div class="wrap section"><div class="section-head"><div><p class="eyebrow">Cẩm nang</p><h2 id="danh-muc">Chọn đồ vừa vặn</h2></div></div><div class="tiles">{tiles}</div></div></section>''')
