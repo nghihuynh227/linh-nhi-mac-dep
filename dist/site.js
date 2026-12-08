@@ -103,3 +103,30 @@ if (screen) {
     video.play().catch(() => { /* Native controls remain available. */ });
   });
 }
+
+const fitForm = document.querySelector("[data-fit]");
+if (fitForm) {
+  fitForm.hidden = false;
+  const result = fitForm.querySelector("[data-fit-result]");
+  const parseCm = (s) => {
+    const v = s.trim().replace(",", ".");
+    if (!/^\d{1,3}(?:\.\d{1,2})?$/.test(v)) return null;
+    const n = Number(v);
+    return n >= 20 && n <= 120 ? n : null;
+  };
+  const fmt = new Intl.NumberFormat("vi-VN", {maximumFractionDigits: 2});
+  fitForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const original = parseCm(fitForm.elements.current.value);
+    const proposed = parseCm(fitForm.elements.listed.value);
+    if (original === null || proposed === null) {
+      result.textContent = "Nhập ngang áo từ 20 đến 120 cm. Ví dụ: 48 hoặc 48,5.";
+      return;
+    }
+    const delta = Math.round((proposed - original) * 100) / 100;
+    const pretty = fmt.format(Math.abs(delta));
+    result.textContent = delta === 0
+      ? "Hai áo có cùng ngang ngực khi đặt phẳng. Kiểm tra thêm vai, vạt và độ co giãn."
+      : `Áo của shop ${delta > 0 ? "rộng" : "hẹp"} hơn ${pretty} cm khi đặt phẳng. Kiểm tra thêm vai, vạt và độ co giãn trước khi chọn.`;
+  });
+}

@@ -88,14 +88,15 @@ def nav(path):
         links.append(f'<a href="/{slug}/"{current}>{tag}</a>')
     return "".join(links)
 
-def shell(path, title, desc, main):
+def shell(path, title, desc, main, poster=None):
     canonical = BASE + path
+    share_image = f'<meta property="og:image" content="{BASE}/media/{poster}.jpg"><meta property="og:image:alt" content="{escape(title)}"><meta name="twitter:card" content="summary_large_image">' if poster else ''
     return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{canonical}"><meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN"><meta property="og:title" content="{escape(title)}">
-<meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}">
+<meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}">{share_image}
 <meta name="theme-color" content="#140f15"><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v={STYLE_REV}"><script src="/site.js?v={SCRIPT_REV}" defer></script></head>
 <body><a class="skip" href="#noi-dung">Đến nội dung</a>
@@ -145,10 +146,10 @@ Trình duyệt hiện tại không hỗ trợ phát video MP4.</video>"""
 def favorite_button(vid):
     return f"""<button type="button" class="favorite" aria-label="Yêu thích video" aria-pressed="false" data-favorite="{vid}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></button>"""
 
-def write(path, title, desc, content):
+def write(path, title, desc, content, poster=None):
     target = OUT / path.lstrip("/") / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(shell(path, title, desc, content), encoding="utf-8")
+    target.write_text(shell(path, title, desc, content, poster), encoding="utf-8")
 
 tiles = "".join(
     f'<a class="tile" href="/{slug}/"><span class="tile-mark" aria-hidden="true">{icon}</span>'
@@ -216,15 +217,28 @@ write(CAMPAIGN_PATH, "Mặc đẹp không đoán size | Linh Nhi Mặc Đẹp",
 <p class="lede">Một mẹo dễ nhớ cho mỗi clip, để lần tới mua váy, áo thun hay set đồ, bạn biết mình cần nhìn gì trước.</p>
 {tiktok_link(CHANNEL, "Mở kênh @linhnhi.2k04")}
 <nav class="campaign-jumps" aria-label="Chọn chủ đề">{campaign_jumps}</nav></section>
-<section class="wrap campaign-grid" aria-label="Ba clip phối đồ nữ">{campaign_html}</section>''')
+<section class="wrap campaign-grid" aria-label="Ba clip phối đồ nữ">{campaign_html}</section>''', poster=CAMPAIGN[0][-1])
 write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
       "Xem video phối đồ của Linh Nhi ngay trên web. Tìm cảm hứng mặc đẹp và mẹo chọn size áo thun, áo nữ, váy, áo khoác và set đồ.",
       f'''<section class="wrap discovery"><div class="discovery-intro"><p class="eyebrow"><span class="now-dot"></span> Video phối đồ cùng Linh Nhi</p>
-<h1>Thử một look <i>mới.</i></h1><p class="lede">Xem đồ lên dáng trong clip. Lưu lại look hợp với bạn.</p></div>
+<h1>Thử một look <i>mới.</i></h1><p class="lede">Xem đồ lên dáng trong clip. Lưu lại look hợp với bạn.</p><a class="secondary" href="{CAMPAIGN_PATH}">Xem mẹo chọn size và phối đồ</a></div>
 <div class="reel-layout">{reels}</div></section>
 {campaign_teaser}
 {video_section}
 <section class="category-band" aria-labelledby="danh-muc"><div class="wrap section"><div class="section-head"><div><p class="eyebrow">Cẩm nang</p><h2 id="danh-muc">Chọn đồ vừa vặn</h2></div></div><div class="tiles">{tiles}</div></div></section>''')
+GUIDE_SEO = {
+ "ao-thun": ("Cách chọn size áo thun nữ online", "So ngang ngực và chiều dài với chiếc áo đang mặc vừa. Có công cụ tính chênh lệch ngang áo theo cm và clip xem phom.", CAMPAIGN[1]),
+ "vay-nu": ("Cách chọn size váy nữ khi mua online", "Kiểm tra vòng eo, chiều dài và độ rủ trước khi chọn váy đi tiệc. Xem clip váy chấm bi của Linh Nhi để hình dung phom.", CAMPAIGN[0]),
+ "set-do-nu": ("Cách phối set đồ nữ thành 3 kiểu mặc", "Mặc nguyên bộ hoặc tách phần trên và phần dưới để phối với đồ có sẵn. Xem clip phối đồ của Linh Nhi.", CAMPAIGN[2]),
+}
+fit_tool = """<section class="fit-box"><h2>So ngang áo trước khi mua</h2>
+<p>Đặt áo phẳng, đo từ nách này sang nách kia. Cả hai số nhập phải là <strong>ngang áo</strong>, không phải vòng ngực cơ thể.</p>
+<form data-fit hidden>
+<div class="fit-fields">
+<label>Ngang áo đang mặc vừa (cm)<input name="current" inputmode="decimal" placeholder="Ví dụ: 48" required></label>
+<label>Ngang áo shop công bố (cm)<input name="listed" inputmode="decimal" placeholder="Ví dụ: 52" required></label>
+</div><button class="primary" type="submit">So kích thước</button><p data-fit-result role="status" aria-live="polite"></p>
+</form></section>"""
 for tag, (slug, label, headline, tips) in GROUPS.items():
     matching = [item for item in inline_videos.values() if tag in item["Nhóm theo caption"].split(" / ")]
     body = "".join(f'<section><h2>{title}</h2><p>{detail}</p></section>' for title, detail in tips)
@@ -232,9 +246,18 @@ for tag, (slug, label, headline, tips) in GROUPS.items():
     description = f"{headline}. Tham khảo các điểm cần kiểm tra trước khi mua."
     if matching:
         description += f" Xem video {tag.lower()} của Linh Nhi."
+    seo = GUIDE_SEO.get(slug)
+    further = ""
+    poster = None
+    if seo:
+        headline, description, (key, label, _, _, poster) = seo
+        further = f'''<aside class="campaign-teaser guide-next" aria-label="Xem thêm trên TikTok">
+<div><p class="eyebrow">Xem phom qua clip</p><h2>{label} của Linh Nhi</h2></div>
+<div class="guide-actions">{tiktok_link(CHANNEL + "/video/" + poster, "Xem clip gốc trên TikTok")}
+<a class="secondary" href="{CAMPAIGN_PATH}#{key}">Xem trên web</a></div></aside>'''
     write(f"/{slug}/", f"{headline} | Linh Nhi Mặc Đẹp", description,
-          f"""<article class="wrap guide"><a class="back" href="/">Trang chủ</a><p class="eyebrow">{tag}</p><h1>{headline}</h1><div class="tips">{body}</div></article>
-{related_videos}""")
+          f"""<article class="wrap guide"><a class="back" href="/">Trang chủ</a><p class="eyebrow">{tag}</p><h1>{headline}</h1><div class="tips">{body}</div>
+{fit_tool if slug=="ao-thun" else ""}{further}</article>{related_videos}""",poster=poster)
 
 for vid, (slug, title, tip, category) in FEATURED.items():
     player = f'<div class="watch-video"><div class="media">{video_player(vid)}{favorite_button(vid)}</div></div>' if vid in inline_videos else '<p class="empty">Video chưa thể phát trên trang này.</p>'

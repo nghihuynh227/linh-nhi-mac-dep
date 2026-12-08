@@ -166,3 +166,16 @@ h1 i{font-style:normal;color:#ff7194}
 .campaign-card-copy .primary{white-space:normal;text-align:center}
 @media(max-width:740px){.campaign-grid{grid-template-columns:1fr}.campaign-card .media{min-width:0}.campaign-card{display:grid;grid-template-columns:minmax(125px,.8fr) minmax(0,1.2fr)}}
 @media(max-width:415px){.campaign-jumps .secondary{padding-inline:.62rem}.campaign-card-copy{padding:.7rem}.campaign-card-copy .primary{padding-inline:.55rem}}
+
+.discovery-intro .secondary{margin:0 0 1rem}
+.fit-box{margin:1.4rem 0;padding:1.2rem 1.35rem;border:1px solid #594054;border-radius:.9rem;background:#271d28;color:var(--ink)}
+.fit-box h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:0;line-height:1.2}
+.fit-box p{color:var(--muted);margin:.65rem 0}
+.fit-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0 0 .9rem}
+.fit-fields label{min-width:0;display:grid;gap:.35rem;font-weight:700}
+.fit-fields input{font:inherit;min-width:0;width:100%;padding:.68rem .75rem;background:#1b141b;border:1px solid #8c6a82;border-radius:.55rem;color:var(--ink)}
+.fit-box button{cursor:pointer}
+.fit-box [data-fit-result]{color:#ffd8e3;margin:.65rem 0 0}
+.guide-next{width:100%;margin-top:1.4rem}
+.guide-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+@media(max-width:560px){.fit-fields{grid-template-columns:1fr}}
