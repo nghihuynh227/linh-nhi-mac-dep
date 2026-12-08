@@ -187,11 +187,42 @@ video_section = f'''<section id="video" class="wrap section" data-library><div c
 <button type="button" data-feed="saved" aria-pressed="false">Đã lưu</button></div>
 <div data-library-videos>{cards(inline_videos.values())}</div>
 <p class="empty" data-empty hidden role="status">Chưa có video đã lưu. Bấm trái tim trên clip bạn thích để lưu lại.</p></section>''' if inline_videos else ""
+CAMPAIGN_PATH = "/mac-dep-khong-doan-size/"
+CAMPAIGN = [
+    ("vay", "Váy đi tiệc", "Mua váy online mà sợ sai size?", "Nhìn vị trí đường eo, ướm chiều dài bằng chiếc váy đang mặc vừa, rồi xem độ rủ khi bước đi.", "7691706191306607880"),
+    ("ao-thun", "Áo thun nữ", "Rộng vừa hay rộng quá?", "Đo ngang ngực chiếc áo đang mặc vừa, rồi đối chiếu bảng số đo thành phẩm. Độ trễ vai và chiều dài vạt cũng đổi phom.", "7691309652117638401"),
+    ("set-do", "Set đồ nữ", "Một set, ba cách mặc", "Mặc nguyên set, phối riêng phần áo, rồi đổi sang áo trơn với phần dưới. Thử trước với những món bạn đã có.", "7687581792450170133"),
+]
+assert all(vid in inline_videos for _, _, _, _, vid in CAMPAIGN)
+
+def tiktok_link(href, caption):
+    return f'<a class="primary" href="{escape(href)}" rel="noopener noreferrer" target="_blank">{escape(caption)}</a>'
+
+campaign_teaser = f'''<aside class="wrap campaign-teaser" aria-labelledby="series-heading">
+<div><p class="eyebrow">Series mới</p><h2 id="series-heading">Mặc đẹp không đoán size</h2>
+<p>Ba mẹo chọn váy, áo thun và set đồ trước khi mua.</p></div>
+<a class="secondary" href="{CAMPAIGN_PATH}">Khám phá series</a></aside>'''
+campaign_jumps = "".join(f'<a class="secondary" href="#{key}">{label}</a>' for key,label,*_ in CAMPAIGN)
+campaign_html = "".join(
+    f'''<article class="campaign-card" id="{key}"><div class="media">{video_player(vid)}{favorite_button(vid)}</div>
+    <div class="campaign-card-copy"><p class="eyebrow">{label}</p><h2>{title}</h2><p>{body}</p>
+    {tiktok_link(CHANNEL + "/video/" + vid, "Xem clip gốc trên TikTok")}</div></article>'''
+    for key,label,title,body,vid in CAMPAIGN
+)
+write(CAMPAIGN_PATH, "Mặc đẹp không đoán size | Linh Nhi Mặc Đẹp",
+      "Ba video phối đồ nữ với mẹo chọn size váy dự tiệc, áo thun và cách tách set. Xem clip gốc từ kênh Linh Nhi trên TikTok.",
+      f'''<section class="wrap campaign-intro"><p class="eyebrow">Phối đồ nữ cùng Linh Nhi</p>
+<h1>Mặc đẹp<br><i>không đoán size.</i></h1>
+<p class="lede">Một mẹo dễ nhớ cho mỗi clip, để lần tới mua váy, áo thun hay set đồ, bạn biết mình cần nhìn gì trước.</p>
+{tiktok_link(CHANNEL, "Mở kênh @linhnhi.2k04")}
+<nav class="campaign-jumps" aria-label="Chọn chủ đề">{campaign_jumps}</nav></section>
+<section class="wrap campaign-grid" aria-label="Ba clip phối đồ nữ">{campaign_html}</section>''')
 write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
       "Xem video phối đồ của Linh Nhi ngay trên web. Tìm cảm hứng mặc đẹp và mẹo chọn size áo thun, áo nữ, váy, áo khoác và set đồ.",
       f'''<section class="wrap discovery"><div class="discovery-intro"><p class="eyebrow"><span class="now-dot"></span> Video phối đồ cùng Linh Nhi</p>
 <h1>Thử một look <i>mới.</i></h1><p class="lede">Xem đồ lên dáng trong clip. Lưu lại look hợp với bạn.</p></div>
 <div class="reel-layout">{reels}</div></section>
+{campaign_teaser}
 {video_section}
 <section class="category-band" aria-labelledby="danh-muc"><div class="wrap section"><div class="section-head"><div><p class="eyebrow">Cẩm nang</p><h2 id="danh-muc">Chọn đồ vừa vặn</h2></div></div><div class="tiles">{tiles}</div></div></section>''')
 for tag, (slug, label, headline, tips) in GROUPS.items():
@@ -212,7 +243,7 @@ for vid, (slug, title, tip, category) in FEATURED.items():
 <div class="watch-layout">{player}<div class="watch-copy"><p class="eyebrow">Video phối đồ</p><h1>{escape(title)}</h1>
 {purchase_panel(videos_by_id[vid])}<section class="watch-tip"><h2>Gợi ý khi xem</h2><p>{tip}</p>
 <a class="secondary" href="/{category}/">Xem hướng dẫn phối đồ</a></section>
-<p class="credit">Nguồn video: @linhnhi.2k04</p></div></div></article>""")
-urls = ["/", *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in FEATURED.values())]
+<p class="credit">Nguồn video: @linhnhi.2k04</p><a class="secondary" href="{CAMPAIGN_PATH}">Xem series Mặc đẹp không đoán size</a></div></div></article>""")
+urls = ["/", CAMPAIGN_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in FEATURED.values())]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{BASE}{url}</loc></url>" for url in urls) + "</urlset>", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")

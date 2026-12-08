@@ -150,3 +150,19 @@ h1 i{font-style:normal;color:#ff7194}
 .watch-copy .product-pending{max-width:34rem}
 @media(max-width:790px){.reel-screen{width:min(100%,278px)}.reel-layout{grid-template-columns:minmax(0,1.4fr) minmax(230px,1fr)}}
 @media(max-width:610px){.discovery{padding-top:1.25rem}.discovery h1{font-size:clamp(2.72rem,10vw,3.8rem)}.discovery .eyebrow{font-size:.875rem;margin-bottom:.36rem}.discovery .lede{font-size:1rem;margin-bottom:.8rem}.reel-layout{grid-template-columns:1fr;border-radius:1.05rem}.reel-screen{width:min(68%,247px)}.reel-stage{padding:.55rem}.reel-aside{gap:.6rem;padding:.85rem}.reel-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.reel-option{grid-template-columns:1fr;min-height:48px;padding:.4rem;gap:.3rem;justify-items:center;text-align:center}.reel-option img{width:38px;height:45px}.reel-option small,.reel-option svg{display:none}.reel-option strong{font-size:.875rem}.reel-aside h2{font-size:1.35rem}}
+
+.campaign-teaser{display:flex;align-items:center;justify-content:space-between;gap:1.15rem;flex-wrap:wrap;padding:clamp(1.05rem,3vw,1.9rem);border:1px solid #5a394a;border-radius:1.05rem;background:linear-gradient(110deg,#33212e,#241923);margin-block:0 1rem}
+.campaign-teaser h2{font-size:clamp(1.55rem,4vw,2.55rem);letter-spacing:-.045em;line-height:1.13;margin:0}
+.campaign-teaser p:last-child{margin:.35rem 0 0;color:var(--muted)}
+.campaign-intro{padding:clamp(1.65rem,6vw,4.1rem) 0 1.65rem}
+.campaign-intro h1{font-size:clamp(3.15rem,9vw,7rem);line-height:1.03;margin:0 0 .85rem}
+.campaign-jumps{justify-content:flex-start;flex-wrap:wrap;gap:.55rem;margin-top:1.15rem}
+.campaign-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;padding-bottom:3rem}
+.campaign-card{border:1px solid var(--line);background:#241b23;border-radius:1rem;overflow:hidden}
+.campaign-card .inline-video{max-height:500px}
+.campaign-card-copy{padding:1.05rem;display:flex;flex-direction:column;align-items:flex-start}
+.campaign-card h2{font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.2;margin:0}
+.campaign-card-copy p:not(.eyebrow){color:var(--muted);margin:.63rem 0 1rem}
+.campaign-card-copy .primary{white-space:normal;text-align:center}
+@media(max-width:740px){.campaign-grid{grid-template-columns:1fr}.campaign-card .media{min-width:0}.campaign-card{display:grid;grid-template-columns:minmax(125px,.8fr) minmax(0,1.2fr)}}
+@media(max-width:415px){.campaign-jumps .secondary{padding-inline:.62rem}.campaign-card-copy{padding:.7rem}.campaign-card-copy .primary{padding-inline:.55rem}}
