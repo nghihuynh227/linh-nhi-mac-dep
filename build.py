@@ -99,7 +99,7 @@ def shell(path, title, desc, main, poster=None):
 <link rel="canonical" href="{canonical}"><meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN"><meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}">{share_image}
-<meta name="theme-color" content="#faf7f2"><link rel="icon" href="/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eae6fc"><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v={STYLE_REV}"><script src="/site.js?v={SCRIPT_REV}" defer></script></head>
 <body><a class="skip" href="#noi-dung">Đến nội dung</a>
 <header class="top"><div class="wrap bar"><a class="brand" href="/"><span class="wordmark">Linh Nhi<span aria-hidden="true">.</span></span><span class="brand-sub">Mặc Đẹp</span></a>
@@ -217,11 +217,13 @@ write(CAMPAIGN_PATH, "Mặc đẹp không đoán size | Linh Nhi Mặc Đẹp",
 <section class="wrap campaign-grid" aria-label="Ba clip phối đồ nữ">{campaign_html}</section>''', poster=CAMPAIGN[0][-1])
 write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
       "Xem video phối đồ của Linh Nhi ngay trên web. Tìm cảm hứng mặc đẹp và mẹo chọn size áo thun, áo nữ, váy, áo khoác và set đồ.",
-      f'''<section class="cover wrap" aria-labelledby="cover-title"><div class="cover-copy">
-<p class="kicker">Lookbook của Linh Nhi</p><h1 id="cover-title">Nhật ký<br><i>mặc đẹp.</i></h1>
-<p class="cover-desc">Cùng Nhi thử đồ, ngắm từng phom váy và lưu lại những cách phối bạn muốn mặc.</p>
-<div class="cover-actions"><a class="primary" href="#video-noi-bat">Xem lookbook <span aria-hidden="true">↓</span></a><a class="text-link" href="{CHANNEL}" target="_blank" rel="noopener">TikTok của Nhi ↗</a></div></div>
-<figure class="cover-photo"><img src="/media/linh-nhi-cover.webp" fetchpriority="high" alt="Linh Nhi mặc váy kem đính hoa nổi" width="720" height="1280"><figcaption>Váy hoa nổi</figcaption></figure></section>
+      f'''<section class="studio" aria-labelledby="studio-title">
+<div class="studio-inner"><h1 id="studio-title">Linh <em>Nhi</em></h1>
+<div class="prints">
+<a class="print print-left" href="/video-vay-nu/"><img src="/media/7691706191306607880.jpg" alt="" width="360" height="640"><span>Váy chấm bi <b aria-hidden="true">▶</b></span></a>
+<figure class="print print-main"><img src="/media/linh-nhi-cover.webp" alt="Linh Nhi trong chiếc váy kem đính hoa nổi" width="720" height="1280" fetchpriority="high"><figcaption>Váy hoa nổi</figcaption></figure>
+<a class="print print-right" href="/video-ao-thun/"><img src="/media/7691647235691498760.jpg" alt="" width="360" height="640"><span>Áo thun đen <b aria-hidden="true">▶</b></span></a>
+</div></div><div class="studio-foot"><p>Nhật ký <i>phối đồ.</i></p><div><a class="studio-play" href="#video-noi-bat"><b aria-hidden="true">▶</b> Xem lookbook</a><a class="studio-social" href="{CHANNEL}" target="_blank" rel="noopener">TikTok của Nhi ↗</a></div></div></section>
 <section class="wrap edit section" id="video-noi-bat"><div class="section-head"><div><p class="eyebrow">Video phối đồ</p><h2>Look Nhi chọn</h2></div><a class="text-link" href="#video">Tất cả video ↓</a></div><div class="spot-grid">{spotlights}</div></section>
 {campaign_teaser}
 {video_section}
