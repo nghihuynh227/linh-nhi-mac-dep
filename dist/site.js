@@ -43,6 +43,7 @@ if (library) {
   const filters = library.querySelector("[data-filters]");
   const cards = [...library.querySelectorAll("[data-clip]")];
   const empty = library.querySelector("[data-empty]");
+  const count = library.querySelector("[data-feed-count]");
   let feed = new URLSearchParams(location.search).has("da-luu") ? "saved" : "all";
   const apply = () => {
     for (const control of filters.querySelectorAll("[data-feed]")) {
@@ -50,13 +51,15 @@ if (library) {
     }
     let visible = 0;
     for (const card of cards) {
-      card.hidden = feed === "saved" && !favoriteVideos.has(card.dataset.clip);
+      const tags = card.dataset.categories.split(" / ");
+      card.hidden = feed === "saved" ? !favoriteVideos.has(card.dataset.clip) : feed !== "all" && !tags.includes(feed);
       if (card.hidden) {
         card.querySelector("video")?.pause();
-        if (card.contains(document.activeElement)) filters.querySelector('[data-feed="saved"]').focus();
+        if (card.contains(document.activeElement)) filters.querySelector('[aria-pressed="true"]').focus();
       } else visible += 1;
     }
     empty.hidden = visible !== 0;
+    count.textContent = `${visible} video`;
   };
   filters.hidden = false;
   filters.addEventListener("click", (event) => {
@@ -71,11 +74,32 @@ if (library) {
   apply();
 }
 
-const heroPlay = document.querySelector("[data-hero-play]");
-const heroVideo = document.querySelector("#clip-noi-bat video");
-if (heroPlay && heroVideo) {
-  heroPlay.addEventListener("click", (event) => {
+const screen = document.querySelector(".reel-screen");
+if (screen) {
+  const video = screen.querySelector("video");
+  const backdrop = document.querySelector(".reel-backdrop");
+  const detail = document.querySelector("[data-reel-detail]");
+  const favorite = screen.querySelector("[data-favorite]");
+  const purchase = document.querySelector("[data-reel-buy]");
+  const reels = [...document.querySelectorAll("[data-reel]")];
+  for (const reel of reels) reel.addEventListener("click", event => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    heroVideo.play().catch(() => { /* Native play controls stay available. */ });
+    const id = reel.dataset.reel;
+    if (!/^\d{19}$/.test(id)) return;
+    event.preventDefault();
+    if (reel.getAttribute("aria-current") !== "true") {
+      video.pause();
+      for (const other of reels) other.setAttribute("aria-current", String(reel === other));
+      video.poster = backdrop.src = `/media/${id}.jpg`;
+      video.setAttribute("aria-label", reel.dataset.title);
+      video.querySelector("source").src = `/media/${id}.mp4`;
+      detail.href = reel.href;
+      favorite.dataset.favorite = id;
+      updateFavorites();
+      const template = reel.closest("li").querySelector("template");
+      purchase.replaceChildren(template.content.cloneNode(true));
+      video.load();
+    }
+    video.play().catch(() => { /* Native controls remain available. */ });
   });
 }
