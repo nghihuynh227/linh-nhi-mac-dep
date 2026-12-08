@@ -215,15 +215,34 @@ write(CAMPAIGN_PATH, "Mặc đẹp không đoán size | Linh Nhi Mặc Đẹp",
 {tiktok_link(CHANNEL, "Mở kênh @linhnhi.2k04")}
 <nav class="campaign-jumps" aria-label="Chọn chủ đề">{campaign_jumps}</nav></section>
 <section class="wrap campaign-grid" aria-label="Ba clip phối đồ nữ">{campaign_html}</section>''', poster=CAMPAIGN[0][-1])
+MOODS = [
+    ("floral", "Lãng mạn", "Váy hoa", "cho buổi hẹn.", "Cánh hoa nổi đã đủ làm điểm nhấn. Nhi gợi ý phối cùng túi màu kem và một đôi khuyên tai nhỏ.", "linh-nhi-cover.webp", "Linh Nhi mặc váy kem đính hoa nổi", "Cánh hoa nổi", "/vay-nu/", "Xem cách chọn váy"),
+    ("dots", "Cổ điển", "Chấm bi", "đi cà phê.", "Chiếc nơ đen bắt nhịp với họa tiết chấm bi. Thử thêm một đôi Mary Jane để hoàn thiện bộ đồ.", "7691706191306607880.jpg", "Linh Nhi mặc váy chấm bi thắt nơ đen", "Nơ cổ tương phản", "/video-vay-nu/", "Xem clip váy chấm bi"),
+    ("minimal", "Tối giản", "Áo đen", "xuống phố.", "Áo đen gọn dáng đi cùng quần sáng màu. Thêm túi vai nhỏ cho một buổi dạo phố.", "7691647235691498760.jpg", "Linh Nhi phối áo đen và quần sáng màu", "Phom áo ôm", "/video-ao-thun/", "Xem clip áo thun đen"),
+]
+
+def mood_story(mood, index):
+    key, label, title, subtitle, note, photo, alt, detail, href, action = mood
+    return f'''<article class="mood-story" id="look-{key}" data-mood="{key}" {'hidden' if index else ''}>
+    <div class="mood-copy"><p class="eyebrow">Linh Nhi Lookbook</p><h2>{title}<br><i>{subtitle}</i></h2>
+    <p class="mood-note">{note}</p><a class="mood-action" href="{href}">{action}<span class="arrow-icon" aria-hidden="true"></span></a></div>
+    <figure class="mood-portrait"><img src="/media/{photo}" alt="{alt}" width="720" height="1280" {'fetchpriority="high"' if index == 0 else 'loading="lazy"'}></figure>
+    <figure class="mood-detail"><div><img src="/media/{photo}" alt="" loading="lazy"></div><figcaption>{detail}</figcaption></figure>
+    </article>'''
+
+mood_stories = "".join(mood_story(mood, index) for index, mood in enumerate(MOODS))
+mood_buttons = "".join(
+    f'<button type="button" aria-pressed="{str(index == 0).lower()}" aria-controls="look-{mood[0]}" data-select-look="{mood[0]}">'
+    f'<img src="/media/{mood[5]}" alt="" width="38" height="44">{mood[1]}</button>'
+    for index, mood in enumerate(MOODS)
+)
 write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
       "Xem video phối đồ của Linh Nhi ngay trên web. Tìm cảm hứng mặc đẹp và mẹo chọn size áo thun, áo nữ, váy, áo khoác và set đồ.",
-      f'''<section class="studio" aria-labelledby="studio-title">
-<div class="studio-inner"><h1 id="studio-title">Linh <em>Nhi</em></h1>
-<div class="prints">
-<a class="print print-left" href="/video-vay-nu/"><img src="/media/7691706191306607880.jpg" alt="" width="360" height="640"><span>Váy chấm bi <b class="play-icon" aria-hidden="true"></b></span></a>
-<figure class="print print-main"><img src="/media/linh-nhi-cover.webp" alt="Linh Nhi trong chiếc váy kem đính hoa nổi" width="720" height="1280" fetchpriority="high"><figcaption>Váy hoa nổi</figcaption></figure>
-<a class="print print-right" href="/video-ao-thun/"><img src="/media/7691647235691498760.jpg" alt="" width="360" height="640"><span>Áo thun đen <b class="play-icon" aria-hidden="true"></b></span></a>
-</div></div><div class="studio-foot"><p>Nhật ký <i>phối đồ.</i></p><div><a class="studio-play" href="#video-noi-bat"><b class="play-icon" aria-hidden="true"></b> Xem lookbook</a><a class="studio-social" href="{CHANNEL}" target="_blank" rel="noopener">TikTok của Nhi <span class="arrow-icon" aria-hidden="true"></span></a></div></div></section>
+      f'''<section class="moodbook" aria-labelledby="mood-heading"><h1 class="visually-hidden" id="mood-heading">Lookbook phối đồ cùng Linh Nhi</h1>
+<div class="mood-pages">{mood_stories}</div><div class="mood-bar"><div class="wrap mood-bar-inner">
+<div class="mood-picker" data-look-controls hidden><span id="mood-label">Chọn gu của bạn</span><div role="group" aria-labelledby="mood-label">{mood_buttons}</div></div>
+<a class="mood-channel" href="{CHANNEL}" target="_blank" rel="noopener">TikTok của Nhi <span class="arrow-icon" aria-hidden="true"></span></a>
+</div></div></section>
 <section class="wrap edit section" id="video-noi-bat"><div class="section-head"><div><p class="eyebrow">Video phối đồ</p><h2>Look Nhi chọn</h2></div><a class="text-link" href="#video">Tất cả video</a></div><div class="spot-grid">{spotlights}</div></section>
 {campaign_teaser}
 {video_section}

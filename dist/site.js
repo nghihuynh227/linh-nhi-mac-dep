@@ -101,3 +101,20 @@ if (fitForm) {
   });
 }
 
+
+const lookControls = document.querySelector("[data-look-controls]");
+if (lookControls) {
+  const choices = [...lookControls.querySelectorAll("[data-select-look]")];
+  const stories = document.querySelectorAll("[data-mood]");
+  lookControls.hidden = false;
+  for (const choice of choices) {
+    choice.addEventListener("click", () => {
+      for (const story of stories) {
+        story.hidden = story.dataset.mood !== choice.dataset.selectLook;
+      }
+      for (const button of choices) {
+        button.setAttribute("aria-pressed", String(button === choice));
+      }
+    });
+  }
+}
