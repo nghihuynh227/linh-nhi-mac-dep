@@ -242,11 +242,17 @@ GUIDE_SEO = {
  "vay-nu": ("Cách chọn size váy nữ khi mua online", "Kiểm tra vòng eo, chiều dài và độ rủ trước khi chọn váy đi tiệc. Xem clip váy chấm bi của Linh Nhi để hình dung phom.", CAMPAIGN[0]),
  "set-do-nu": ("Cách phối set đồ nữ thành 3 kiểu mặc", "Mặc nguyên bộ hoặc tách phần trên và phần dưới để phối với đồ có sẵn. Xem clip phối đồ của Linh Nhi.", CAMPAIGN[2]),
 }
-flat_width_answer = """<section id="ngang-nguc-50-cm" class="fit-box">
+flat_width_answer = f"""<section id="ngang-nguc-50-cm" class="fit-box">
 <h2>Ngang ngực áo 50 cm là vòng ngực bao nhiêu?</h2>
 <p>Nếu shop đo ngang áo đặt phẳng từ nách này sang nách kia, 50 cm tương đương khoảng 100 cm <strong>quanh thân áo</strong>. Đó không phải số đo cơ thể và không tự suy ra size M hay L.</p>
+<figure style="margin:1rem 0;max-width:560px">
+<img src="/media/cach-do-ngang-nguc-ao-50-cm.png" width="800" height="600" style="display:block;width:100%;height:auto;border-radius:1rem" decoding="async" alt="Áo thun trải phẳng, mũi tên đo ngang 50 cm giữa hai nách; tương đương khoảng 100 cm quanh thân áo.">
+<figcaption>Đặt thước ngang thân áo, ngay dưới đường ráp tay. Không kéo giãn vải khi đo.</figcaption>
+</figure>
 <p>Trải chiếc áo đang mặc vừa, vuốt phẳng mà không kéo giãn rồi đo cùng vị trí. Nếu áo bạn ngang 48,5 cm và áo shop ngang 50 cm, áo shop rộng hơn 1,5 cm khi đặt phẳng.</p>
 <p>Nếu shop ghi không rõ, hỏi: “50 cm là ngang áo đặt phẳng hay số đo người mặc? Áo dài bao nhiêu cm?” Không nhập số đo cơ thể vào công cụ so áo bên dưới. Hai áo cùng chiều ngang vẫn có thể mặc khác do độ co giãn và phom.</p>
+<p>Muốn xem phom thật khi mặc? Nhìn đường vai và gấu trong clip áo raglan của Linh Nhi. Sơ đồ trên không phải số đo của áo trong clip.</p>
+<div class="guide-actions">{tiktok_link(CHANNEL + "/video/" + CAMPAIGN[1][-1], "Xem phom áo raglan trên TikTok")}</div>
 </section>"""
 fit_tool = """<section class="fit-box"><h2>So ngang áo trước khi mua</h2>
 <p>Đặt áo phẳng, đo từ nách này sang nách kia. Cả hai số nhập phải là <strong>ngang áo</strong>, không phải vòng ngực cơ thể.</p>
@@ -304,7 +310,8 @@ for vid, (slug, title, tip, category) in FEATURED.items():
             f"<video:{key}>{xml_escape(value)}</video:{key}>" for key, value in fields.items()
         ) + "</video:video>"
 urls = ["/", CAMPAIGN_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in FEATURED.values())]
-(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">' + "".join(
-    f"<url><loc>{xml_escape(BASE + url)}</loc>{video_entries.get(url, '')}</url>" for url in urls
+guide_image = f"<image:image><image:loc>{xml_escape(BASE + '/media/cach-do-ngang-nguc-ao-50-cm.png')}</image:loc></image:image>"
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + "".join(
+    f"<url><loc>{xml_escape(BASE + url)}</loc>{video_entries.get(url, '')}{guide_image if url == '/ao-thun/' else ''}</url>" for url in urls
 ) + "</urlset>", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
