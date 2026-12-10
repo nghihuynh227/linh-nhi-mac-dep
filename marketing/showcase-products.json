@@ -5,7 +5,7 @@
   "surface": "Showcase Products / Buy now",
   "product_count": 137,
   "verified_individual_links": 0,
-  "verification_notes": "Signed-in creator inventory, seven pages. Public short link reached a native app showcase route. Desktop row actions offered Hide, Edit and Remove. On product 1735005563217348251 the title showed a tooltip and Edit opened Product Images. No creator product affiliate URL was observed. Null means unverified. Video association was not tested.",
+  "verification_notes": "Signed-in creator inventory, seven pages. Public short link reached a native app showcase route. Desktop row actions offered Hide, Edit and Remove. On product 1735005563217348251 the title showed a tooltip and Edit opened Product Images. No creator product affiliate URL was observed. Null means unverified. Video association was not tested. Follow-up: a creator product share URL was verified for product 1731775935398119150. Commission eligibility is unconfirmed.",
   "products": [
     {
       "product_id": "1730319781206133616",
@@ -593,7 +593,17 @@
       "product_id": "1731775935398119150",
       "name": "Váy chấm bi XIXEOSHOP cổ sen đính nơ họa tiết chiết eo nhẹ nhàng dáng xòe - V26, V73",
       "shop": "xixeoshop",
-      "affiliate_url": null
+      "affiliate_url": null,
+      "creator_share_url": "https://vt.tiktok.com/ZS95GKa3QBy9q-srU4D/",
+      "share_verification": {
+        "date": "2026-12-10",
+        "source": "owner_supplied",
+        "product_destination_verified": true,
+        "creator_id_matches_showcase": true,
+        "evidence": "Redirect resolved to the exact product ID. TikTok Shop displayed the matching title and seller. The redirect's creator-sharing context and user ID matched the creator showcase author ID.",
+        "commission_eligibility": "unconfirmed",
+        "video_mapping": "unverified"
+      }
     },
     {
       "product_id": "1737045731463562902",
