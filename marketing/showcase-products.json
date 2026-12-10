@@ -113,6 +113,16 @@
         "date": "2026-12-10",
         "seller_verified": "39#xishui1",
         "result": "Public product page verified after manual security check. No creator sharing control observed. More menu contained Settings, Feedback and help, and Log out."
+      },
+      "riohub_check": {
+        "date": "2026-12-10",
+        "public_trial": "Generated link and verified exact product ID and seller on TikTok.",
+        "creator_attribution_verified": false,
+        "authenticated_product_links_test": "Awaiting RioHub sign-in. Developer playground redirected to login.",
+        "sub_id_requested": "linhnhi-5115",
+        "cost_incurred": 0,
+        "payout_source": "https://riohub.vn/video/hoa-hong-tiktok-shop-ve-dau",
+        "payout_status": "Provider documents direct TikTok settlement for affiliate orders; account-specific terms and trial quota pending."
       }
     },
     {
