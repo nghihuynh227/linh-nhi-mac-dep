@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-10",
+  "slot": "manual-content-growth",
+  "status": "partial",
+  "video_checks": {
+    "attempted": 10,
+    "verified": 0,
+    "ids": [
+      "7691706191306607880",
+      "7691698859004693767",
+      "7691362180528147730",
+      "7691340945538731272",
+      "7687581792450170133",
+      "7691647235691498760",
+      "7691640307116543250",
+      "7691361147315850503",
+      "7691360656804695302",
+      "7691359116328963336"
+    ]
+  },
+  "candidate_ids": [
+    "7691706191306607880",
+    "7691698859004693767",
+    "7691362180528147730",
+    "7691340945538731272",
+    "7687581792450170133"
+  ],
+  "campaign": {
+    "id": "holiday-editorial-2026",
+    "status": "pending_production_verification",
+    "commit": "3e0325b9de43f0f052b03634e46ea21b9e874de2",
+    "url": "https://linh-nhi-mac-dep.onrender.com/phoi-do-noel-nu/",
+    "published_at": null,
+    "video_ids": [
+      "7691340945538731272",
+      "7691698859004693767",
+      "7691706191306607880"
+    ],
+    "measurement": {
+      "campaign_path": "/phoi-do-noel-nu/",
+      "search_console": "authorization not available in current session",
+      "outbound_clicks": null,
+      "tiktok_attribution": null
+    },
+    "note": "Editorial only; no product or affiliate claim. Source and three posters verified; Render still shows earlier live commit. No verified impressions or clicks."
+  },
+  "channels": [
+    {
+      "name": "TikTok",
+      "result": "public pages inaccessible; no authorized publishing connection"
+    },
+    {
+      "name": "Blogger",
+      "result": "public fetch unavailable; no publishing connector found"
+    },
+    {
+      "name": "Render / organic search",
+      "result": "campaign source committed; production unverified; no search or click data"
+    },
+    {
+      "name": "Pinterest / Instagram / Facebook",
+      "result": "no connected social publishing plugin available"
+    }
+  ],
+  "official_api_evidence": [
+    "https://partner.tiktokshop.com/docv2/page/affiliate-integration",
+    "https://partner.tiktokshop.com/docv2/page/ng0l9170"
+  ],
+  "budget_vnd": 0
+}
