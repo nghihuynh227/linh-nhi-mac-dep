@@ -123,6 +123,12 @@
         "cost_incurred": 0,
         "payout_source": "https://riohub.vn/video/hoa-hong-tiktok-shop-ve-dau",
         "payout_status": "Provider documents direct TikTok settlement for affiliate orders; account-specific terms and trial quota pending."
+      },
+      "official_creator_entry_check": {
+        "date": "2026-12-10",
+        "studio": "TikTok Shop for Creators listed under Active programs for linhnhi.2k04. View displayed Scan QR to open the TikTok app. Opening the QR navigation destination in Cloud Browser landed on the TikTok App Store listing.",
+        "mobile_web": "m.tiktok.com profile route returned 404 in desktop Cloud Browser. Mobile viewport emulation not available through browser controls.",
+        "new_creator_link_verified": false
       }
     },
     {
