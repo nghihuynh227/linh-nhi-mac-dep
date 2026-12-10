@@ -9,6 +9,7 @@ import hashlib
 
 BASE = (environ.get("RENDER_EXTERNAL_URL") or "https://linh-nhi-mac-dep.onrender.com").rstrip("/")
 CHANNEL = "https://www.tiktok.com/@linhnhi.2k04"
+SHOWCASE = "https://vt.tiktok.com/ZS95GW4FkT9we-RwPFq/"
 OUT = Path("dist")
 STYLE_REV = hashlib.sha256((OUT / "style.css").read_bytes()).hexdigest()[:10]
 SCRIPT_REV = hashlib.sha256((OUT / "site.js").read_bytes()).hexdigest()[:10]
@@ -156,7 +157,7 @@ def original_links(items):
 
 def purchase_panel(item):
     button = purchase_button(item)
-    return button if button else '<p class="product-pending">Chưa có link mua được xác minh cho look này.</p>'
+    return button if button else f'<p class="product-pending">Chưa xác minh được sản phẩm cụ thể trong clip này.</p><a class="secondary" href="{SHOWCASE}" rel="sponsored noopener noreferrer" target="_blank">Khám phá trang trưng bày TikTok Shop của Nhi</a>'
 
 def video_player(vid, lazy=False):
     item = inline_videos[vid]
@@ -302,6 +303,7 @@ write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
 <a class="mood-channel" href="{CHANNEL}" target="_blank" rel="noopener">TikTok của Nhi <span class="arrow-icon" aria-hidden="true"></span></a>
 </div></div></section>
 <section class="wrap edit section" id="video-noi-bat"><div class="section-head"><div><p class="eyebrow">Video phối đồ</p><h2>Look Nhi chọn</h2></div><a class="text-link" href="#video">Tất cả video</a></div><div class="spot-grid">{spotlights}</div></section>
+<aside class="wrap campaign-teaser"><div><p class="eyebrow">TikTok Shop</p><h2>Khám phá tủ đồ của Linh Nhi</h2><p>Xem các sản phẩm trong trang trưng bày trên TikTok. Nhi có thể nhận hoa hồng từ sản phẩm tiếp thị liên kết.</p></div><a class="primary" href="{SHOWCASE}" rel="sponsored noopener noreferrer" target="_blank">Xem trang trưng bày</a></aside>
 {holiday_teaser}
 {campaign_teaser}
 {video_section}
