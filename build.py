@@ -83,6 +83,19 @@ inline_videos = {
     if vid in VERIFIED_URLEBIRD and (OUT / "media" / f"{vid}.mp4").is_file()
 }
 
+WATCH_CANDIDATES = {
+    "7691698859004693767": ("video-vay-den-co-trang", "Váy đen cổ trắng phối đồ đi chơi", "Nếu chọn váy đen có cổ sáng màu, thử giày và túi trơn để giữ điểm nhấn ở cổ. Khi xem clip, đối chiếu chiều dài váy và vị trí eo với dáng bạn thích.", "vay-nu"),
+    "7691340945538731272": ("video-ao-do-do-tay-dai", "Áo đỏ đô tay dài phối chân váy trắng", "Đỏ đô và trắng là hai tông tương phản dễ thử cho dịp cuối năm. Nếu muốn phối tương tự, kiểm tra chiều dài áo với cạp váy và chọn phụ kiện trung tính.", "ao-nu"),
+    "7691362180528147730": ("video-set-do-do-do", "Set đồ đỏ đô phong cách năng động", "Khi chọn set cùng màu, so riêng kích thước áo và quần; kiểm tra phần eo quần và độ rộng vai trước khi mua. Có thể phối thử với giày trắng có sẵn.", "set-do-nu"),
+    "7691361147315850503": ("video-vay-ke-hong", "Váy kẻ hồng nữ đi cà phê", "Với váy họa tiết kẻ hồng, thử túi và giày màu trơn. Đối chiếu độ dài gấu và độ rộng phần thân với số đo thành phẩm của shop.", "vay-nu"),
+    "7691309652117638401": ("video-ao-raglan-hong-meo", "Áo raglan hồng họa tiết mèo", "Nếu thích áo raglan, quan sát đường ráp tay và độ dài thân áo. So ngang áo với chiếc áo bạn mặc vừa thay vì chỉ dựa vào ký hiệu size.", "ao-thun"),
+}
+WATCH_FEATURED = {**FEATURED, **{
+    vid: details for vid, details in WATCH_CANDIDATES.items()
+    if vid in inline_videos and (OUT / "media" / f"{vid}.jpg").is_file()
+}}
+assert len({data[0] for data in WATCH_FEATURED.values()}) == len(WATCH_FEATURED)
+
 def nav(path):
     links = ['<a href="/#video">Lookbook</a>'] if inline_videos else []
     for tag, (slug, *_rest) in GROUPS.items():
@@ -121,7 +134,7 @@ def cards(items, defer_posters=False):
     result = []
     for item in items:
         vid = video_id(item)
-        featured = FEATURED.get(vid)
+        featured = WATCH_FEATURED.get(vid)
         if featured:
             slug, name, *_ = featured
             title = f'<a href="/{slug}/">{escape(name)}</a>'
@@ -147,7 +160,7 @@ def purchase_panel(item):
 
 def video_player(vid, lazy=False):
     item = inline_videos[vid]
-    featured = FEATURED.get(vid)
+    featured = WATCH_FEATURED.get(vid)
     name = featured[1] if featured else item["Nhóm theo caption"]
     poster = f' poster="/media/{vid}.jpg"' if (OUT / "media" / f"{vid}.jpg").is_file() else ""
     preload = "none" if poster else "metadata"
@@ -346,7 +359,7 @@ for tag, (slug, label, headline, tips) in GROUPS.items():
 {flat_width_answer + fit_tool if slug=="ao-thun" else ""}{further}</article>{related_videos}{original_links(item for item in videos if video_id(item) not in inline_videos and tag in item["Nhóm theo caption"].split(" / "))}""",poster=poster)
 
 video_entries = {}
-for vid, (slug, title, tip, category) in FEATURED.items():
+for vid, (slug, title, tip, category) in WATCH_FEATURED.items():
     poster = vid if vid in inline_videos and (OUT / "media" / f"{vid}.jpg").is_file() else None
     player = f'<div class="watch-video"><div class="media">{video_player(vid)}{favorite_button(vid)}</div></div>' if vid in inline_videos else '<p class="empty">Video chưa thể phát trên trang này.</p>'
     write(f"/{slug}/", f"{title} | Linh Nhi Mặc Đẹp", f"{title}. {tip}",
@@ -366,7 +379,7 @@ for vid, (slug, title, tip, category) in FEATURED.items():
         video_entries[f"/{slug}/"] = "<video:video>" + "".join(
             f"<video:{key}>{xml_escape(value)}</video:{key}>" for key, value in fields.items()
         ) + "</video:video>"
-urls = ["/", FLORAL_PATH, CAMPAIGN_PATH, HOLIDAY_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in FEATURED.values())]
+urls = ["/", FLORAL_PATH, CAMPAIGN_PATH, HOLIDAY_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in WATCH_FEATURED.values())]
 guide_image = f"<image:image><image:loc>{xml_escape(BASE + '/media/cach-do-ngang-nguc-ao-50-cm.png')}</image:loc></image:image>"
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + "".join(
     f"<url><loc>{xml_escape(BASE + url)}</loc>{video_entries.get(url, '')}{guide_image if url == '/ao-thun/' else ''}</url>" for url in urls
