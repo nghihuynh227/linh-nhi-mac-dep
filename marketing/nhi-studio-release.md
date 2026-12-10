@@ -16,3 +16,10 @@ Cập nhật 10/12/2026 (giờ Việt Nam).
 - Chromium preview ở 390px và 1440px: homepage, ảnh hero, Shop, Saved và Lookbook; không lỗi tải nội bộ. Xác minh 20 URL trong sitemap cùng canonical đều trả HTTP 200 ở preview. Không đưa Shop rỗng hoặc Saved vào chỉ mục.
 - 6 bài kiểm thử kiểm soát danh mục đạt. Hai SKU dữ liệu giả lập chỉ dùng trong kiểm thử cục bộ cho tìm kiếm tiếng Việt không dấu, lọc, lưu qua trang, đường dẫn chi tiết và CTA chính xác. Mạng đến TikTok được chặn trong test; không tính lượt mua, click hoặc traffic. Dữ liệu giả lập đã dọn, không đưa lên GitHub.
 - Chưa deploy mới. Render connector nhận ra site cũ nhưng không có dữ liệu Billing; Cloud Browser đang ở trang đăng nhập Render. Không thay thanh toán, cấu hình hay điều khoản. Tiếp tục xác minh 0đ sau khi chủ tài khoản đăng nhập.
+
+## 11/12/2026, giờ Việt Nam
+
+- Render xác nhận commit `73c54489372781cb35952c94420f6e4ebef4fa31` live lúc 06:56. [Bản xem trước NHI STUDIO](https://linh-nhi-mac-dep.onrender.com/nhi-studio/) chạy trên dịch vụ hiện có, dùng noindex và nằm ngoài sitemap. Trang chủ và nội dung cũ tiếp tục hoạt động. Nhánh sao lưu đã kiểm tra.
+- [Bài phối đồ Noel, Tết Dương lịch và Tết 2027](https://linh-nhi-mac-dep.onrender.com/phoi-do-le-tet/) đã xuất bản và có trong sitemap. Cloud Browser tải ảnh hero, mở bài lễ Tết và đi tới trang video váy nữ. Chưa đo được lượng khách, click, đơn và hoa hồng.
+- Cả hai chế độ build đã qua kiểm tra canonical, sitemap và liên kết nội bộ. Sáu bài kiểm thử danh mục đã chạy lại. Bản mới có trang sản phẩm hỗ trợ chia sẻ, mở ảnh lớn và gợi ý sản phẩm liên quan. Chưa có SKU công khai đủ bằng chứng nguồn hoa hồng và quyền dùng ảnh.
+- `nhistudio.onrender.com` chưa được cấp. Cần đăng nhập Render Dashboard để tạo Static Site riêng và kiểm tra hạn mức miễn phí. Bốn Automation hiện có vẫn bật, giữ báo cáo 17h giờ Việt Nam. Dùng bài lễ Tết công khai cho chiến dịch editorial sau khi xác minh quyền đăng; tránh phân phối URL preview.
