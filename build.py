@@ -215,8 +215,20 @@ write(CAMPAIGN_PATH, "Mặc đẹp không đoán size | Linh Nhi Mặc Đẹp",
 {tiktok_link(CHANNEL, "Mở kênh @linhnhi.2k04")}
 <nav class="campaign-jumps" aria-label="Chọn chủ đề">{campaign_jumps}</nav></section>
 <section class="wrap campaign-grid" aria-label="Ba clip phối đồ nữ">{campaign_html}</section>''', poster=CAMPAIGN[0][-1])
+FLORAL_PATH = "/dam-sinh-nhat-trang-phoi-tui-mau-gi/"
+write(FLORAL_PATH, "Đầm sinh nhật trắng phối túi màu gì? | Linh Nhi",
+      "Gợi ý phối túi kem, hồng phấn và bạc với đầm cúp ngực đính hoa. Xem ảnh outfit và khám phá thêm váy dự tiệc cùng Linh Nhi trên TikTok.",
+      f"""<article class="wrap guide"><a class="back" href="/vay-nu/">Cẩm nang váy nữ</a>
+<h1>Đầm sinh nhật trắng phối túi màu gì?</h1>
+<p>Với chiếc đầm trắng ngà có cánh hoa hồng nhạt như Nhi đang mặc, túi kem là lựa chọn dễ phối nhất. Nếu muốn màu hoa rõ hơn trong ảnh sinh nhật, thử túi hồng phấn cùng tông với cánh hoa.</p>
+<figure style="max-width:30rem;margin:1.5rem 0"><img src="/media/linh-nhi-cover.webp" alt="Linh Nhi mặc đầm ngắn cúp ngực màu trắng ngà đính hoa nổi hồng nhạt" style="display:block;width:100%;height:auto"></figure>
+<div class="tips"><section><h2>Túi kem cho tiệc ban ngày</h2><p>Chọn túi trơn dáng nhỏ, thử cạnh váy dưới ánh sáng cửa sổ. Màu kem ấm sẽ nối với nền váy, để phần hoa nổi ở thân áo là chi tiết đầu tiên người xem chú ý.</p></section>
+<section><h2>Túi hồng phấn khi chụp ảnh sinh nhật</h2><p>So màu túi với một cánh hoa trên thân váy. Nếu thích vẻ nhẹ nhàng, chọn sắc hồng nhạt gần màu cánh hoa và giữ giày màu kem.</p></section>
+<section><h2>Clutch bạc cho bữa tối</h2><p>Với bàn tiệc có ánh đèn, một chiếc clutch bạc bề mặt mờ tạo điểm sáng vừa đủ. Thử cầm túi thấp bên hông khi chụp để thấy rõ đường eo và lớp hoa trên váy.</p></section></div>
+<div class="guide-actions">{tiktok_link(CHANNEL, "Xem thêm outfit của Linh Nhi trên TikTok")}</div></article>""")
+
 MOODS = [
-    ("floral", "Lãng mạn", "Váy hoa", "cho buổi hẹn.", "Cánh hoa nổi đã đủ làm điểm nhấn. Nhi gợi ý phối cùng túi màu kem và một đôi khuyên tai nhỏ.", "linh-nhi-cover.webp", "Linh Nhi mặc váy kem đính hoa nổi", "Cánh hoa nổi", "/vay-nu/", "Xem cách chọn váy"),
+    ("floral", "Lãng mạn", "Váy hoa", "cho buổi hẹn.", "Cánh hoa nổi đã đủ làm điểm nhấn. Nhi gợi ý phối cùng túi màu kem và một đôi khuyên tai nhỏ.", "linh-nhi-cover.webp", "Linh Nhi mặc váy kem đính hoa nổi", "Cánh hoa nổi", FLORAL_PATH, "Chọn túi cho đầm hoa"),
     ("dots", "Cổ điển", "Chấm bi", "đi cà phê.", "Chiếc nơ đen bắt nhịp với họa tiết chấm bi. Thử thêm một đôi Mary Jane để hoàn thiện bộ đồ.", "7691706191306607880.jpg", "Linh Nhi mặc váy chấm bi thắt nơ đen", "Nơ cổ tương phản", "/video-vay-nu/", "Xem clip váy chấm bi"),
     ("minimal", "Tối giản", "Áo đen", "xuống phố.", "Áo đen gọn dáng đi cùng quần sáng màu. Thêm túi vai nhỏ cho một buổi dạo phố.", "7691647235691498760.jpg", "Linh Nhi phối áo đen và quần sáng màu", "Phom áo ôm", "/video-ao-thun/", "Xem clip áo thun đen"),
 ]
@@ -319,7 +331,7 @@ for vid, (slug, title, tip, category) in FEATURED.items():
         video_entries[f"/{slug}/"] = "<video:video>" + "".join(
             f"<video:{key}>{xml_escape(value)}</video:{key}>" for key, value in fields.items()
         ) + "</video:video>"
-urls = ["/", CAMPAIGN_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in FEATURED.values())]
+urls = ["/", FLORAL_PATH, CAMPAIGN_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in FEATURED.values())]
 guide_image = f"<image:image><image:loc>{xml_escape(BASE + '/media/cach-do-ngang-nguc-ao-50-cm.png')}</image:loc></image:image>"
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + "".join(
     f"<url><loc>{xml_escape(BASE + url)}</loc>{video_entries.get(url, '')}{guide_image if url == '/ao-thun/' else ''}</url>" for url in urls
