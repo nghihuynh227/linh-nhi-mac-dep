@@ -456,9 +456,24 @@
   "work_queue": [
     {
       "id": "verify-product-mapping",
-      "status": "blocked",
+      "status": "blocked_pending_owner_export_or_authorized_creator_api",
       "requires": "TikTok Shop authorized data",
-      "priority": 1
+      "priority": 1,
+      "research": {
+        "tested": [
+          "Public share/profile/video/oEmbed fetch inaccessible",
+          "Local requests DNS failure",
+          "Chromium Playwright administrator block",
+          "FastMoss public creator search UI available but account-specific query unavailable"
+        ],
+        "official_showcase_api": "https://partner.tiktokshop.com/docv2/page/get-showcase-products-202405",
+        "creator_authorization": "https://partner.tiktokshop.com/docv2/page/678e3a362dccb8030ea6f98c",
+        "desktop_export": "https://shop.tiktok.com/streamer/compass/product-analysis/view",
+        "export_guide": "https://seller-vn.tiktok.com/university/essay?knowledge_id=10009816&lang=en",
+        "affiliate_link_guide": "https://seller-vn.tiktok.com/university/essay?knowledge_id=1679024774448913&lang=en",
+        "fastmoss_mcp": "https://github.com/FastMoss/fastmoss-skills",
+        "next": "Use owner export privately if provided; join by exact product ID and explicit video association; keep affiliate links distinct from detail links; do not repeatedly attempt blocked network or request paid service. No product records verified."
+      }
     },
     {
       "id": "red-burgundy-seasonal-test",
