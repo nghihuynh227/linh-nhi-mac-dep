@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-10",
+  "slot": "17",
+  "status": "partial",
+  "actions": [
+    "Read state and available prior run log; reconciled newer showcase inventory with stale queue",
+    "Verified 137 distinct showcase records and one owner-supplied product share record with destination and creator context verified in prior browser evidence; commission eligibility and video mapping remain unconfirmed",
+    "Checked latest Render deployment live; no new deployment or website changes",
+    "Checked available tools; no authorized creator analytics or social publishing action available"
+  ],
+  "evidence": [
+    "https://github.com/nghihuynh227/linh-nhi-mac-dep/blob/marketing-ops/marketing/showcase-products.json",
+    "https://github.com/nghihuynh227/linh-nhi-mac-dep/blob/marketing-ops/marketing/runs/2026-12-10-12.json",
+    "https://github.com/nghihuynh227/linh-nhi-mac-dep/commit/f071cc0368cbb3a00865a14dc974d951d0c46e6d"
+  ],
+  "missing_logs": [
+    "00",
+    "03",
+    "06",
+    "09",
+    "15",
+    "previous day 21"
+  ],
+  "decision": "Do not publish unverified affiliate links or claim customer traffic. No new distribution action possible with current permissions. Next use authorized creator sharing interface and analytics; no repeated website work.",
+  "next": "Confirm commission preview for owner-supplied product share and explicit video-product association; collect baseline privately."
+}
