@@ -16,5 +16,22 @@
   "campaign_commit": "3e0325b9de43f0f052b03634e46ea21b9e874de2",
   "decision": "Auto-deploy enabled; do not trigger duplicate deploy. No confirmed public campaign launch or growth.",
   "blocker": "Public HTTP verification unavailable; no authorized social publishing or TikTok Shop data in this run",
-  "next": "Recheck Render deploy and campaign URL; verify existing distribution access and measure actual outbound clicks if available."
+  "next": "Recheck Render deploy and campaign URL; verify existing distribution access and measure actual outbound clicks if available.",
+  "recheck": {
+    "local_time": "2026-12-10 13:49 Asia/Ho_Chi_Minh",
+    "status": "blocked_distribution",
+    "actions": [
+      "Updated all four existing scheduled tasks with near-term growth goals and distribution-first instruction; confirmed successful update",
+      "Queried connected publishing capabilities and plugin catalog: Metricool not connected; no authorized Facebook/Pinterest/Blogger publishing action found",
+      "Checked Render deployment: previous commit still live; public site and Blogger fetch unavailable",
+      "Reviewed organic community and cross-platform distribution sources"
+    ],
+    "sources": [
+      "https://metricool.com/connect-social-networks-with-metricool/",
+      "https://theinfluencer.vn/fashion-influencer-dam-minh-vao-khong-gian-thoi-trang-voi-101-cong-dongtai-khoan-mang-xa-hoi-1136.html",
+      "https://policy.pinterest.com/vi/community-guidelines"
+    ],
+    "decision": "Stop technical SEO and draft-only work. Prioritize an authorized social channel with existing audience and direct link to original video. No public post or growth verified.",
+    "blocker": "Account authorization for publishing and TikTok Shop measurement; no verified live campaign."
+  }
 }
