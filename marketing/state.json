@@ -456,7 +456,7 @@
   "work_queue": [
     {
       "id": "verify-product-mapping",
-      "status": "blocked_pending_owner_export_or_authorized_creator_api",
+      "status": "blocked_pending_creator_data",
       "requires": "TikTok Shop authorized data",
       "priority": 1,
       "research": {
@@ -473,6 +473,28 @@
         "affiliate_link_guide": "https://seller-vn.tiktok.com/university/essay?knowledge_id=1679024774448913&lang=en",
         "fastmoss_mcp": "https://github.com/FastMoss/fastmoss-skills",
         "next": "Use owner export privately if provided; join by exact product ID and explicit video association; keep affiliate links distinct from detail links; do not repeatedly attempt blocked network or request paid service. No product records verified."
+      },
+      "creator_only_findings": {
+        "showcase_api": "https://partner.tiktokshop.com/docv2/page/get-showcase-products-202405",
+        "creator_video_analytics": "https://seller-vn.tiktok.com/university/essay?knowledge_id=6837828965697281&lang=en",
+        "creator_product_analytics": "https://seller-vn.tiktok.com/university/essay?knowledge_id=6837840206120705&lang=en",
+        "affiliate_link_guide": "https://seller-vn.tiktok.com/university/essay?knowledge_id=1679024774448913&lang=vi-VN",
+        "comment_product_link_guide": "https://seller-vn.tiktok.com/university/essay?knowledge_id=6133714228643585&lang=vi-VN",
+        "link_existing_video_guide": "https://seller-vn.tiktok.com/university/essay?knowledge_id=496374274639617",
+        "inventory_age_check": {
+          "count": 57,
+          "estimated_earliest": "2026-09-13",
+          "estimated_latest": "2026-10-01",
+          "estimated_within_30_days": 0,
+          "method": "video ID timestamp, not independently confirmed publish date"
+        },
+        "new_readonly_candidate": {
+          "name": "TikToday API",
+          "documentation": "https://developers.tiktoday.vn/",
+          "free_plan_documentation": "https://developers.tiktoday.vn/plans/",
+          "status": "documented free plan and Vietnam creator/video/product endpoints, but public requests inaccessible, no API key, no confirmed video-product anchor or showcase coverage; do not ask owner to subscribe"
+        },
+        "decision": "Use creator-side Video Details for exact video-product association; Product Analysis for product performance, affiliate share links from creator interface. Export may not include product associations or affiliate URLs; inspect actual fields. Showcase share links may qualify for commission if generated under eligible creator account; actual supplied link attribution unverified. Do not attempt adding products to old videos based on 30-day feature; consider eligible genuine product-question replies only if authorized and accurate. No seller access, no new video, no paid service."
       }
     },
     {
@@ -594,5 +616,6 @@
     "verified_destination": false,
     "products_verified": 0,
     "notes": "Public fetch inaccessible; do not infer product IDs, commissions or mappings. Showcase is a general shopping destination, not an individual product affiliate link."
-  }
+  },
+  "business_model": "TikTok Affiliate Creator only; not seller, no seller account management"
 }
