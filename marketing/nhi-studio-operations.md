@@ -24,3 +24,7 @@ Dân trí dẫn số liệu TikTok Shop ngày 26/11/2026 cho biết truy vấn �
 Chỉ bật nút mua khi có đủ bằng chứng link thuộc đúng Creator, đi đúng sản phẩm và điều kiện hoa hồng phù hợp. Kiểm tra quyền sử dụng từng ảnh trước khi hiển thị. Trang danh mục, giá và dữ liệu cấu trúc dựa trên dữ liệu hiện hành đã xác minh. Với nội dung phối đồ, chỉ gắn sản phẩm với video khi xác minh được đúng SKU. Đối chiếu lượt truy cập từ Google qua Search Console nếu đã có quyền. Đánh giá tỷ lệ chuyển đổi trong cùng khoảng thời gian và nguồn dữ liệu. Ghi “chưa đo được” khi dữ liệu chưa có.
 
 Giữ ngân sách 0 đồng, dùng tài khoản hiện có, giữ phạm vi phê duyệt, không đăng nội dung sai sự thật, không mua thử, không xóa sản phẩm cũ. Không công khai cookie, token, thu nhập tài khoản, chi tiết đơn hàng hay dữ liệu người mua. Bốn Automation hiện có đã được cập nhật và đọc lại lịch; cần đối soát kết quả thực tế sau khi ca chạy.
+
+### Checkpoint phát hành
+
+Đọc [checkpoint NHI STUDIO](./nhi-studio-release.md) trước khi đổi đích chiến dịch, cập nhật danh mục hoặc deploy. Giữ cửa hàng cũ hoạt động cho đến khi production mới được kiểm tra; không quảng bá URL nhánh dev.
