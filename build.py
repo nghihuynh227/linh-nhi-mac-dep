@@ -7,7 +7,8 @@ from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xml_escape
 import hashlib
 
-BASE = (environ.get("RENDER_EXTERNAL_URL") or "https://linh-nhi-mac-dep.onrender.com").rstrip("/")
+STUDIO = environ.get("NHI_STUDIO") == "1"
+BASE = (environ.get("RENDER_EXTERNAL_URL") or ("https://nhistudio.onrender.com" if STUDIO else "https://linh-nhi-mac-dep.onrender.com")).rstrip("/")
 CHANNEL = "https://www.tiktok.com/@linhnhi.2k04"
 SHOWCASE = "https://vt.tiktok.com/ZS95GW4FkT9we-RwPFq/"
 OUT = Path("dist")
@@ -124,6 +125,8 @@ def shell(path, title, desc, main, poster=None):
 </body></html>"""
 
 def purchase_button(item):
+    if STUDIO:  # Legacy video records cannot establish creator attribution.
+        return ""
     url = item["Link affiliate"].strip()
     if not url or not re.fullmatch(r"\d{19}", item.get("ID sản phẩm đã xác minh", "").strip()):
         return ""
@@ -295,7 +298,7 @@ mood_buttons = "".join(
     f'<img src="/media/{mood[5]}" alt="" width="38" height="44">{mood[1]}</button>'
     for index, mood in enumerate(MOODS)
 )
-write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
+write("/lookbook/" if STUDIO else "/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
       "Xem video phối đồ của Linh Nhi ngay trên web. Tìm cảm hứng mặc đẹp và mẹo chọn size áo thun, áo nữ, váy, áo khoác và set đồ.",
       f'''<section class="moodbook" aria-labelledby="mood-heading"><h1 class="visually-hidden" id="mood-heading">Lookbook phối đồ cùng Linh Nhi</h1>
 <div class="mood-pages">{mood_stories}</div><div class="mood-bar"><div class="wrap mood-bar-inner">
@@ -382,6 +385,9 @@ for vid, (slug, title, tip, category) in WATCH_FEATURED.items():
             f"<video:{key}>{xml_escape(value)}</video:{key}>" for key, value in fields.items()
         ) + "</video:video>"
 urls = ["/", FLORAL_PATH, CAMPAIGN_PATH, HOLIDAY_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in WATCH_FEATURED.values())]
+if STUDIO:
+    from studio import build_storefront
+    urls += ["/lookbook/", *build_storefront(OUT, BASE)]
 guide_image = f"<image:image><image:loc>{xml_escape(BASE + '/media/cach-do-ngang-nguc-ao-50-cm.png')}</image:loc></image:image>"
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + "".join(
     f"<url><loc>{xml_escape(BASE + url)}</loc>{video_entries.get(url, '')}{guide_image if url == '/ao-thun/' else ''}</url>" for url in urls
