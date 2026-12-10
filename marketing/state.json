@@ -456,7 +456,7 @@
   "work_queue": [
     {
       "id": "verify-product-mapping",
-      "status": "blocked_pending_creator_data",
+      "status": "blocked_pending_creator_share_links_and_video_mapping",
       "requires": "TikTok Shop authorized data",
       "priority": 1,
       "research": {
@@ -510,7 +510,14 @@
           "Checked available connected tools: no TikTok creator or browser action",
           "Public candidate product page and original clip inaccessible"
         ],
-        "decision": "Do not infer creator attribution from URL syntax, product ID or public detail link. General sharing API is documented for publishers/campaigns, not verified as available to this individual creator. Owner-generated product link from creator's in-app share sheet with commission eligibility is the shortest remaining path; verify destination and video-product mapping separately. No paid trial, no security bypass, no website or automation changes."
+        "decision": "Do not infer creator attribution from URL syntax, product ID or public detail link. General sharing API is documented for publishers/campaigns, not verified as available to this individual creator. Owner-generated product link from creator's in-app share sheet with commission eligibility is the shortest remaining path; verify destination and video-product mapping separately. No paid trial, no security bypass, no website or automation changes.",
+        "latest_check": {
+          "date": "2026-12-10",
+          "inventory_file": "marketing/showcase-products.json",
+          "unique_product_ids": 137,
+          "verified_individual_links": 0,
+          "next": "Resume when a creator product sharing surface is available. Keep null affiliate URLs out of product CTAs."
+        }
       }
     },
     {
@@ -631,8 +638,9 @@
     "url": "https://vt.tiktok.com/ZS95GW4FkT9we-RwPFq/",
     "source": "owner-provided public share link",
     "verified_destination": false,
-    "products_verified": 0,
-    "notes": "Public fetch inaccessible; do not infer product IDs, commissions or mappings. Showcase is a general shopping destination, not an individual product affiliate link."
+    "products_verified": 137,
+    "notes": "Short URL led to a native showcase route that Cloud Browser could not display. Authenticated Creator desktop independently confirmed 137 unique products. No individual affiliate URL verified.",
+    "inventory_file": "marketing/showcase-products.json"
   },
   "business_model": "TikTok Affiliate Creator only; not seller, no seller account management"
 }
