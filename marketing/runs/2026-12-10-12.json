@@ -33,5 +33,20 @@
     ],
     "decision": "Stop technical SEO and draft-only work. Prioritize an authorized social channel with existing audience and direct link to original video. No public post or growth verified.",
     "blocker": "Account authorization for publishing and TikTok Shop measurement; no verified live campaign."
+  },
+  "followup": {
+    "date": "2026-12-10",
+    "local_time": "14:57",
+    "actions": [
+      "Confirmed existing Showcase CTA deployment live at 14:36 Vietnam time",
+      "Checked alternate authorized social publishing connector: TikTok, Instagram and YouTube all disconnected"
+    ],
+    "evidence": [
+      "https://linh-nhi-mac-dep.onrender.com/",
+      "https://github.com/nghihuynh227/linh-nhi-mac-dep/commit/f071cc0368cbb3a00865a14dc974d951d0c46e6d"
+    ],
+    "decision": "No new website changes, no publishing without authorization, no repeat affiliate extraction attempts already blocked.",
+    "blocker": "No authorized social publishing or creator product data; no independently verified customer traffic.",
+    "next": "Reassess if authorized creator or distribution access becomes available."
   }
 }
