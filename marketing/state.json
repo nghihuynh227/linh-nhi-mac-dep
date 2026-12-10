@@ -8,56 +8,96 @@
       "category": "Váy nữ",
       "url": "https://www.tiktok.com/@linhnhi.2k04/video/7691706191306607880",
       "product_verified": false,
-      "affiliate_link_present": false
+      "affiliate_link_present": false,
+      "last_product_check": {
+        "date": "2026-12-10",
+        "result": "unverified",
+        "reason": "Public video retrieval unavailable; no product anchor evidence"
+      }
     },
     {
       "id": "7691698859004693767",
       "category": "Váy nữ",
       "url": "https://www.tiktok.com/@linhnhi.2k04/video/7691698859004693767",
       "product_verified": false,
-      "affiliate_link_present": false
+      "affiliate_link_present": false,
+      "last_product_check": {
+        "date": "2026-12-10",
+        "result": "unverified",
+        "reason": "Public video retrieval unavailable; no product anchor evidence"
+      }
     },
     {
       "id": "7691647235691498760",
       "category": "Áo thun",
       "url": "https://www.tiktok.com/@linhnhi.2k04/video/7691647235691498760",
       "product_verified": false,
-      "affiliate_link_present": false
+      "affiliate_link_present": false,
+      "last_product_check": {
+        "date": "2026-12-10",
+        "result": "unverified",
+        "reason": "Public video retrieval unavailable; no product anchor evidence"
+      }
     },
     {
       "id": "7691640307116543250",
       "category": "Áo thun",
       "url": "https://www.tiktok.com/@linhnhi.2k04/video/7691640307116543250",
       "product_verified": false,
-      "affiliate_link_present": false
+      "affiliate_link_present": false,
+      "last_product_check": {
+        "date": "2026-12-10",
+        "result": "unverified",
+        "reason": "Public video retrieval unavailable; no product anchor evidence"
+      }
     },
     {
       "id": "7691362180528147730",
       "category": "Set đồ nữ",
       "url": "https://www.tiktok.com/@linhnhi.2k04/video/7691362180528147730",
       "product_verified": false,
-      "affiliate_link_present": false
+      "affiliate_link_present": false,
+      "last_product_check": {
+        "date": "2026-12-10",
+        "result": "unverified",
+        "reason": "Public video retrieval unavailable; no product anchor evidence"
+      }
     },
     {
       "id": "7691361147315850503",
       "category": "Váy nữ",
       "url": "https://www.tiktok.com/@linhnhi.2k04/video/7691361147315850503",
       "product_verified": false,
-      "affiliate_link_present": false
+      "affiliate_link_present": false,
+      "last_product_check": {
+        "date": "2026-12-10",
+        "result": "unverified",
+        "reason": "Public video retrieval unavailable; no product anchor evidence"
+      }
     },
     {
       "id": "7691360656804695302",
       "category": "Áo thun",
       "url": "https://www.tiktok.com/@linhnhi.2k04/video/7691360656804695302",
       "product_verified": false,
-      "affiliate_link_present": false
+      "affiliate_link_present": false,
+      "last_product_check": {
+        "date": "2026-12-10",
+        "result": "unverified",
+        "reason": "Public video retrieval unavailable; no product anchor evidence"
+      }
     },
     {
       "id": "7691359116328963336",
       "category": "Áo thun",
       "url": "https://www.tiktok.com/@linhnhi.2k04/video/7691359116328963336",
       "product_verified": false,
-      "affiliate_link_present": false
+      "affiliate_link_present": false,
+      "last_product_check": {
+        "date": "2026-12-10",
+        "result": "unverified",
+        "reason": "Public video retrieval unavailable; no product anchor evidence"
+      }
     },
     {
       "id": "7691358548294438152",
@@ -71,7 +111,12 @@
       "category": "Áo thun",
       "url": "https://www.tiktok.com/@linhnhi.2k04/video/7691340945538731272",
       "product_verified": false,
-      "affiliate_link_present": false
+      "affiliate_link_present": false,
+      "last_product_check": {
+        "date": "2026-12-10",
+        "result": "unverified",
+        "reason": "Public video retrieval unavailable; no product anchor evidence"
+      }
     },
     {
       "id": "7691309652117638401",
@@ -246,7 +291,12 @@
       "category": "Váy nữ / Áo nữ / Set đồ nữ",
       "url": "https://www.tiktok.com/@linhnhi.2k04/video/7687581792450170133",
       "product_verified": false,
-      "affiliate_link_present": false
+      "affiliate_link_present": false,
+      "last_product_check": {
+        "date": "2026-12-10",
+        "result": "unverified",
+        "reason": "Public video retrieval unavailable; no product anchor evidence"
+      }
     },
     {
       "id": "7687518238690888980",
@@ -440,6 +490,25 @@
       "status": "open",
       "priority": 3,
       "note": "site: search returned no results; not proof of non-indexing. Confirm Search Console ownership/coverage if authorized."
+    },
+    {
+      "id": "holiday-editorial-2026",
+      "status": "pending_production_verification",
+      "commit": "3e0325b9de43f0f052b03634e46ea21b9e874de2",
+      "url": "https://linh-nhi-mac-dep.onrender.com/phoi-do-noel-nu/",
+      "published_at": null,
+      "video_ids": [
+        "7691340945538731272",
+        "7691698859004693767",
+        "7691706191306607880"
+      ],
+      "measurement": {
+        "campaign_path": "/phoi-do-noel-nu/",
+        "search_console": "authorization not available in current session",
+        "outbound_clicks": null,
+        "tiktok_attribution": null
+      },
+      "note": "Editorial only; no product or affiliate claim. Source and three posters verified; Render still shows earlier live commit. No verified impressions or clicks."
     }
   ],
   "metrics": {
