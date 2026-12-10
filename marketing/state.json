@@ -607,10 +607,11 @@
     },
     {
       "id": "showcase-cta",
-      "status": "deploy_in_progress",
+      "status": "live_render_public_http_unverified",
       "commit": "f071cc0368cbb3a00865a14dc974d951d0c46e6d",
       "deploy_id": "dep-dcd5coivcj2c73bjn1n0",
-      "note": "Homepage and watch-page fallback use owner-provided showcase; keep video original links. Recheck live deployment. Do not report showcase clicks as product clicks."
+      "note": "Render confirmed live; no visitor-side verification or customer traffic measured. Owner requests no further website changes.",
+      "render_live_at": "2026-12-10T07:36:29.377371Z"
     }
   ],
   "metrics": {
