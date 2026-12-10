@@ -517,15 +517,15 @@
     },
     {
       "id": "editorial-collab-sml",
-      "status": "qualified_contact_not_sent",
+      "status": "cancelled_by_owner",
       "url": "https://sml.edu.vn/lien-he",
-      "note": "Public page explicitly invites OOTD contributions and cooperation. Pitch useful original seasonal styling editorial with disclosed AI/affiliate status and direct original TikTok link; verify acceptance and terms, no fees or fabricated claims. No authorized email/form submission available in current session."
+      "note": "Cancelled by owner directive 2026-12-10: independent organic growth only; no outreach or partnership. No outreach previously sent."
     },
     {
       "id": "creator-collab-owl",
-      "status": "conditional_contact_not_sent",
+      "status": "cancelled_by_owner",
       "url": "https://owlbrand.vn/pages/tim-kiem-creator-dong-hanh-cung-owl-brand",
-      "note": "Public creator invitation includes affiliate options; only pursue zero-cost TikTok commission and reuse of existing clips if brand/product match verified, no new filming. No outreach sent."
+      "note": "Cancelled by owner directive 2026-12-10: independent organic growth only; no outreach or partnership. No outreach previously sent."
     }
   ],
   "metrics": {
@@ -539,6 +539,6 @@
     "no_spam": true,
     "no_private_data_in_repo": true,
     "review_hours": 48,
-    "growth_cycle": "Opportunity → analysis → execute → verify → evaluate → optimize. Do not re-research known blocked social tools. Prioritize owned existing assets and permission-based editorial distribution; do not use communities prohibiting promotional links (Webtretho rules https://www.webtretho.vn/f/cac-quy-dinh-cua-dien-dan/quy-dinh-cua-dien-dan-webtretho-50995). No new services without verified integration; preserve KPI and existing schedules."
+    "growth_cycle": "Opportunity → analysis → execute → verify → evaluate → optimize. Independent organic growth only, no partner/KOL/KOC/creator/brand/media outreach or cooperation; no new filming or paid ads. Prioritize existing 57 videos, search visibility and legitimate independent free distribution to original TikTok clips, no new services without verified integration. Do not repeat known blockers. Preserve existing KPI, deadlines and schedules; report at 17:00 Vietnam time or for essential authorization only."
   }
 }
