@@ -3,7 +3,7 @@
   "observed_date": "2026-12-10",
   "source": "https://shop.tiktok.com/streamer/showcase/product/list",
   "surface": "Showcase Products / Buy now",
-  "product_count": 137,
+  "product_count": 138,
   "verified_individual_links": 0,
   "verification_notes": "Signed-in creator inventory, seven pages. Public short link reached a native app showcase route. Desktop row actions offered Hide, Edit and Remove. On product 1735005563217348251 the title showed a tooltip and Edit opened Product Images. No creator product affiliate URL was observed. Null means unverified. Video association was not tested. Follow-up: a creator product share URL was verified for product 1731775935398119150. Commission eligibility is unconfirmed.",
   "products": [
@@ -869,6 +869,19 @@
       "name": "ÁO CỔ ĐỔ THUN GIẤY -chất liệu vải THUN GIẤY tôn dáng phù hợp mọi hoàn cảnh đi chơi đi học, đi làm đều xinh 5 size- 5 màu : NÂU ĐẬM, ĐEN, ĐỎ MẬN, KEM",
       "shop": "BGV STORE",
       "affiliate_url": null
+    },
+    {
+      "product_id": "1736642498967340286",
+      "name": "Đầm Maxi Chấm Bi Tay Phồng Cổ V Dáng Dài Thanh Lịch Vintage Đi Chơi Dự Tiệc",
+      "shop": "MIMI FASHION SHOP",
+      "affiliate_url": null,
+      "showcase_status": "Live",
+      "estimated_commission_vnd": 24900,
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGNmAyFF/",
+        "destination_verified": true,
+        "payout_verified": false
+      }
     }
   ]
 }
