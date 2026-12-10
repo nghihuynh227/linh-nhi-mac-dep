@@ -4,9 +4,10 @@ import argparse
 import json
 import re
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "studio-catalog.json"
@@ -102,7 +103,7 @@ def main():
         ap.error("--write requires --reviewed-input")
     selected = args.reviewed_input or OUT
     try:
-        clean = normalize(json.loads(selected.read_text()), reviewed=args.reviewed_input is not None, today=date.today(), root=ROOT)
+        clean = normalize(json.loads(selected.read_text()), reviewed=args.reviewed_input is not None, today=datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date(), root=ROOT)
         if args.write:
             temporary = OUT.with_suffix(".tmp")
             temporary.write_text(json.dumps(clean, ensure_ascii=False, indent=2) + "\n")

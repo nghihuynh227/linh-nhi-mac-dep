@@ -1,11 +1,12 @@
 """NHI STUDIO static storefront. Only curator-approved catalog rows are public."""
 import json
-import re
-from datetime import date, timedelta
+from datetime import datetime
 from html import escape
 from pathlib import Path
-from shutil import copytree
-from urllib.parse import urlsplit
+from shutil import copytree, rmtree
+from zoneinfo import ZoneInfo
+
+from scripts.sync_studio_catalog import public_row
 
 SHOP = "/cua-hang/"
 CHANNEL = "https://www.tiktok.com/@linhnhi.2k04"
@@ -25,35 +26,11 @@ def e(value):
 
 
 def eligible(out, row):
-    if not isinstance(row, dict) or row.get("verification_status") != "verified_creator":
-        return False
-    if row.get("attribution_channel") != "tiktok" or row.get("asset_rights_verified") is not True:
-        return False
-    if not re.fullmatch(r"\d{19}", str(row.get("id", ""))):
-        return False
-    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(row.get("slug", ""))):
-        return False
-    if any(not isinstance(row.get(key), str) or not row[key].strip() for key in ("title", "category", "description", "shop")):
-        return False
     try:
-        verified = date.fromisoformat(row.get("verified_at", ""))
-        link = urlsplit(row.get("affiliate_url", ""))
-        if not date.today() - timedelta(days=7) <= verified <= date.today():
-            return False
-        if (link.scheme != "https" or not link.path.strip("/") or link.fragment
-                or link.username or link.password or link.port):
-            return False
-        # Ordinary /view/product URLs are not evidence of commission.
-        if link.hostname not in {"vt.tiktok.com", "vm.tiktok.com"}:
-            return False
-    except (TypeError, ValueError):
+        checked = public_row(row, datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date(), out.resolve().parent)
+        return checked == row
+    except (TypeError, ValueError, KeyError, AttributeError):
         return False
-    images = row.get("images")
-    return (isinstance(images, list) and bool(images)
-            and all(isinstance(m, dict) and isinstance(m.get("alt"), str) and m["alt"].strip()
-                    and isinstance(m.get("src"), str)
-                    and re.fullmatch(r"/media/[a-zA-Z0-9_.-]+\.(?:jpe?g|webp|png|avif)", m["src"])
-                    and (out / m["src"][1:]).is_file() for m in images))
 
 
 def catalog(out):
@@ -64,8 +41,8 @@ def catalog(out):
     if data.get("version") != 1 or not isinstance(data.get("products"), list):
         raise ValueError("Expected catalog version 1 and a products array")
     rows = [row for row in data["products"] if eligible(out, row)]
-    if len({r["slug"] for r in rows}) != len(rows) or len({r["id"] for r in rows}) != len(rows):
-        raise ValueError("Duplicate public product slug or ID")
+    if any(len({r[key] for r in rows}) != len(rows) for key in ("slug", "id", "affiliate_url")):
+        raise ValueError("Duplicate public SKU, slug, or link")
     return rows
 
 
@@ -104,8 +81,8 @@ def page(base, title, desc, path, body, picture="/studio/logo.svg", noindex=Fals
 <nav aria-label="Main navigation" lang="en"><a href="/cua-hang/">Shop</a><a href="/lookbook/">Lookbook</a><a href="/#style-guides">Style Guides</a><a href="/da-luu/">Saved <small data-save-count>0</small></a></nav>
 </div></header><main id="content">{body}</main>
 <footer class="foot"><div class="frame foot-grid"><div><a class="wordmark" href="/" lang="en">NHI STUDIO<span>STYLE YOUR EVERYDAY</span></a><p>Gợi ý phối đồ và chọn trang phục phù hợp hơn cho mỗi ngày.</p></div>
-<div><a href="/cua-hang/" lang="en">Shop</a><a href="/lookbook/" lang="en">Lookbook</a><a href="{CHANNEL}" target="_blank" rel="noopener">TikTok @linhnhi.2k04 ↗</a></div>
-<div><strong lang="en">Affiliate disclosure</strong><p>{DISCLOSURE}</p></div>
+<div><a href="/cua-hang/" lang="en">Shop</a><a href="/lookbook/" lang="en">Lookbook</a><a href="{CHANNEL}" target="_blank" rel="noopener">TikTok @linhnhi.2k04</a></div>
+<div><strong lang="en">Affiliate disclosure</strong><p>{DISCLOSURE}</p><p><a href="/about/" lang="en">About</a> · <a href="/privacy/" lang="en">Privacy</a></p></div>
 </div></footer></body></html>"""
 
 
@@ -139,20 +116,23 @@ def product_cards(rows):
 def build_storefront(out, base):
     copytree("studio-assets", out / "studio", dirs_exist_ok=True)
     rows = catalog(out)
+    shop_output = out / SHOP.strip("/")
+    if shop_output.is_dir():
+        rmtree(shop_output)  # Only generated storefront pages, never source media.
     saves = "/da-luu/"
     heroimg = '/media/linh-nhi-cover.webp'
-    guides = "".join(f'<a href="{href}"><span class="kicker" lang="en">{kind}</span><strong>{title}</strong><span aria-hidden="true">↗</span></a>'
+    guides = "".join(f'<a href="{href}"><span class="kicker" lang="en">{kind}</span><strong>{title}</strong><span class="arrow-ne" aria-hidden="true"></span></a>'
                      for kind, title, href in GUIDES)
     featured = (f'<div class="tiles">{product_cards(rows[:6])}</div>' if rows else
-                 '<p>Chưa có sản phẩm nào đủ dữ liệu và liên kết đã xác minh để đăng bán. Bạn có thể xem phom từ lookbook và tham khảo cách chọn size trước.</p>')
+                 '<p>Chưa có sản phẩm nào đủ dữ liệu và liên kết đã xác minh để giới thiệu. Bạn có thể xem phom từ lookbook và tham khảo cách chọn size trước.</p>')
     home = f"""<section class="hero frame">
 <div class="hero-copy"><p class="kicker" lang="en">THE EVERYDAY EDIT · VOL. 01</p>
-<h1>Style your<br><em>everyday.</em></h1><p>Chọn đồ theo dịp, xem phom qua clip thật và tìm cảm hứng từ những món bạn đã có.</p>
-<div class="actions"><a class="pill solid" href="{SHOP}" lang="en">Explore the shop <span aria-hidden="true">↗</span></a><a class="line" href="/lookbook/" lang="en">View lookbook</a></div></div>
+<h1 lang="en">Style your<br><em>everyday.</em></h1><p>Chọn đồ theo dịp, xem phom qua clip thật và tìm cảm hứng từ những món bạn đã có.</p>
+<div class="actions"><a class="pill solid" href="{SHOP}" lang="en">Explore the shop <span class="arrow-ne" aria-hidden="true"></span></a><a class="line" href="/lookbook/" lang="en">View lookbook</a></div></div>
 <figure class="hero-photo">{image(heroimg, 'Linh Nhi mặc đầm trắng ngà đính hoa hồng nhạt', 'width="720" height="1280" fetchpriority="high"')}
 <figcaption lang="en">LOOKBOOK / 01 <span>STYLE INSPIRATION</span></figcaption></figure></section>
-<section class="frame block" id="video-noi-bat"><div class="section-head"><div><p class="kicker" lang="en">THE LOOKBOOK</p><h2>Ba cách lên đồ</h2></div><a class="line" href="/lookbook/#video" lang="en">All videos ↗</a></div><div class="tiles" id="video">{look_cards()}</div></section>
-<section class="frame block" id="featured"><div class="section-head"><div><p class="kicker" lang="en">THE STUDIO SHOP</p><h2>Chọn lọc từ TikTok Shop</h2></div><a class="line" href="{SHOP}" lang="en">Shop directory ↗</a></div>{featured}</section>
+<section class="frame block" id="video-noi-bat"><div class="section-head"><div><p class="kicker" lang="en">THE LOOKBOOK</p><h2>Ba cách lên đồ</h2></div><a class="line" href="/lookbook/#video" lang="en">All videos</a></div><div class="tiles" id="video">{look_cards()}</div></section>
+<section class="frame block" id="featured"><div class="section-head"><div><p class="kicker" lang="en">THE STUDIO SHOP</p><h2>Chọn lọc từ TikTok Shop</h2></div><a class="line" href="{SHOP}" lang="en">Shop directory</a></div>{featured}</section>
 <section class="guide-band" id="style-guides"><div class="frame block"><p class="kicker" lang="en">THE FIT NOTES</p><h2>Chọn đồ theo cách bạn mặc</h2><div class="guide-grid">{guides}</div></div></section>"""
     store_page(out, "/", page(base, "NHI STUDIO | Thời trang nữ và bí quyết phối đồ", "Khám phá thời trang nữ cùng NHI STUDIO: lookbook của Linh Nhi, hướng dẫn chọn size và các sản phẩm TikTok Shop có liên kết đã xác minh.", "/", home, heroimg))
     cats = "".join(f'<option value="{e(c)}">{e(c)}</option>' for c in sorted({r["category"] for r in rows}))
@@ -164,13 +144,23 @@ def build_storefront(out, base):
     grid = f'<div class="tiles" data-grid>{product_cards(rows)}</div>' if rows else ""
     empty = """<div class="empty"><p class="kicker" lang="en">CURATION IN PROGRESS</p><h2>Danh mục đang được kiểm tra</h2>
 <p>Studio chỉ đăng sản phẩm khi nguồn hình ảnh và liên kết tiếp thị được xác minh. Trong lúc đó, bạn có thể xem các video phối đồ hoặc học cách so size.</p>
-<div class="actions"><a class="pill solid" href="/lookbook/" lang="en">View lookbook ↗</a><a class="line" href="/#style-guides" lang="en">Read style guides</a></div></div>"""
+<div class="actions"><a class="pill solid" href="/lookbook/" lang="en">View lookbook</a><a class="line" href="/#style-guides" lang="en">Read style guides</a></div></div>"""
     shop = f"""<section class="frame listing"><p class="kicker" lang="en">THE SHOP DIRECTORY</p><h1 lang="en">Shop the edit.</h1><p>{DISCLOSURE}</p>
 {controls if rows else ''}<p data-count role="status" aria-live="polite" lang="en"></p>
 {grid or empty}</section>"""
     store_page(out, SHOP, page(base, "Shop | NHI STUDIO", "Danh mục thời trang nữ tại NHI STUDIO. Chỉ đăng liên kết đã được xác minh.", SHOP, shop, heroimg, noindex=not rows))
-    saved = f"""<section class="frame listing" data-saved><p class="kicker" lang="en">YOUR SELECTION</p><h1 lang="en">Saved items.</h1><p>Danh sách lưu trên trình duyệt này, không cần tài khoản.</p><p data-count role="status" lang="en">No saved products yet.</p>{grid}<a class="line" href="{SHOP}" lang="en">Back to shop ↗</a></section>"""
+    saved = f"""<section class="frame listing" data-saved><p class="kicker" lang="en">YOUR SELECTION</p><h1 lang="en">Saved items.</h1><p>Danh sách lưu trên trình duyệt này, không cần tài khoản.</p><p data-count role="status" lang="en">No saved products yet.</p>{grid}<a class="line" href="{SHOP}" lang="en">Back to shop</a></section>"""
     store_page(out, saves, page(base, "Saved | NHI STUDIO", "Các món bạn đã lưu trên trình duyệt này.", saves, saved, heroimg, noindex=True))
+    about = f"""<article class="frame listing"><p class="kicker" lang="en">OUR STUDIO</p><h1 lang="en">About NHI STUDIO</h1>
+<p>NHI STUDIO là lookbook và cẩm nang chọn đồ nữ của Linh Nhi. Xem cách phối từ video gốc, đối chiếu số đo với một món đang mặc vừa và kiểm tra thông tin với người bán trước khi đặt.</p>
+<h2 lang="en">How it works</h2><p>{DISCLOSURE}</p><p>Studio không giữ hàng, nhận tiền, giao hàng hay xử lý đơn. Kiểm tra giá cuối cùng, vận chuyển và đổi trả trên TikTok Shop.</p>
+<h2 lang="en">Contact</h2><p>Kết nối với Linh Nhi tại <a href="{CHANNEL}" rel="noopener">@linhnhi.2k04</a>.</p></article>"""
+    privacy = """<article class="frame listing"><p class="kicker" lang="en">SITE INFORMATION</p><h1 lang="en">Privacy</h1>
+<p>Bạn không cần đăng ký tài khoản để dùng website. Các món đã lưu được ghi trong bộ nhớ của trình duyệt trên thiết bị này; bạn có thể xóa chúng bằng cách bỏ lưu từng món hoặc xóa dữ liệu trang web trong trình duyệt.</p>
+<h2 lang="en">Analytics</h2><p>Bản này không dùng công cụ phân tích khách truy cập. Nhà cung cấp máy chủ có thể xử lý thông tin kỹ thuật cần thiết để phục vụ trang.</p>
+<h2 lang="en">External links</h2><p>Khi mở TikTok hoặc TikTok Shop, bạn chuyển sang dịch vụ do TikTok điều hành. Hoạt động bên đó tuân theo chính sách riêng tư của TikTok.</p></article>"""
+    store_page(out, "/about/", page(base, "About | NHI STUDIO", "Về lookbook, cách chọn đồ và tiếp thị liên kết tại NHI STUDIO.", "/about/", about, heroimg))
+    store_page(out, "/privacy/", page(base, "Privacy | NHI STUDIO", "Cách website sử dụng bộ nhớ trình duyệt và liên kết bên ngoài.", "/privacy/", privacy, heroimg))
     for row in rows:
         path = product_path(row)
         p = price(row)
@@ -181,12 +171,12 @@ def build_storefront(out, base):
         rating = row.get("rating")
         rating_count = row.get("rating_count")
         review = f'<p><strong>{rating:g}/5</strong> · {rating_count} đánh giá trên TikTok Shop</p>' if type(rating) in (int,float) and 0 < rating <= 5 and type(rating_count) is int and rating_count > 0 else ""
-        product = f"""<article class="frame listing"><a class="line" href="{SHOP}" lang="en">← Back to shop</a>
+        product = f"""<article class="frame listing"><a class="line" href="{SHOP}" lang="en">Back to shop</a>
 <div class="detail"><div class="gallery">{images}</div><section class="info">
 <p class="kicker">{e(row['category'])} · {e(row['shop'])}</p><h1>{e(row['title'])}</h1><p>{e(row['description'])}</p>
 {f'<p class="price">{p}</p><p>Giá ghi nhận khi kiểm tra. Xem giá hiện tại và tồn kho trên TikTok Shop.</p>' if p else ''}
 {review}{options}<p lang="en">Last checked: <time datetime="{row['verified_at']}">{row['verified_at']}</time></p>
-<div class="actions"><a class="pill solid" href="{e(row['affiliate_url'])}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-verified="{row['verified_at']}" lang="en" hidden>View on TikTok Shop ↗</a>
+<div class="actions"><a class="pill solid" href="{e(row['affiliate_url'])}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-verified="{row['verified_at']}" lang="en" hidden>View on TikTok Shop</a>
 <button type="button" data-save="{e(row['slug'])}" aria-pressed="false" lang="en" hidden>Save</button></div><p class="disclosure">{DISCLOSURE}</p></section></div></article>"""
         store_page(out, path, page(base, row["title"] + " | NHI STUDIO", row["description"], path, product, row["images"][0]["src"]))
-    return [SHOP, *(product_path(row) for row in rows)] if rows else []
+    return ["/about/", "/privacy/"] + ([SHOP, *(product_path(row) for row in rows)] if rows else [])
