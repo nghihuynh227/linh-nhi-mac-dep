@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-10",
+  "slot": "bootstrap",
+  "status": "completed",
+  "checks": {
+    "inventory_count": 57,
+    "unique_ids": true,
+    "all_urls_match": true,
+    "verified_products": 0,
+    "queue_refs_valid": true,
+    "no_duplicate_queue_ids": true
+  },
+  "actions": [
+    "Initialized branch marketing-ops and durable state",
+    "Read 57 video records and validated IDs",
+    "Verified source CTA commit on main; Render latest live commit differs",
+    "Created 3 recurring work schedules; 17h reporting linked; paused duplicate weekly SEO"
+  ],
+  "evidence": [
+    "https://github.com/nghihuynh227/linh-nhi-mac-dep/commit/d0b1cfe3dd6ebfff7fe161ba3ff240e523ea770c",
+    "https://trends.google.com/trending?geo=VN",
+    "https://tikwm.com/video/7713320706892778773.html"
+  ],
+  "blockers": [
+    "No authorized TikTok/Shop publishing or analytics",
+    "Render production CTA not yet verified",
+    "Web fetch of public website and sitemap unavailable"
+  ],
+  "next": [
+    "12h verify production and check available distribution routes",
+    "Do not represent seasonal draft as published"
+  ]
+}
