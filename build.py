@@ -128,7 +128,7 @@ def cards(items, defer_posters=False):
         else:
             title = escape(item["Nhóm theo caption"])
         result.append(f"""<li class="card" data-clip="{vid}" data-categories="{escape(item["Nhóm theo caption"])}"><div class="media">{video_player(vid, lazy=defer_posters)}{favorite_button(vid)}</div>
-<div class="card-heading"><p class="eyebrow">{escape(item["Nhóm theo caption"])}</p><h3>{title}</h3>{purchase_button(item)}</div></li>""")
+<div class="card-heading"><p class="eyebrow">{escape(item["Nhóm theo caption"])}</p><h3>{title}</h3><a class="text-link" href="{escape(item["Link video TikTok"])}" target="_blank" rel="noopener noreferrer">Xem video gốc trên TikTok</a>{purchase_button(item)}</div></li>""")
     return '<ul class="cards">' + "".join(result) + "</ul>"
 
 def purchase_panel(item):
