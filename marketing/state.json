@@ -480,10 +480,11 @@
     },
     {
       "id": "verify-render-cta",
-      "status": "pending_production_verification",
+      "status": "deploy_in_progress",
       "commit": "d0b1cfe3dd6ebfff7fe161ba3ff240e523ea770c",
       "latest_live_commit": "8fce5091e34b013365b06f5271de327ac7d43023",
-      "note": "Render deploy list still shows previous commit; source CTA present on main; public HTTP fetch unavailable. Recheck deploy and logs in next scheduled slot."
+      "note": "Auto-deploy did not start for existing main commit 3e0325b9de43f0f052b03634e46ea21b9e874de2 after multiple checks. Manual redeploy of existing commit accepted by Render; build_in_progress. Check deploy once at next shift; do not redeploy again while building. Public HTTP tool cannot access campaign URL; do not count as published until independently verified.",
+      "deploy_id": "dep-dcd4qdavcj2c73bhs4dg"
     },
     {
       "id": "verify-google-index",
@@ -493,7 +494,7 @@
     },
     {
       "id": "holiday-editorial-2026",
-      "status": "pending_production_verification",
+      "status": "deploy_in_progress",
       "commit": "3e0325b9de43f0f052b03634e46ea21b9e874de2",
       "url": "https://linh-nhi-mac-dep.onrender.com/phoi-do-noel-nu/",
       "published_at": null,
@@ -508,7 +509,20 @@
         "outbound_clicks": null,
         "tiktok_attribution": null
       },
-      "note": "Editorial only; no product or affiliate claim. Source and three posters verified; Render still shows earlier live commit. No verified impressions or clicks."
+      "note": "Auto-deploy did not start for existing main commit 3e0325b9de43f0f052b03634e46ea21b9e874de2 after multiple checks. Manual redeploy of existing commit accepted by Render; build_in_progress. Check deploy once at next shift; do not redeploy again while building. Public HTTP tool cannot access campaign URL; do not count as published until independently verified.",
+      "deploy_id": "dep-dcd4qdavcj2c73bhs4dg"
+    },
+    {
+      "id": "editorial-collab-sml",
+      "status": "qualified_contact_not_sent",
+      "url": "https://sml.edu.vn/lien-he",
+      "note": "Public page explicitly invites OOTD contributions and cooperation. Pitch useful original seasonal styling editorial with disclosed AI/affiliate status and direct original TikTok link; verify acceptance and terms, no fees or fabricated claims. No authorized email/form submission available in current session."
+    },
+    {
+      "id": "creator-collab-owl",
+      "status": "conditional_contact_not_sent",
+      "url": "https://owlbrand.vn/pages/tim-kiem-creator-dong-hanh-cung-owl-brand",
+      "note": "Public creator invitation includes affiliate options; only pursue zero-cost TikTok commission and reuse of existing clips if brand/product match verified, no new filming. No outreach sent."
     }
   ],
   "metrics": {
@@ -521,6 +535,7 @@
     "no_fake_traffic": true,
     "no_spam": true,
     "no_private_data_in_repo": true,
-    "review_hours": 48
+    "review_hours": 48,
+    "growth_cycle": "Opportunity → analysis → execute → verify → evaluate → optimize. Do not re-research known blocked social tools. Prioritize owned existing assets and permission-based editorial distribution; do not use communities prohibiting promotional links (Webtretho rules https://www.webtretho.vn/f/cac-quy-dinh-cua-dien-dan/quy-dinh-cua-dien-dan-webtretho-50995). No new services without verified integration; preserve KPI and existing schedules."
   }
 }
