@@ -2,3 +2,6 @@
 .arrow-ne{display:inline-block;position:relative;width:.64em;height:.64em;flex:none;border-top:1px solid currentColor;border-right:1px solid currentColor;margin-inline-start:.12em}.arrow-ne:before{content:"";position:absolute;left:-.12em;top:.24em;width:1em;height:1px;background:currentColor;transform:rotate(-45deg);transform-origin:center}.guide-grid a .arrow-ne{align-self:center;margin-inline:.35em}
 @media(min-width:721px){.hero h1{font-size:clamp(3rem,6vw,5.5rem)}.hero-copy{padding-block:clamp(35px,4vw,62px)}.hero-photo{display:flex;align-items:end}.hero-photo img{position:absolute;inset:0;height:100%;object-position:center 18%}.hero-photo figcaption{position:relative}}
 @media(max-width:720px){.hero-photo img{aspect-ratio:6/5;object-position:center 12%}}
+
+.gallery a{display:block}
+[data-share-result]{font-size:.86rem}

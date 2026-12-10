@@ -99,7 +99,9 @@ WATCH_FEATURED = {**FEATURED, **{
 assert len({data[0] for data in WATCH_FEATURED.values()}) == len(WATCH_FEATURED)
 
 def nav(path):
-    links = ['<a href="/#video">Lookbook</a>'] if inline_videos else []
+    links = [f'<a href="{"/lookbook/" if STUDIO else "/"}#video">Lookbook</a>'] if inline_videos else []
+    if not STUDIO:
+        links.append('<a href="/nhi-studio/">NHI STUDIO</a>')
     for tag, (slug, *_rest) in GROUPS.items():
         current = ' aria-current="page"' if f'/{slug}/' == path else ''
         links.append(f'<a href="/{slug}/"{current}>{tag}</a>')
@@ -107,6 +109,10 @@ def nav(path):
 
 def shell(path, title, desc, main, poster=None):
     canonical = BASE + path
+    library = "/lookbook/" if STUDIO else "/"
+    brand = ("<span class=\"wordmark\">NHI STUDIO</span>" if STUDIO else
+             '<span class="wordmark">Linh Nhi<span aria-hidden="true">.</span></span><span class="brand-sub">Mặc Đẹp</span>')
+    footer_brand = "NHI STUDIO" if STUDIO else "Linh Nhi <i>Mặc Đẹp</i>"
     share_image = f'<meta property="og:image" content="{BASE}/media/{poster}.jpg"><meta property="og:image:alt" content="{escape(title)}"><meta name="twitter:card" content="summary_large_image">' if poster else ''
     return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -117,10 +123,10 @@ def shell(path, title, desc, main, poster=None):
 <meta name="theme-color" content="#eae6fc"><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css?v={STYLE_REV}"><script src="/site.js?v={SCRIPT_REV}" defer></script></head>
 <body><a class="skip" href="#noi-dung">Đến nội dung</a>
-<header class="top"><div class="wrap bar"><a class="brand" href="/"><span class="wordmark">Linh Nhi<span aria-hidden="true">.</span></span><span class="brand-sub">Mặc Đẹp</span></a>
-<nav aria-label="Danh mục">{nav(path)}</nav><a class="saved-link" href="/?da-luu=1#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg><span>Đã lưu</span></a></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="/">{brand}</a>
+<nav aria-label="Danh mục">{nav(path)}</nav><a class="saved-link" href="{library}?da-luu=1#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg><span>Đã lưu</span></a></div></header>
 <main id="noi-dung">{main}</main>
-<footer class="footer"><div class="wrap foot"><div><a class="brand" href="/">Linh Nhi <i>Mặc Đẹp</i></a><p>Video phối đồ và mẹo chọn size.</p></div>
+<footer class="footer"><div class="wrap foot"><div><a class="brand" href="/">{footer_brand}</a><p>Video phối đồ và mẹo chọn size.</p></div>
 <a href="{CHANNEL}" target="_blank" rel="noopener">@linhnhi.2k04 trên TikTok</a></div></footer>
 </body></html>"""
 
@@ -385,9 +391,22 @@ for vid, (slug, title, tip, category) in WATCH_FEATURED.items():
             f"<video:{key}>{xml_escape(value)}</video:{key}>" for key, value in fields.items()
         ) + "</video:video>"
 urls = ["/", FLORAL_PATH, CAMPAIGN_PATH, HOLIDAY_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in WATCH_FEATURED.values())]
+from studio import SEASONAL, build_storefront
+
+write(SEASONAL, "Phối đồ Noel, Tết Dương lịch và Tết 2027 | NHI STUDIO",
+      "Ba cách phối đồ nữ cho Noel, tiệc cuối năm và Tết 2027. Tham khảo màu sắc, dáng váy và cách chọn size.",
+      f"""<article class="wrap guide"><a class="back" href="{"/" if STUDIO else "/nhi-studio/"}">NHI STUDIO</a>
+<h1>Phối đồ Noel, Tết Dương lịch và Tết 2027</h1>
+<div class="tips">
+<section><h2>Noel: đỏ đô, trắng ngà và đen</h2><p>Chọn một món đỏ đô làm điểm nhấn rồi phối với giày hoặc túi đen. Nếu muốn dùng váy trắng ngà có hoa, thử áo khoác trơn và túi nhỏ cùng tông.</p><a href="{HOLIDAY_PATH}">Xem ba cách phối đồ Noel</a></section>
+<section><h2>Tiệc năm mới: váy chấm bi và phụ kiện trơn</h2><p>Chọn túi và giày trùng với một màu trong họa tiết. Ướm chiều dài váy bằng chiếc bạn đang mặc vừa và xem đường eo lúc bước đi.</p><a href="/video-vay-nu/">Xem clip để hình dung phom váy</a></section>
+<section><h2>Tết 2027: set đồ để mặc lại</h2><p>Mặc nguyên set khi đi chúc Tết. Cho buổi cà phê hôm sau, giữ chân váy hoặc quần và thay bằng áo trơn. Thử ngồi và bước vài bước để kiểm tra độ thoải mái.</p><a href="/set-do-nu/">Xem ba cách phối một set đồ</a></section>
+</div></article>""")
+urls.append(SEASONAL)
 if STUDIO:
-    from studio import build_storefront
     urls += ["/lookbook/", *build_storefront(OUT, BASE)]
+else:
+    build_storefront(OUT, BASE, preview=True)
 guide_image = f"<image:image><image:loc>{xml_escape(BASE + '/media/cach-do-ngang-nguc-ao-50-cm.png')}</image:loc></image:image>"
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + "".join(
     f"<url><loc>{xml_escape(BASE + url)}</loc>{video_entries.get(url, '')}{guide_image if url == '/ao-thun/' else ''}</url>" for url in urls

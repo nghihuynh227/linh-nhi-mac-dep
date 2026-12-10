@@ -53,6 +53,23 @@
     try { localStorage.setItem(key, JSON.stringify([...saved])); } catch {}
     refresh();
   });
+  const share = document.querySelector("[data-share]");
+  if (share && (navigator.share || navigator.clipboard)) {
+    share.hidden = false;
+    share.addEventListener("click", async () => {
+      const result = document.querySelector("[data-share-result]");
+      const url = document.querySelector('link[rel="canonical"]').href;
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, url });
+        else {
+          await navigator.clipboard.writeText(url);
+          result.textContent = "Link copied";
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") result.textContent = "Copy the address from your browser to share";
+      }
+    });
+  }
   for (const link of document.querySelectorAll("[data-affiliate-verified]")) {
     const expires = Date.parse(link.dataset.affiliateVerified + "T00:00:00+07:00") + 8 * 86400000;
     const disableIfExpired = event => {
