@@ -551,6 +551,13 @@
         "tiktok_views": null
       },
       "next": "Check new live URLs via a permitted public HTTP source if available; assess indexing and measured customer traffic, no repeated deploys or source edits without defect. No product mapping claims."
+    },
+    {
+      "id": "showcase-cta",
+      "status": "deploy_in_progress",
+      "commit": "f071cc0368cbb3a00865a14dc974d951d0c46e6d",
+      "deploy_id": "dep-dcd5coivcj2c73bjn1n0",
+      "note": "Homepage and watch-page fallback use owner-provided showcase; keep video original links. Recheck live deployment. Do not report showcase clicks as product clicks."
     }
   ],
   "metrics": {
@@ -565,5 +572,12 @@
     "no_private_data_in_repo": true,
     "review_hours": 48,
     "growth_cycle": "Opportunity → analysis → execute → verify → evaluate → optimize. Independent organic growth only, no partner/KOL/KOC/creator/brand/media outreach or cooperation; no new filming or paid ads. Prioritize existing 57 videos, search visibility and legitimate independent free distribution to original TikTok clips, no new services without verified integration. Do not repeat known blockers. Preserve existing KPI, deadlines and schedules; report at 17:00 Vietnam time or for essential authorization only."
+  },
+  "showcase": {
+    "url": "https://vt.tiktok.com/ZS95GW4FkT9we-RwPFq/",
+    "source": "owner-provided public share link",
+    "verified_destination": false,
+    "products_verified": 0,
+    "notes": "Public fetch inaccessible; do not infer product IDs, commissions or mappings. Showcase is a general shopping destination, not an individual product affiliate link."
   }
 }
