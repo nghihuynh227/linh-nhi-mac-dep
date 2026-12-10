@@ -215,6 +215,29 @@ write(CAMPAIGN_PATH, "Mặc đẹp không đoán size | Linh Nhi Mặc Đẹp",
 {tiktok_link(CHANNEL, "Mở kênh @linhnhi.2k04")}
 <nav class="campaign-jumps" aria-label="Chọn chủ đề">{campaign_jumps}</nav></section>
 <section class="wrap campaign-grid" aria-label="Ba clip phối đồ nữ">{campaign_html}</section>''', poster=CAMPAIGN[0][-1])
+
+HOLIDAY_PATH = "/phoi-do-noel-nu/"
+holiday_looks = [
+    ("7691340945538731272", "Áo đỏ đô phối chân váy trắng", "Nếu đã có chân váy trắng, thử phối áo đỏ đô và túi kem. Giữ phụ kiện đơn giản để màu đỏ là điểm nhấn."),
+    ("7691698859004693767", "Váy đen cổ trắng", "Cho buổi tối đi ăn hoặc hẹn bạn, phối cùng túi nhỏ màu đen và giày bệt nếu phải đi bộ nhiều."),
+    ("7691706191306607880", "Váy chấm bi thắt nơ", "Cho buổi cà phê ban ngày, thử giày Mary Jane hoặc giày bệt trơn và một chiếc túi nhỏ.")
+]
+assert all(vid in videos_by_id for vid, _, _ in holiday_looks)
+holiday_cards = "".join(
+    f'''<section><h2>{escape(name)}</h2><p>{escape(tip)}</p>
+<figure style="max-width:240px;margin:1rem 0"><img src="/media/{vid}.jpg" alt="{escape(name)}" loading="lazy" style="width:100%;height:auto"></figure>
+<div class="guide-actions">{tiktok_link(CHANNEL + "/video/" + vid, "Xem video gốc trên TikTok")}</div></section>'''
+    for vid,name,tip in holiday_looks if (OUT / "media" / f"{vid}.jpg").is_file()
+)
+write(HOLIDAY_PATH, "3 outfit đi chơi Noel nữ: đỏ đô, trắng và đen | Linh Nhi",
+      "Gợi ý phối đồ đi chơi Noel nữ từ áo đỏ đô, váy đen cổ trắng và váy chấm bi. Xem từng outfit qua video gốc của Linh Nhi trên TikTok.",
+      f'''<article class="wrap guide"><a class="back" href="/">Trang chủ</a>
+<p class="eyebrow">Gợi ý phối đồ cuối năm</p><h1>3 outfit đi chơi Noel nữ dễ phối</h1>
+<p>Chọn trang phục theo dịp: cà phê ban ngày, đi dạo hoặc ăn tối. Ưu tiên phối lại các món bạn đã có.</p>
+<div class="tips">{holiday_cards}</div><p>Hình ảnh mang tính gợi ý phối đồ; kiểm tra hình ảnh, số đo, chất liệu và giá từ shop trước khi mua. Chưa xác minh giỏ hàng cho các clip này.</p>
+<div class="guide-actions">{tiktok_link(CHANNEL,"Xem thêm outfit trên TikTok")}</div></article>''')
+holiday_teaser = f'''<aside class="wrap campaign-teaser"><div><p class="eyebrow">Cuối năm</p><h2>Đi chơi Noel mặc gì?</h2><p>Ba cách phối đỏ đô, trắng và đen từ những video của Nhi.</p></div><a class="secondary" href="{HOLIDAY_PATH}">Xem outfit Noel</a></aside>'''
+
 FLORAL_PATH = "/dam-sinh-nhat-trang-phoi-tui-mau-gi/"
 write(FLORAL_PATH, "Đầm sinh nhật trắng phối túi màu gì? | Linh Nhi",
       "Gợi ý phối túi kem, hồng phấn và bạc với đầm cúp ngực đính hoa. Xem ảnh outfit và khám phá thêm váy dự tiệc cùng Linh Nhi trên TikTok.",
@@ -256,6 +279,7 @@ write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
 <a class="mood-channel" href="{CHANNEL}" target="_blank" rel="noopener">TikTok của Nhi <span class="arrow-icon" aria-hidden="true"></span></a>
 </div></div></section>
 <section class="wrap edit section" id="video-noi-bat"><div class="section-head"><div><p class="eyebrow">Video phối đồ</p><h2>Look Nhi chọn</h2></div><a class="text-link" href="#video">Tất cả video</a></div><div class="spot-grid">{spotlights}</div></section>
+{holiday_teaser}
 {campaign_teaser}
 {video_section}
 <section class="category-band" aria-labelledby="danh-muc"><div class="wrap section"><div class="section-head"><div><p class="eyebrow">Cẩm nang</p><h2 id="danh-muc">Chọn đồ vừa vặn</h2></div></div><div class="tiles">{tiles}</div></div></section>''')
@@ -331,7 +355,7 @@ for vid, (slug, title, tip, category) in FEATURED.items():
         video_entries[f"/{slug}/"] = "<video:video>" + "".join(
             f"<video:{key}>{xml_escape(value)}</video:{key}>" for key, value in fields.items()
         ) + "</video:video>"
-urls = ["/", FLORAL_PATH, CAMPAIGN_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in FEATURED.values())]
+urls = ["/", FLORAL_PATH, CAMPAIGN_PATH, HOLIDAY_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in FEATURED.values())]
 guide_image = f"<image:image><image:loc>{xml_escape(BASE + '/media/cach-do-ngang-nguc-ao-50-cm.png')}</image:loc></image:image>"
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + "".join(
     f"<url><loc>{xml_escape(BASE + url)}</loc>{video_entries.get(url, '')}{guide_image if url == '/ao-thun/' else ''}</url>" for url in urls
