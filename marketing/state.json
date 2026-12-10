@@ -662,5 +662,78 @@
       "android": "Cloud runtime lacked KVM, Binder and an installed Android SDK or emulator. No Android boot tested."
     }
   },
-  "business_model": "TikTok Affiliate Creator only; not seller, no seller account management"
+  "business_model": "TikTok Affiliate Creator only; not seller, no seller account management",
+  "growth_kpi": {
+    "owner_directive_date": "2026-12-10",
+    "report_time": "17:00 Asia/Ho_Chi_Minh",
+    "allocation_percent": {
+      "distribution": 70,
+      "research": 20,
+      "measurement": 10
+    },
+    "metrics": [
+      "incremental_tiktok_views",
+      "new_followers",
+      "organic_interactions",
+      "product_clicks",
+      "orders",
+      "commission_vnd"
+    ],
+    "targets": {
+      "2026-12-17": [
+        5000,
+        50,
+        300,
+        100,
+        5,
+        100000
+      ],
+      "2026-12-24": [
+        20000,
+        200,
+        1000,
+        400,
+        20,
+        400000
+      ],
+      "2027-01-09": [
+        60000,
+        600,
+        3000,
+        1200,
+        60,
+        1500000
+      ]
+    },
+    "latest_session": {
+      "date": "2026-12-10",
+      "published": {
+        "type": "creator_comment",
+        "video_url": "https://www.tiktok.com/@linhnhi.2k04/video/7691706191306607880",
+        "verified": true,
+        "content": "Váy chấm bi đi cà phê phối với túi kem và giày búp bê là đủ xinh rồi 🎀 Nếu chọn size, nhớ đối chiếu số đo ngực và eo với bảng size của shop nha. Bạn thích phối với túi kem hay túi đen hơn?",
+        "count_toward_organic_interactions": false
+      },
+      "incremental_results": "unmeasured",
+      "inventory_screen": {
+        "total": 137,
+        "title_keyword_clothing_matches": 119,
+        "shortlist": [
+          {
+            "id": "1731775935398119150",
+            "reason": "Creator share ownership and product destination verified; video mapping and commission unconfirmed."
+          },
+          {
+            "id": "1735005563217348251",
+            "reason": "RioHub signed-in generation and exact destination verified; no payout or video mapping evidence."
+          },
+          {
+            "id": "1733605124644308843",
+            "reason": "Seasonal knitwear candidate; demand, price and commission not established."
+          }
+        ]
+      },
+      "next": "Verify product-video anchors before sales CTAs. Use actual buyer-intent responses, owned search distribution where available, and platform evidence to report KPI deltas."
+    }
+  }
 }
