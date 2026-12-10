@@ -765,7 +765,15 @@
         "payout_verified": false,
         "published": false
       },
-      "blocker": "TikTok LIVE Manager Add products displays Creator Partner Campaign Terms and Conditions after preview with both short link and standard product page URL; no acceptance submitted."
+      "blocker": "TikTok LIVE Manager Add products displays Creator Partner Campaign Terms and Conditions after preview with both short link and standard product page URL; no acceptance submitted.",
+      "terms_review": {
+        "date": "2026-12-10",
+        "url": "https://shop.tiktok.com/streamer/agreement/view?id=ttec_affiliate_partner_terms_pc",
+        "version": "2022-10-25",
+        "decision": "Do not proceed under no-partner/no-contract instruction. The exact linked terms require a direct arrangement with the affiliate partner, who is responsible for commission payment. Adding accepts partner rates. Campaign removal removes the item and ends eligibility. No fixed fee stated; partner-specific costs/splits not established.",
+        "showcase_count_observed": 137,
+        "existing_link_check": "5115 link still present in RioHub history; no attributable order shown. No new distribution verified this session."
+      }
     }
   },
   "business_model": "TikTok Affiliate Creator only; not seller, no seller account management",
