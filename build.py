@@ -131,6 +131,16 @@ def cards(items, defer_posters=False):
 <div class="card-heading"><p class="eyebrow">{escape(item["Nhóm theo caption"])}</p><h3>{title}</h3><a class="text-link" href="{escape(item["Link video TikTok"])}" target="_blank" rel="noopener noreferrer">Xem video gốc trên TikTok</a>{purchase_button(item)}</div></li>""")
     return '<ul class="cards">' + "".join(result) + "</ul>"
 
+def original_links(items):
+    items = list(items)
+    if not items:
+        return ""
+    links = "".join(
+        f'<li><a href="{escape(item["Link video TikTok"])}" target="_blank" rel="noopener noreferrer">Xem video {i} trên TikTok – {escape(item["Nhóm theo caption"])}</a></li>'
+        for i, item in enumerate(items, 1)
+    )
+    return f'<section class="wrap guide" aria-label="Video khác trên TikTok"><h2>{len(items)} video khác trên TikTok</h2><p>Các clip này chưa có bản phát trên web. Nhóm nội dung dựa theo caption, chưa xác minh sản phẩm hoặc giỏ hàng.</p><ul>{links}</ul></section>'
+
 def purchase_panel(item):
     button = purchase_button(item)
     return button if button else '<p class="product-pending">Chưa có link mua được xác minh cho look này.</p>'
@@ -282,6 +292,7 @@ write("/", "Linh Nhi Mặc Đẹp | Video phối đồ và chọn size",
 {holiday_teaser}
 {campaign_teaser}
 {video_section}
+{original_links(item for item in videos if video_id(item) not in inline_videos)}
 <section class="category-band" aria-labelledby="danh-muc"><div class="wrap section"><div class="section-head"><div><p class="eyebrow">Cẩm nang</p><h2 id="danh-muc">Chọn đồ vừa vặn</h2></div></div><div class="tiles">{tiles}</div></div></section>''')
 GUIDE_SEO = {
  "ao-thun": ("Cách chọn size áo thun nữ online", "So ngang ngực và chiều dài với chiếc áo đang mặc vừa. Có công cụ tính chênh lệch ngang áo theo cm và clip xem phom.", CAMPAIGN[1]),
@@ -332,7 +343,7 @@ for tag, (slug, label, headline, tips) in GROUPS.items():
 <a class="secondary" href="{CAMPAIGN_PATH}#{key}">Xem trên web</a></div></aside>'''
     write(f"/{slug}/", f"{headline} | Linh Nhi Mặc Đẹp", description,
           f"""<article class="wrap guide"><a class="back" href="/">Trang chủ</a><p class="eyebrow">{tag}</p><h1>{headline}</h1><div class="tips">{body}</div>
-{flat_width_answer + fit_tool if slug=="ao-thun" else ""}{further}</article>{related_videos}""",poster=poster)
+{flat_width_answer + fit_tool if slug=="ao-thun" else ""}{further}</article>{related_videos}{original_links(item for item in videos if video_id(item) not in inline_videos and tag in item["Nhóm theo caption"].split(" / "))}""",poster=poster)
 
 video_entries = {}
 for vid, (slug, title, tip, category) in FEATURED.items():
