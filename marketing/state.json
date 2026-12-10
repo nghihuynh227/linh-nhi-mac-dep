@@ -526,6 +526,31 @@
       "status": "cancelled_by_owner",
       "url": "https://owlbrand.vn/pages/tim-kiem-creator-dong-hanh-cung-owl-brand",
       "note": "Cancelled by owner directive 2026-12-10: independent organic growth only; no outreach or partnership. No outreach previously sent."
+    },
+    {
+      "id": "all-video-discovery-20261210",
+      "status": "live_render_public_http_unverified",
+      "deploy_id": "dep-dcd51i40916s73bdf580",
+      "commit": "be24a05f6e5fc099c72dfbf1ffb83ebfa7409171",
+      "render_live_at": "2026-12-10T07:12:33.711616Z",
+      "url": "https://linh-nhi-mac-dep.onrender.com/",
+      "changes": [
+        "Expose original links for every CSV video lacking inline media; fixture test 57 rows/13 inline/44 links passed",
+        "Five candidate watch pages only generated when MP4 and JPG exist; all 5 JPEG blobs checked; sitemap and internal card links use conditional watch list"
+      ],
+      "candidate_paths": [
+        "/video-vay-den-co-trang/",
+        "/video-ao-do-do-tay-dai/",
+        "/video-set-do-do-do/",
+        "/video-vay-ke-hong/",
+        "/video-ao-raglan-hong-meo/"
+      ],
+      "measurement": {
+        "holiday_http_request_count": null,
+        "reason": "Render returned empty metric series, not zero",
+        "tiktok_views": null
+      },
+      "next": "Check new live URLs via a permitted public HTTP source if available; assess indexing and measured customer traffic, no repeated deploys or source edits without defect. No product mapping claims."
     }
   ],
   "metrics": {
