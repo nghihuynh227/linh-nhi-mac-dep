@@ -129,6 +129,15 @@
         "studio": "TikTok Shop for Creators listed under Active programs for linhnhi.2k04. View displayed Scan QR to open the TikTok app. Opening the QR navigation destination in Cloud Browser landed on the TikTok App Store listing.",
         "mobile_web": "m.tiktok.com profile route returned 404 in desktop Cloud Browser. Mobile viewport emulation not available through browser controls.",
         "new_creator_link_verified": false
+      },
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGN5Tbtt/",
+        "creator": "@linhnhi.2k04",
+        "sub_id": "linhnhi-5115",
+        "date": "2026-12-10",
+        "destination_verified": true,
+        "source": "Signed-in RioHub generator with linhnhi.2k04 as the sole active default TikTok Shop connection; link appeared in history and TikTok opened exact product and seller.",
+        "payout_verified": false
       }
     },
     {
