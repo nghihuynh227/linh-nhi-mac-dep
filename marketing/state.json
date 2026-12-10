@@ -628,6 +628,24 @@
       "deploy_id": "dep-dcd5coivcj2c73bjn1n0",
       "note": "Render confirmed live; no visitor-side verification or customer traffic measured. Owner requests no further website changes.",
       "render_live_at": "2026-12-10T07:36:29.377371Z"
+    },
+    {
+      "id": "cardigan-noel-20261211",
+      "status": "blocked_pending_creator_link_and_distribution",
+      "date": "2026-12-11",
+      "source": "https://thanhnien.vn/thoi-trang-tre/ao-cardigan-ruc-rich-chiem-song-tu-do-mua-giang-sinh-185261206143023525.htm",
+      "candidate_product_ids": [
+        "1737182989281952875",
+        "1737039738443826183",
+        "1736017682468669334",
+        "1736614142401414829",
+        "1737248450387150277",
+        "1737511904546882865"
+      ],
+      "candidate_video_ids": [
+        "7687949269449379080"
+      ],
+      "decision": "Editorial seasonal signal only, not measured demand. Verify exact video anchor and creator share eligibility before promotion; no new publication."
     }
   ],
   "metrics": {
