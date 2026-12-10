@@ -649,7 +649,18 @@
     "verified_destination": false,
     "products_verified": 137,
     "notes": "Short URL led to a native showcase route that Cloud Browser could not display. Authenticated Creator desktop independently confirmed 137 unique products. No individual affiliate URL verified.",
-    "inventory_file": "marketing/showcase-products.json"
+    "inventory_file": "marketing/showcase-products.json",
+    "external_traffic_check": {
+      "date": "2026-12-10",
+      "guide": "https://seller-vn.tiktok.com/university/essay?knowledge_id=1679024774448913",
+      "destination": "Native Creator showcase route; observed AFFILIATE_UTM in TikTok redirect.",
+      "commission_eligibility": "unverified",
+      "product": "Existing owner-supplied XIXEOSHOP link resolves to exact product and matches Creator; commission eligibility remains unverified.",
+      "campaign": "LIVE Manager Open for registration list empty; no ETP campaign share URL obtained.",
+      "shop": "No official shop affiliate link obtained.",
+      "history": "Guide documents Link Performance analytics; no reusable URL history or Affiliate Orders verified in the logged-in browser.",
+      "android": "Cloud runtime lacked KVM, Binder and an installed Android SDK or emulator. No Android boot tested."
+    }
   },
   "business_model": "TikTok Affiliate Creator only; not seller, no seller account management"
 }
