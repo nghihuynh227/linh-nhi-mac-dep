@@ -517,6 +517,15 @@
           "unique_product_ids": 137,
           "verified_individual_links": 0,
           "next": "Resume when a creator product sharing surface is available. Keep null affiliate URLs out of product CTAs."
+        },
+        "creator_app_check": {
+          "date": "2026-12-10",
+          "product_id": "1735005563217348251",
+          "guide": "https://seller-vn.tiktok.com/university/essay?knowledge_id=1679024774448913&lang=vi-VN",
+          "documented_creator_flow": "In the TikTok app, check the affiliate commission preview and copy the product link from the creator sharing interface.",
+          "execution_status": "blocked_before_link_generation",
+          "environment_check": "No connected TikTok Creator link generator found. No Android device-control tool or Android runtime found in this workspace.",
+          "resume_when": "An accessible TikTok app session for the creator or an authorized creator link-generation integration is available."
         }
       }
     },
