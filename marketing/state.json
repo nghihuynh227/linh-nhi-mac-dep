@@ -495,6 +495,22 @@
           "status": "documented free plan and Vietnam creator/video/product endpoints, but public requests inaccessible, no API key, no confirmed video-product anchor or showcase coverage; do not ask owner to subscribe"
         },
         "decision": "Use creator-side Video Details for exact video-product association; Product Analysis for product performance, affiliate share links from creator interface. Export may not include product associations or affiliate URLs; inspect actual fields. Showcase share links may qualify for commission if generated under eligible creator account; actual supplied link attribution unverified. Do not attempt adding products to old videos based on 30-day feature; consider eligible genuine product-question replies only if authorized and accurate. No seller access, no new video, no paid service."
+      },
+      "affiliate_link_verification": {
+        "status": "blocked_no_authorized_creator_share_link",
+        "verified_individual_links": 0,
+        "official_creator_guide": "https://seller-vn.tiktok.com/university/essay?knowledge_id=1679024774448913&lang=vi-VN",
+        "official_creator_auth": "https://partner.tiktokshop.com/docv2/page/678e3a362dccb8030ea6f98c",
+        "official_showcase_api": "https://partner.tiktokshop.com/docv2/page/get-showcase-products-202405",
+        "official_general_sharing_api": "https://partner.tiktokshop.com/docv2/page/creator-generate-general-link-202505",
+        "tests": [
+          "Showcase short URL inaccessible via web",
+          "Search for creator-specific product links returned no verified match",
+          "Checked repository 57 video rows: no individual affiliate URLs",
+          "Checked available connected tools: no TikTok creator or browser action",
+          "Public candidate product page and original clip inaccessible"
+        ],
+        "decision": "Do not infer creator attribution from URL syntax, product ID or public detail link. General sharing API is documented for publishers/campaigns, not verified as available to this individual creator. Owner-generated product link from creator's in-app share sheet with commission eligibility is the shortest remaining path; verify destination and video-product mapping separately. No paid trial, no security bypass, no website or automation changes."
       }
     },
     {
