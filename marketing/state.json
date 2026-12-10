@@ -660,6 +660,112 @@
       "shop": "No official shop affiliate link obtained.",
       "history": "Guide documents Link Performance analytics; no reusable URL history or Affiliate Orders verified in the logged-in browser.",
       "android": "Cloud runtime lacked KVM, Binder and an installed Android SDK or emulator. No Android boot tested."
+    },
+    "expansion": {
+      "date": "2026-12-10",
+      "source": "https://riohub.vn/tiktok-shop-product-search",
+      "query": "váy chấm bi",
+      "daily_targets": {
+        "researched": 20,
+        "shortlist": [
+          3,
+          5
+        ],
+        "add_if_eligible": [
+          1,
+          3
+        ]
+      },
+      "screened_new_ids": [
+        "1735634153804891623",
+        "1734516374567945327",
+        "1732160037739071214",
+        "1732882027896800773",
+        "1731533909162165372",
+        "1736764793368184295",
+        "1734511517889561647",
+        "1731542806561588815",
+        "1733468128115262841",
+        "1736637417578726691",
+        "1734998936421500533",
+        "1736991425940259887",
+        "1731625496319460558",
+        "1732060863463130985",
+        "1736680719549957816",
+        "1735724373738096400",
+        "1733934117244470760",
+        "1735741027399140642",
+        "1732793623555572786",
+        "1736595315841074870",
+        "1734940165091264238",
+        "1738086645492516015",
+        "1734064633531630788",
+        "1733723063243802576",
+        "1731721199158395913",
+        "1733113235956271056",
+        "1734460854155249513",
+        "1735384504340678104",
+        "1737047368361805272",
+        "1736148517172971366",
+        "1735191623458915487",
+        "1736714914637776622",
+        "1736642498967340286",
+        "1735227303515424604",
+        "1736136505767069454",
+        "1732701045130364566",
+        "1737398817432699969",
+        "1731295008351226540",
+        "1732185387648714620",
+        "1738097321462170974"
+      ],
+      "shortlist": [
+        {
+          "product_id": "1736642498967340286",
+          "shop": "MIMI FASHION SHOP",
+          "sold": 1870,
+          "product_rating": 4.9,
+          "shop_rating": 4.9,
+          "commission_percent": 10,
+          "price_vnd": "235000–249000"
+        },
+        {
+          "product_id": "1736148517172971366",
+          "shop": "EMLY VN",
+          "sold": 12661,
+          "product_rating": 4.7,
+          "shop_rating": 4.8,
+          "commission_percent": 10,
+          "price_vnd": "168000"
+        },
+        {
+          "product_id": "1734064633531630788",
+          "shop": "Thuý Mèo",
+          "sold": 49720,
+          "product_rating": 4.7,
+          "shop_rating": 4.6,
+          "commission_percent": 8,
+          "price_vnd": "151050"
+        },
+        {
+          "product_id": "1736637417578726691",
+          "shop": "ELIA",
+          "sold": 10322,
+          "product_rating": 4.9,
+          "shop_rating": 4.4,
+          "commission_percent": 7,
+          "price_vnd": "269000"
+        }
+      ],
+      "added": 0,
+      "link_test": {
+        "product_id": "1736642498967340286",
+        "url": "https://www.tiktok.com/t/ZSGNmAyFF/",
+        "tiktok_preview_commission_vnd": 24900,
+        "tiktok_preview_price_vnd": 249000,
+        "payout_verified": false,
+        "published": false
+      },
+      "blocker": "TikTok LIVE Manager Add products displays Creator Partner Campaign Terms and Conditions after preview with both short link and standard product page URL; no acceptance submitted."
     }
   },
   "business_model": "TikTok Affiliate Creator only; not seller, no seller account management",
