@@ -28,3 +28,11 @@ Giữ ngân sách 0 đồng, dùng tài khoản hiện có, giữ phạm vi phê
 ### Checkpoint phát hành
 
 Đọc [checkpoint NHI STUDIO](./nhi-studio-release.md) trước khi đổi đích chiến dịch, cập nhật danh mục hoặc deploy. Giữ cửa hàng cũ hoạt động cho đến khi production mới được kiểm tra; không quảng bá URL nhánh dev.
+
+### Ưu tiên tiếp theo — cập nhật 11/12/2026, giờ Việt Nam
+
+- Production đã hoạt động tại https://nhistudio.onrender.com/ (Render xác nhận `03a1ea5` lúc 14:24 VN). Giữ giao diện tiếng Việt và luồng xem chi tiết rồi mới mở TikTok. Hiện có 138 bản ghi kiểm kê, 109 SKU đạt lọc trạng thái/tồn kho và 10 mẫu có ảnh, nút mua riêng. Ba số khác nhau. Đọc phần mới nhất của checkpoint; bỏ qua việc xin đăng nhập Render của bản nháp cũ.
+- **Growth Ops là đầu mối duy nhất gia hạn catalog:** bắt đầu ở ca tiếp theo, hoàn tất xác minh và kiểm tra bản live chậm nhất ngày 16/12 giờ VN cho lô 10 sản phẩm hiện tại. Lô xác minh ngày 11/12 sẽ đồng loạt ẩn nút mua lúc 00:00 VN ngày 19/12 nếu không làm mới. Nếu chỉ xác minh được một phần, giữ nguyên ngày của SKU còn lại, đưa lại vào hàng đợi và phản ánh trong báo cáo 17h; không gia hạn giả hoặc nới cửa sổ 7 ngày.
+- Dùng lô dữ liệu sản phẩm RioHub trong quyền sẵn có để lọc tồn/đúng SKU, cập nhật giá và ảnh đúng mẫu được phép. Link Creator tiêu chuẩn phải được đối chiếu riêng theo SKU, Creator, đích, đủ điều kiện và tuyến quyết toán theo TikTok; không đồng nhất deep link nhiều SKU với link affiliate có tracking, không mua thử, không xin key mới hay chấp nhận điều khoản. Chỉ ghi ngày làm mới khi bằng chứng đủ. Chạy unit test, build, kiểm tra SKU hết hạn, hết hàng và cập nhật một phần. So sánh commit trên Render đã live và kiểm tra nút mua thực tế; commit chưa phải deploy. Không chi tiền.
+- “Bán chạy” có thể dùng tổng lượt bán; “đang thịnh hành” phải có nguồn và cửa sổ thời gian. Không gắn xu hướng chỉ theo ngưỡng tổng lượt bán. Không đổi thiết kế đã duyệt. Trước khi đồng bộ, chỉ xuất dữ liệu công khai cần thiết; không ghi giá trị ước tính hoa hồng hoặc số liệu tài khoản vào Git công khai, kể cả nhật ký.
+- Ca 17h báo đủ số SKU đã xác minh lại và số đã lên live, nêu rõ số liệu đo được và phần thiếu. Chưa xác minh bộ thu lượt xem sản phẩm hoặc lượt nhấp affiliate trên web; không tính điểm kiểm thử hoặc số liệu Render rỗng là traffic. Giữ nguyên bốn Automation và lịch hiện hữu.
