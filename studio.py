@@ -34,6 +34,15 @@ STYLES = {"du-tiec": ("Đồ dự tiệc", r"dự tiệc|dạ hội|tiệc đêm
 CHANNEL = "https://www.tiktok.com/@linhnhi.2k04"
 DISCLOSURE = "Trang có liên kết tiếp thị. Đặt hàng và thanh toán trên TikTok Shop."
 SEASONAL = "/phoi-do-le-tet/"
+HOLIDAY_EDIT = "/goi-y-mua-sam-cuoi-nam/"
+HOLIDAY_GROUPS = (
+    ("Đầm đi tiệc Noel và tất niên", "Chọn theo dịp: váy chấm bi cho buổi gặp mặt, đầm gấm cho tiệc tối. Đo vòng eo và so chiều dài váy trước khi chọn cỡ.", "/video-vay-nu/",
+     ("1736642498967340286", "1731775935398119150", "1737253022294967707", "1737418395297416335")),
+    ("Áo dễ phối đi chơi cuối năm", "Phối áo raglan với quần jeans hoặc chọn áo len, cardigan cho buổi tối mát. So ngang ngực với chiếc áo đang mặc vừa.", "/video-ao-raglan-hong-meo/",
+     ("1735005563217348251", "1733457601077151497", "1733605124644308843", "1737182989281952875")),
+    ("Set đồ đi chơi Tết Dương lịch và Tết 2027", "Chọn set khi muốn phối nhanh. Nếu phần áo và chân váy có số đo khác nhau, hãy so cả hai với bảng của shop.", "/video-set-do-do-do/",
+     ("1736948603545159498", "1736700384241288821", "1737198603251844196", "1737273869090849904")),
+)
 SAVED = "/da-luu/"
 HERO = "/media/linh-nhi-cover.webp"
 ICONS = {
@@ -453,8 +462,10 @@ def build_storefront(out, base, preview=False):
 </section>'''
     categories = category_tiles(ready)
     cat_section = f'<section class="frame section categories"><h2>Mua theo danh mục</h2>{categories}</section>' if categories else ""
+    holiday_link = f'<p><a class="see-all" href="{HOLIDAY_EDIT}">Đầm đi tiệc và set đồ cuối năm {icon("arrow")}</a></p>' if not preview else ""
     home = f'''{hero}{cat_section}<section class="frame section" id="san-pham">
 <div class="section-head"><h2>Khám phá sản phẩm</h2><a class="see-all" href="{SHOP}">Xem tất cả {icon("arrow")}</a></div>
+{holiday_link}
 {collection_nav(ready)}{style_links(ready)}{catalog_grid(ready, "home")}
 </section>'''
     publish("/", "NHI STUDIO | Thời trang nữ và bí quyết phối đồ",
@@ -479,6 +490,30 @@ def build_storefront(out, base, preview=False):
     publish("/privacy/", "Quyền riêng tư | NHI STUDIO", "Cách trang sử dụng dữ liệu trình duyệt và liên kết bên ngoài.", privacy)
     indexed = []
     if not preview:
+        available = {row["id"]: row for row in ready if fresh(row["verified_at"], today_vn())}
+        holiday_groups = []
+        holiday_items = []
+        for label, tip, clip, ids in HOLIDAY_GROUPS:
+            products = [available[sku] for sku in ids if sku in available]
+            if not products:
+                continue
+            holiday_items.extend(products)
+            holiday_groups.append(f'''<section class="frame section">
+<h2>{e(label)}</h2><p>{e(tip)}</p>
+<p><a class="see-all" href="{clip}">Xem video gợi ý phối đồ {icon("arrow")}</a>. Video minh họa cách phối.</p>
+{catalog_grid(products, "related")}</section>''')
+        if holiday_items:
+            heading = "Đầm đi tiệc và set đồ cuối năm"
+            desc = "Gợi ý đầm Noel, áo đi chơi cuối năm và set đồ Tết 2027. Xem ảnh, giá tham khảo và liên kết mua từng mẫu trên TikTok Shop."
+            campaign = f'<header class="frame section"><h1>{heading}</h1><p>{desc}</p><p>{DISCLOSURE}</p></header>'
+            publish(HOLIDAY_EDIT, heading + " | NHI STUDIO", desc,
+                    campaign + "".join(holiday_groups) + item_list_data(base, holiday_items, HOLIDAY_EDIT),
+                    holiday_items[0]["images"][0]["src"])
+            indexed.append(HOLIDAY_EDIT)
+        else:
+            publish(HOLIDAY_EDIT, "Đầm đi tiệc và set đồ cuối năm | NHI STUDIO", "Đầm và set đồ nữ tại NHI STUDIO.",
+                    f'<section class="frame section"><h1>Đầm đi tiệc và set đồ cuối năm</h1><p><a href="{SHOP}">Xem cửa hàng</a></p></section>',
+                    noindex=True)
         sections = [
             (f"/danh-muc/{CATEGORY_SLUGS[key]}/", label, [r for r in ready if r["category"] == key])
             for key, label in CATEGORIES.items()

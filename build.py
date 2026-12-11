@@ -391,7 +391,7 @@ for vid, (slug, title, tip, category) in WATCH_FEATURED.items():
             f"<video:{key}>{xml_escape(value)}</video:{key}>" for key, value in fields.items()
         ) + "</video:video>"
 urls = ["/", FLORAL_PATH, CAMPAIGN_PATH, HOLIDAY_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in WATCH_FEATURED.values())]
-from studio import SEASONAL, build_storefront
+from studio import HOLIDAY_EDIT, SEASONAL, build_storefront
 
 write(SEASONAL, "Phối đồ Noel, Tết Dương lịch và Tết 2027 | NHI STUDIO",
       "Ba cách phối đồ nữ cho Noel, tiệc cuối năm và Tết 2027. Tham khảo màu sắc, dáng váy và cách chọn size.",
@@ -401,7 +401,7 @@ write(SEASONAL, "Phối đồ Noel, Tết Dương lịch và Tết 2027 | NHI ST
 <section><h2>Noel: đỏ đô, trắng ngà và đen</h2><p>Chọn một món đỏ đô làm điểm nhấn rồi phối với giày hoặc túi đen. Nếu muốn dùng váy trắng ngà có hoa, thử áo khoác trơn và túi nhỏ cùng tông.</p><a href="{HOLIDAY_PATH}">Xem ba cách phối đồ Noel</a></section>
 <section><h2>Tiệc năm mới: váy chấm bi và phụ kiện trơn</h2><p>Chọn túi và giày trùng với một màu trong họa tiết. Ướm chiều dài váy bằng chiếc bạn đang mặc vừa và xem đường eo lúc bước đi.</p><a href="/video-vay-nu/">Xem clip để hình dung phom váy</a></section>
 <section><h2>Tết 2027: set đồ để mặc lại</h2><p>Mặc nguyên set khi đi chúc Tết. Cho buổi cà phê hôm sau, giữ chân váy hoặc quần và thay bằng áo trơn. Thử ngồi và bước vài bước để kiểm tra độ thoải mái.</p><a href="/set-do-nu/">Xem ba cách phối một set đồ</a></section>
-{f'<section><h2>Khám phá món đồ cho dịp lễ</h2><p>Tìm váy chấm bi và áo len trong danh mục.</p><a href="/cua-hang/">Mở danh mục NHI STUDIO</a></section>' if STUDIO else '<section><h2>Danh mục NHI STUDIO</h2><a href="https://nhistudio.onrender.com/cua-hang/">Khám phá sản phẩm từ Showcase</a></section>'}
+{f'<section><h2>Khám phá món đồ cho dịp lễ</h2><p>Xem giá tham khảo và ảnh của từng mẫu trước khi mở TikTok Shop.</p><a href="{HOLIDAY_EDIT}">Xem đầm, áo và set đồ cuối năm</a></section>' if STUDIO else '<section><h2>Danh mục NHI STUDIO</h2><a href="https://nhistudio.onrender.com/cua-hang/">Khám phá sản phẩm từ Showcase</a></section>'}
 </div></article>""")
 urls.append(SEASONAL)
 if STUDIO:
