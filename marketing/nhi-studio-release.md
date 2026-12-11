@@ -71,3 +71,9 @@ Cập nhật 10/12/2026 (giờ Việt Nam).
 - [LOLY STORE XY783](https://nhistudio.onrender.com/cua-hang/san-pham-1737273869090849904/) · https://www.tiktok.com/t/ZSGFs9nWt/
 - [Q3T set váy tim](https://nhistudio.onrender.com/cua-hang/san-pham-1737289758670882418/) · https://www.tiktok.com/t/ZSGFsYqnR/
 - [Bèo Béo V052](https://nhistudio.onrender.com/cua-hang/san-pham-1737418395297416335/) · https://www.tiktok.com/t/ZSGFq2U2j/
+
+## Ảnh từ RioHub đã phát hành, 11/12/2026
+
+- Chủ cửa hàng duyệt dùng ảnh RioHub cho danh mục affiliate NHI STUDIO. RioHub Playground trả đúng 10 mã, mỗi mã có một `main_image_url` từ TikTok Shop. Dùng URL CDN gốc cho đúng sản phẩm và mục đích affiliate, không chép ảnh vào kho Git. Chỉ lưu URL ảnh công khai trong storefront. Không lấy ảnh video AI hoặc ảnh của sản phẩm khác.
+- Commit `445a656431d05c7dd3928ba6ff40947bbcdf94da`, Render `dep-dcdpomd9fdbs73ag46eg` live lúc 13:47 VN. Có 10 ảnh trên trang Shop và trang chi tiết, 6 ảnh ở khu vực nổi bật trên trang chủ. Cloud Browser xác minh ảnh tải đủ trên 10 trang chi tiết và đủ 10 nút mua. Danh mục còn 99 mục chưa có ảnh.
+- Ca Growth Ops giữ nguồn `riohub_affiliate` trong `studio-catalog.json` khi cập nhật các mã này. Ảnh từ RioHub cần đúng mã, URL CDN được bộ kiểm tra chấp nhận, bằng chứng nguồn và quyết định cho phép sử dụng trong phạm vi affiliate. Khi có nhiều ảnh, chỉ đưa ảnh đã đối chiếu đúng mẫu. Nếu URL nguồn lỗi, lấy ảnh cập nhật cho đúng SKU trong giao diện được phép.
