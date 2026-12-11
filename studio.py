@@ -249,7 +249,7 @@ def build_storefront(out, base, preview=False):
     controls = f"""<form class="filters" data-filters lang="en" hidden>
 <label>Search<input name="search" type="search" placeholder="Search by name or shop"></label>
 <label>Category<select name="category"><option value="">All categories</option>{cats}</select></label>
-<label>Sort by<select name="sort"><option value="">Studio picks</option><option value="latest">Latest checked</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+<label>Sort by<select name="sort"><option value="">Studio picks</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
 </form>"""
     grid = f'<div class="tiles" id="catalog" data-grid>{product_cards(rows)}</div>' if rows else ""
     empty = """<div class="empty"><p class="kicker" lang="en">CURATION IN PROGRESS</p><h2>Danh mục đang được kiểm tra</h2>
@@ -291,24 +291,20 @@ def build_storefront(out, base, preview=False):
         rating_count = row.get("rating_count")
         review = f'<p><strong>{rating:g}/5</strong> · {rating_count} đánh giá trên TikTok Shop</p>' if type(rating) in (int,float) and 0 < rating <= 5 and type(rating_count) is int and rating_count > 0 else ""
         fact_lines = "".join(f'<p>{label} {e(row[key])}</p>'
-                             for key, label in (("displayed_variant", "Phân loại hiển thị khi kiểm tra"),
-                                                ("sold_display", "Lượt bán hiển thị trên TikTok Shop"))
+                             for key, label in (("displayed_variant", "Phân loại tham khảo"),
+                                                ("sold_display", "Đã bán trên TikTok Shop"))
                              if row.get(key))
         direct = row.get("affiliate_url")
         buy = buy_link(row)
         fallback = showcase_link(row["id"]) if not buy and row.get("shown_in_showcase") else ""
-        route_note = "" if direct else (
-            f'<p lang="en">Find product <strong>{row["id"]}</strong> in Linh Nhi’s Showcase. '
-            'The link below opens the full Showcase.</p>'
-        )
+        route_note = '<p lang="en">Browse this item in Linh Nhi’s Showcase.</p>' if fallback else ""
         gallery = f'<div class="gallery" aria-label="Product photos">{images}</div>' if images else ""
         detail_class = "detail" if images else "text-detail"
-        checked_at = row.get("showcase_date", row["verified_at"])
         product = f"""<article class="frame listing"><a class="line" href="{SHOP}" lang="en">Back to shop</a>
 <div class="{detail_class}">{gallery}<section class="info">
 <p class="kicker">{e(row['category'])} · {e(row['shop'])}</p><h1>{e(row['title'])}</h1><p>{e(row['description'])}</p>
 {f'<p class="price">{p}</p><p>Giá tham khảo tại thời điểm ghi nhận. Xem giá hiện tại và tồn kho trên TikTok Shop.</p>' if p else ''}
-{review}{options}{fact_lines}<p lang="en">Catalog checked <time datetime="{checked_at}">{checked_at}</time></p>
+{review}{options}{fact_lines}
 {route_note}<div class="actions product-purchase">{buy}{fallback}
 <button type="button" data-save="{e(row['slug'])}" aria-pressed="false" lang="en" hidden>Save</button>
 <button type="button" data-share lang="en" hidden>Share</button><span aria-live="polite" data-share-result></span></div><p class="disclosure" lang="en">{DISCLOSURE}</p></section></div></article>
