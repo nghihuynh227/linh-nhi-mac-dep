@@ -646,6 +646,29 @@
         "7687949269449379080"
       ],
       "decision": "Editorial seasonal signal only, not measured demand. Verify exact video anchor and creator share eligibility before promotion; no new publication."
+    },
+    {
+      "id": "seasonal-demand-b700-mimi-20261212",
+      "status": "blocked_pending_current_sku_and_distribution",
+      "date": "2026-12-12",
+      "product_ids": [
+        "1736948603545159498",
+        "1736642498967340286"
+      ],
+      "sources": [
+        {
+          "url": "https://kenh14.vn/bat-mood-le-hoi-gen-z-hao-huc-hoan-thanh-wishlist-trong-dai-tiec-mua-sam-cuoi-nam-215261210115142712.chn",
+          "date": "2026-12-10",
+          "observation": "Seasonal shopping editorial; party and holiday use cases, not SKU demand."
+        },
+        {
+          "url": "https://jm.com.vn/festive-deals-jm-yearend-sale-2026-999-thiet-ke-dong-gia-chi-tu-199k-n183254.html",
+          "date": "2026-12-10",
+          "observation": "Public competing year-end promotion 10–18 December; price positioning only, not our SKU discounts."
+        }
+      ],
+      "decision": "Test occasion-specific copy for B700 and MIMI on authorized existing channels only after current availability and affiliate eligibility checks; no voucher claims or new video.",
+      "next": "Content Growth check current SKU availability and creator access; no publication without permission."
     }
   ],
   "metrics": {
