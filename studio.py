@@ -73,7 +73,9 @@ def showcase_rows(verified):
             row.pop("price_vnd", None)
         rating_date = record.get("verified_at")
         if rating_date and date.fromisoformat(rating_date) >= today - timedelta(days=14):
-            row.update(rating=record["rating"], rating_count=record["rating_count"])
+            for field in ("rating", "rating_count", "displayed_variant", "sold_display"):
+                if field in record:
+                    row[field] = record[field]
         rows.append(row)
         seen.add(sku)
     rows.extend(row for row in verified if row["id"] not in seen)
@@ -153,10 +155,11 @@ def linked_data(base, row):
         "@type": "Product",
         "name": row["title"],
         "description": row["description"],
-        "image": [base + image["src"] for image in row["images"]],
         "sku": row["id"],
         "url": url,
     }
+    if row["images"]:
+        product["image"] = [base + image["src"] for image in row["images"]]
     if row.get("rating") and row.get("rating_count"):
         product["aggregateRating"] = {
             "@type": "AggregateRating",
@@ -261,6 +264,10 @@ def build_storefront(out, base, preview=False):
         rating = row.get("rating")
         rating_count = row.get("rating_count")
         review = f'<p><strong>{rating:g}/5</strong> · {rating_count} đánh giá trên TikTok Shop</p>' if type(rating) in (int,float) and 0 < rating <= 5 and type(rating_count) is int and rating_count > 0 else ""
+        fact_lines = "".join(f'<p>{label} {e(row[key])}</p>'
+                             for key, label in (("displayed_variant", "Phân loại hiển thị khi kiểm tra"),
+                                                ("sold_display", "Lượt bán hiển thị trên TikTok Shop"))
+                             if row.get(key))
         direct = row.get("affiliate_url")
         buy = (
             f'<a class="pill solid" href="{e(direct)}" rel="sponsored noopener noreferrer" target="_blank" '
@@ -280,7 +287,7 @@ def build_storefront(out, base, preview=False):
 <div class="{detail_class}">{gallery}<section class="info">
 <p class="kicker">{e(row['category'])} · {e(row['shop'])}</p><h1>{e(row['title'])}</h1><p>{e(row['description'])}</p>
 {f'<p class="price">{p}</p><p>Giá tham khảo tại thời điểm ghi nhận. Xem giá hiện tại và tồn kho trên TikTok Shop.</p>' if p else ''}
-{review}{options}<p lang="en">Catalog checked <time datetime="{checked_at}">{checked_at}</time></p>
+{review}{options}{fact_lines}<p lang="en">Catalog checked <time datetime="{checked_at}">{checked_at}</time></p>
 {route_note}<div class="actions">{buy}{fallback}
 <button type="button" data-save="{e(row['slug'])}" aria-pressed="false" lang="en" hidden>Save</button>
 <button type="button" data-share lang="en" hidden>Share</button><span aria-live="polite" data-share-result></span></div><p class="disclosure">{DISCLOSURE}</p></section></div></article>

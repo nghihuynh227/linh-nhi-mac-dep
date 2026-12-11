@@ -35,6 +35,12 @@ class CatalogTest(unittest.TestCase):
                 p=copy.deepcopy(self.row)
                 p["review"][key]=val
                 with self.assertRaises(ValueError): self.norm([p])
+    def test_allow_eligible_link_without_images(self):
+        self.row["images"] = []
+        self.row["asset_rights_verified"] = False
+        self.row["review"]["exact_product_asset_rights_confirmed"] = False
+        self.assertEqual(self.norm([self.row])["products"][0]["images"], [])
+
     def test_reject_old_or_wrong_link(self):
         for key,val in (("verified_at","2026-12-01"),("affiliate_url","https://vt.tiktok.com.evil.invalid/fake/"),("affiliate_url","https://www.tiktok.com/@linhnhi.2k04")):
             with self.subTest(key=key):

@@ -31,8 +31,8 @@ def fresh(value, today):
 def public_row(row, today, root):
     if not isinstance(row, dict):
         raise ValueError("product must be an object")
-    if row.get("asset_rights_verified") is not True or row.get("verification_status") != "verified_creator" or row.get("attribution_channel") != "tiktok":
-        raise ValueError("creator attribution or asset rights not confirmed")
+    if row.get("verification_status") != "verified_creator" or row.get("attribution_channel") != "tiktok":
+        raise ValueError("creator attribution not confirmed")
     if not all(isinstance(row.get(k), str) and row[k].strip() for k in ("id", "slug", "title", "category", "description", "shop", "affiliate_url", "verified_at")):
         raise ValueError("required product field missing")
     if not re.fullmatch(r"[0-9]{12,24}", row["id"]) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", row["slug"]):
@@ -45,8 +45,10 @@ def public_row(row, today, root):
     if not fresh(row["verified_at"], today):
         raise ValueError("verification stale or in the future")
     images = row.get("images")
-    if not isinstance(images, list) or not 1 <= len(images) <= 12:
-        raise ValueError("no eligible product images")
+    if not isinstance(images, list) or len(images) > 12:
+        raise ValueError("invalid product images")
+    if images and row.get("asset_rights_verified") is not True:
+        raise ValueError("product image rights not confirmed")
     result = {key: row[key] for key in PUBLIC_FIELDS if key in row}
     result["images"] = []
     for image in images:
@@ -79,7 +81,7 @@ def normalize(data, *, reviewed, today, root):
                         e["creator_ownership_confirmed"] is not True or e["eligible_for_commission"] is not True or
                         e["commission_settles_via"] != "tiktok" or e["in_stock"] is not True or
                         e["approved_for_publication"] is not True or
-                        e["exact_product_asset_rights_confirmed"] is not True):
+                        (row.get("images") and e.get("exact_product_asset_rights_confirmed") is not True)):
                     raise ValueError("review does not clear publication")
             clean = public_row(row, today, root)
             if clean["id"] in seen_ids or clean["slug"] in seen_slugs or clean["affiliate_url"] in seen_links:
