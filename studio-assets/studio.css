@@ -5,3 +5,7 @@
 
 .gallery a{display:block}
 [data-share-result]{font-size:.86rem}
+
+.product{min-width:0}
+.product:not(:has(.photo)){padding:1.1rem;border:1px solid var(--line);border-radius:.25rem}
+.text-detail{max-width:46rem;margin-top:1.5rem}

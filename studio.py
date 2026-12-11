@@ -1,7 +1,7 @@
 """NHI STUDIO static storefront. Only curator-approved catalog rows are public."""
 import json
 import re
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from html import escape
 from pathlib import Path
 from shutil import copytree, rmtree
@@ -10,6 +10,10 @@ from zoneinfo import ZoneInfo
 from scripts.sync_studio_catalog import public_row
 
 SHOP = "/cua-hang/"
+SHOWCASE = "https://vt.tiktok.com/ZS95GW4FkT9we-RwPFq/"
+SPOTLIGHT = ("1736642498967340286", "1733457601077151497", "1731775935398119150",
+             "1735005563217348251", "1737418395297416335")
+
 CHANNEL = "https://www.tiktok.com/@linhnhi.2k04"
 DISCLOSURE = ("NHI STUDIO tuyển chọn sản phẩm, không trực tiếp bán hàng. "
               "Bạn hoàn tất giao dịch trên TikTok Shop. Nhi có thể nhận hoa hồng qua liên kết tiếp thị.")
@@ -46,6 +50,40 @@ def catalog(out):
     if any(len({r[key] for r in rows}) != len(rows) for key in ("slug", "id", "affiliate_url")):
         raise ValueError("Duplicate public SKU, slug, or link")
     return rows
+
+
+def showcase_rows(verified):
+    source = Path("studio-showcase.json")
+    if not source.is_file():
+        return verified
+    snapshot = json.loads(source.read_text(encoding="utf-8"))
+    facts = json.loads(Path("studio-product-facts.json").read_text(encoding="utf-8"))
+    by_id = {row["id"]: row for row in verified}
+    seen = set()
+    rows = []
+    today = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date()
+    for listing in snapshot["products"]:
+        sku = listing["id"]
+        record = facts.get(sku, {})
+        row = {**listing, **by_id.get(sku, {}), "slug": listing["slug"]}
+        row["shown_in_showcase"] = True
+        row["description"] = by_id.get(sku, {}).get("description", record.get("guidance", ""))
+        row["showcase_date"] = snapshot["observed_date"]
+        if not row.get("affiliate_url") and date.fromisoformat(row["showcase_date"]) < today - timedelta(days=7):
+            row.pop("price_vnd", None)
+        rating_date = record.get("verified_at")
+        if rating_date and date.fromisoformat(rating_date) >= today - timedelta(days=14):
+            row.update(rating=record["rating"], rating_count=record["rating_count"])
+        rows.append(row)
+        seen.add(sku)
+    rows.extend(row for row in verified if row["id"] not in seen)
+    rank = {sku: index for index, sku in enumerate(SPOTLIGHT)}
+    return sorted(rows, key=lambda row: (not row.get("affiliate_url"), rank.get(row["id"], len(rank))))
+
+
+def showcase_link(sku=""):
+    return (f'<a class="pill solid" href="{SHOWCASE}" rel="sponsored noopener noreferrer" '
+            f'target="_blank" data-outbound="showcase" data-product-id="{e(sku)}">Open TikTok Showcase</a>')
 
 
 def product_path(row):
@@ -133,12 +171,13 @@ def linked_data(base, row):
 def product_cards(rows):
     result = []
     for row in rows:
-        primary = row["images"][0]
+        primary = row["images"][0] if row["images"] else None
+        photo = f'<a class="photo" href="{product_path(row)}">{image(primary["src"],primary["alt"],"loading=lazy decoding=async")}</a>' if primary else ""
         p = price(row)
         link = product_path(row)
         search = " ".join([row["title"], row["category"], row["shop"], row["description"]])
         result.append(f"""<article class="product" data-product="{e(row['slug'])}" data-search="{e(search)}" data-category="{e(row['category'])}" data-price="{row.get('price_vnd') if p else ''}" data-date="{row['verified_at']}">
-<a class="photo" href="{link}">{image(primary['src'],primary['alt'],'loading="lazy" decoding="async"')}</a>
+{photo}
 <p class="kicker">{e(row['shop'])}</p><h3><a href="{link}">{e(row['title'])}</a></h3>
 {f'<p class="price">{p}</p>' if p else ''}
 <button type="button" data-save="{e(row['slug'])}" aria-pressed="false" lang="en" hidden>Save</button></article>""")
@@ -147,7 +186,7 @@ def product_cards(rows):
 
 def build_storefront(out, base, preview=False):
     copytree("studio-assets", out / "studio", dirs_exist_ok=True)
-    rows = catalog(out)
+    rows = showcase_rows(catalog(out))
     mount = "/nhi-studio" if preview else ""
     shop_output = out / (mount + SHOP).strip("/")
 
@@ -172,7 +211,7 @@ def build_storefront(out, base, preview=False):
     home = f"""<section class="hero frame">
 <div class="hero-copy"><p class="kicker" lang="en">THE EVERYDAY EDIT · VOL. 01</p>
 <h1 lang="en">Style your<br><em>everyday.</em></h1><p>Chọn đồ theo dịp, xem phom qua clip thật và tìm cảm hứng từ những món bạn đã có.</p>
-<div class="actions"><a class="pill solid" href="/lookbook/" lang="en">View lookbook <span class="arrow-ne" aria-hidden="true"></span></a><a class="line" href="{SEASONAL}" lang="en">Seasonal styling</a></div></div>
+<div class="actions"><a class="pill solid" href="/lookbook/" lang="en">View lookbook <span class="arrow-ne" aria-hidden="true"></span></a><a class="line" href="{SHOP}" lang="en">Explore the catalog</a></div></div>
 <figure class="hero-photo">{image(heroimg, 'Linh Nhi mặc đầm trắng ngà đính hoa hồng nhạt', 'width="720" height="1280" fetchpriority="high"')}
 <figcaption lang="en">LOOKBOOK / 01 <span>STYLE INSPIRATION</span></figcaption></figure></section>
 <section class="frame block" id="video-noi-bat"><div class="section-head"><div><p class="kicker" lang="en">THE LOOKBOOK</p><h2>Ba cách lên đồ</h2></div><a class="line" href="/lookbook/#video" lang="en">All videos</a></div><div class="tiles" id="video">{look_cards()}</div></section>
@@ -190,6 +229,7 @@ def build_storefront(out, base, preview=False):
 <p>Studio chỉ đăng sản phẩm khi nguồn hình ảnh và liên kết tiếp thị được xác minh. Trong lúc đó, bạn có thể xem các video phối đồ hoặc học cách so size.</p>
 <div class="actions"><a class="pill solid" href="/lookbook/" lang="en">View lookbook</a><a class="line" href="/#style-guides" lang="en">Read style guides</a></div></div>"""
     shop = f"""<section class="frame listing"><p class="kicker" lang="en">THE SHOP DIRECTORY</p><h1 lang="en">Shop the edit.</h1><p>{DISCLOSURE}</p>
+<div class="actions">{showcase_link()}</div>
 {controls if rows else ''}<p data-count role="status" aria-live="polite" lang="en"></p>
 {grid or empty}</section>"""
     publish(SHOP, "Shop | NHI STUDIO", "Danh mục thời trang nữ tại NHI STUDIO.", shop, heroimg, noindex=not rows)
@@ -205,6 +245,7 @@ def build_storefront(out, base, preview=False):
 <h2 lang="en">External links</h2><p>Khi mở TikTok hoặc TikTok Shop, bạn chuyển sang dịch vụ do TikTok điều hành. Hoạt động bên đó tuân theo chính sách riêng tư của TikTok.</p></article>"""
     publish("/about/", "About | NHI STUDIO", "Về lookbook, cách chọn đồ và tiếp thị liên kết tại NHI STUDIO.", about, heroimg)
     publish("/privacy/", "Privacy | NHI STUDIO", "Cách website sử dụng bộ nhớ trình duyệt và liên kết bên ngoài.", privacy, heroimg)
+    indexed = []
     for row in rows:
         path = product_path(row)
         p = price(row)
@@ -220,14 +261,35 @@ def build_storefront(out, base, preview=False):
         rating = row.get("rating")
         rating_count = row.get("rating_count")
         review = f'<p><strong>{rating:g}/5</strong> · {rating_count} đánh giá trên TikTok Shop</p>' if type(rating) in (int,float) and 0 < rating <= 5 and type(rating_count) is int and rating_count > 0 else ""
+        direct = row.get("affiliate_url")
+        buy = (
+            f'<a class="pill solid" href="{e(direct)}" rel="sponsored noopener noreferrer" target="_blank" '
+            f'data-affiliate-verified="{row["verified_at"]}" data-outbound="affiliate" '
+            f'data-product-id="{row["id"]}" lang="en" hidden>View on TikTok Shop</a>'
+            if direct else ""
+        )
+        fallback = showcase_link(row["id"]) if row.get("shown_in_showcase") else ""
+        route_note = "" if direct else (
+            f'<p>Tìm tên hoặc mã <strong>{row["id"]}</strong> trong Showcase của Linh Nhi. '
+            'Nút bên dưới mở trang trưng bày chung.</p>'
+        )
+        gallery = f'<div class="gallery">{images}</div>' if images else ""
+        detail_class = "detail" if images else "text-detail"
+        checked_at = row.get("showcase_date", row["verified_at"])
         product = f"""<article class="frame listing"><a class="line" href="{SHOP}" lang="en">Back to shop</a>
-<div class="detail"><div class="gallery">{images}</div><section class="info">
+<div class="{detail_class}">{gallery}<section class="info">
 <p class="kicker">{e(row['category'])} · {e(row['shop'])}</p><h1>{e(row['title'])}</h1><p>{e(row['description'])}</p>
-{f'<p class="price">{p}</p><p>Giá ghi nhận khi kiểm tra. Xem giá hiện tại và tồn kho trên TikTok Shop.</p>' if p else ''}
-{review}{options}<p lang="en">Last checked: <time datetime="{row['verified_at']}">{row['verified_at']}</time></p>
-<div class="actions"><a class="pill solid" href="{e(row['affiliate_url'])}" rel="sponsored noopener noreferrer" target="_blank" data-affiliate-verified="{row['verified_at']}" lang="en" hidden>View on TikTok Shop</a>
+{f'<p class="price">{p}</p><p>Giá tham khảo tại thời điểm ghi nhận. Xem giá hiện tại và tồn kho trên TikTok Shop.</p>' if p else ''}
+{review}{options}<p lang="en">Catalog checked <time datetime="{checked_at}">{checked_at}</time></p>
+{route_note}<div class="actions">{buy}{fallback}
 <button type="button" data-save="{e(row['slug'])}" aria-pressed="false" lang="en" hidden>Save</button>
 <button type="button" data-share lang="en" hidden>Share</button><span aria-live="polite" data-share-result></span></div><p class="disclosure">{DISCLOSURE}</p></section></div></article>
-{related_section}{linked_data(base, row) if not preview else ""}"""
-        publish(path, row["title"] + " | NHI STUDIO", row["description"], product, row["images"][0]["src"])
-    return ["/about/", "/privacy/"] + ([SHOP, *(product_path(row) for row in rows)] if rows else [])
+{related_section}{linked_data(base, row) if direct and not preview else ""}"""
+        picture = row["images"][0]["src"] if row["images"] else "/studio/logo.svg"
+        has_editorial = bool(row["description"])
+        publish(path, row["title"] + " | NHI STUDIO", row["description"] or row["title"], product,
+                picture, noindex=not (direct or has_editorial))
+        if direct or has_editorial:
+            indexed.append(path)
+
+    return ["/about/", "/privacy/"] + ([SHOP, *indexed] if rows else [])
