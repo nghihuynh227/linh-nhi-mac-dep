@@ -23,3 +23,9 @@ Cập nhật 10/12/2026 (giờ Việt Nam).
 - [Bài phối đồ Noel, Tết Dương lịch và Tết 2027](https://linh-nhi-mac-dep.onrender.com/phoi-do-le-tet/) đã xuất bản và có trong sitemap. Cloud Browser tải ảnh hero, mở bài lễ Tết và đi tới trang video váy nữ. Chưa đo được lượng khách, click, đơn và hoa hồng.
 - Cả hai chế độ build đã qua kiểm tra canonical, sitemap và liên kết nội bộ. Sáu bài kiểm thử danh mục đã chạy lại. Bản mới có trang sản phẩm hỗ trợ chia sẻ, mở ảnh lớn và gợi ý sản phẩm liên quan. Chưa có SKU công khai đủ bằng chứng nguồn hoa hồng và quyền dùng ảnh.
 - `nhistudio.onrender.com` chưa được cấp. Cần đăng nhập Render Dashboard để tạo Static Site riêng và kiểm tra hạn mức miễn phí. Bốn Automation hiện có vẫn bật, giữ báo cáo 17h giờ Việt Nam. Dùng bài lễ Tết công khai cho chiến dịch editorial sau khi xác minh quyền đăng; tránh phân phối URL preview.
+
+## Production 11/12/2026, giờ Việt Nam
+
+- [NHI STUDIO](https://nhistudio.onrender.com/) chạy trên Render Static Site trong workspace Hobby hiện có. Service `srv-dcdjvhd9fdbs739t4lh0`, deploy `dep-dcdjvhl9fdbs739t4md0`, nhánh `nhi-studio-dev`, build `NHI_STUDIO=1 python3 build.py`, thư mục `dist`. Nguồn Public Git Repository cần kiểm tra trạng thái và deploy thủ công sau khi cập nhật nhánh.
+- Cloud Browser đã mở homepage, ảnh hero tải thành công, Lookbook có 16 phần tử video. Canonical và sitemap trỏ về hostname mới. [Bài phối đồ lễ Tết](https://nhistudio.onrender.com/phoi-do-le-tet/) và trang Shop mở được. Danh mục công khai vẫn có 0 SKU đủ điều kiện công bố. Lượt mở này là kiểm thử.
+- Dùng hostname mới cho chiến dịch NHI STUDIO. Website cũ còn phục vụ nội dung, chưa áp dụng 301. Chưa có dữ liệu về chỉ mục Google, khách truy cập hoặc hoa hồng trên hostname mới.
