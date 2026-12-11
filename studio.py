@@ -15,8 +15,8 @@ SPOTLIGHT = ("1736642498967340286", "1733457601077151497", "1731775935398119150"
              "1735005563217348251", "1737418395297416335")
 
 CHANNEL = "https://www.tiktok.com/@linhnhi.2k04"
-DISCLOSURE = ("NHI STUDIO tuyển chọn sản phẩm, không trực tiếp bán hàng. "
-              "Bạn hoàn tất giao dịch trên TikTok Shop. Nhi có thể nhận hoa hồng qua liên kết tiếp thị.")
+DISCLOSURE = ("Giao dịch được thực hiện trên TikTok Shop. "
+              "Trang có liên kết tiếp thị.")
 SEASONAL = "/phoi-do-le-tet/"
 LOOKS = [
     ("01 · OCCASION", "Đầm hoa cho dịp đặc biệt", "Chọn màu túi để không lấn át phần hoa trên đầm.", "linh-nhi-cover.webp", "/dam-sinh-nhat-trang-phoi-tui-mau-gi/"),
@@ -171,6 +171,17 @@ def linked_data(base, row):
     return f'<script type="application/ld+json">{safe_json}</script>'
 
 
+def buy_link(row):
+    url = row.get("affiliate_url")
+    if not url:
+        return ""
+    return (
+        f'<a class="pill solid" href="{e(url)}" rel="sponsored noopener noreferrer" target="_blank" '
+        f'data-affiliate-verified="{e(row["verified_at"])}" data-outbound="affiliate" '
+        f'data-product-id="{e(row["id"])}" lang="en" hidden>View on TikTok Shop</a>'
+    )
+
+
 def product_cards(rows):
     result = []
     for row in rows:
@@ -183,7 +194,7 @@ def product_cards(rows):
 {photo}
 <p class="kicker">{e(row['shop'])}</p><h3><a href="{link}">{e(row['title'])}</a></h3>
 {f'<p class="price">{p}</p>' if p else ''}
-<button type="button" data-save="{e(row['slug'])}" aria-pressed="false" lang="en" hidden>Save</button></article>""")
+<div class="actions">{buy_link(row)}<button type="button" data-save="{e(row['slug'])}" aria-pressed="false" lang="en" hidden>Save</button></div></article>""")
     return "".join(result)
 
 
@@ -269,13 +280,8 @@ def build_storefront(out, base, preview=False):
                                                 ("sold_display", "Lượt bán hiển thị trên TikTok Shop"))
                              if row.get(key))
         direct = row.get("affiliate_url")
-        buy = (
-            f'<a class="pill solid" href="{e(direct)}" rel="sponsored noopener noreferrer" target="_blank" '
-            f'data-affiliate-verified="{row["verified_at"]}" data-outbound="affiliate" '
-            f'data-product-id="{row["id"]}" lang="en" hidden>View on TikTok Shop</a>'
-            if direct else ""
-        )
-        fallback = showcase_link(row["id"]) if row.get("shown_in_showcase") else ""
+        buy = buy_link(row)
+        fallback = showcase_link(row["id"]) if not buy and row.get("shown_in_showcase") else ""
         route_note = "" if direct else (
             f'<p>Tìm tên hoặc mã <strong>{row["id"]}</strong> trong Showcase của Linh Nhi. '
             'Nút bên dưới mở trang trưng bày chung.</p>'

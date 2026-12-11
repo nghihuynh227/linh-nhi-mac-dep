@@ -1,4 +1,47 @@
 {
   "version": 1,
-  "products": []
+  "products": [
+    {
+      "id": "1733457601077151497",
+      "slug": "san-pham-1733457601077151497",
+      "title": "DELIZ - Áo len cổ tròn dài tay form rộng vặn thừng dáng trơn basic cho nữ AL69",
+      "category": "Tops",
+      "description": "Áo len vặn thừng cổ tròn dáng rộng, mã AL69 của DELIZ. Nếu định phối áo bên trong áo khoác, hãy so ngang ngực và độ dày với một chiếc áo len đang mặc vừa.",
+      "shop": "DELIZ VN",
+      "price_vnd": 282130,
+      "images": [],
+      "affiliate_url": "https://www.tiktok.com/t/ZSGFqjPYS/",
+      "verification_status": "creator_generated",
+      "attribution_channel": "tiktok",
+      "verified_at": "2026-12-11"
+    },
+    {
+      "id": "1735005563217348251",
+      "slug": "san-pham-1735005563217348251",
+      "title": "5115 Áo thun cổ tròn in họa tiết mới năm 2026, áo thun tay ngắn tay raglan phối màu dáng rộng thời trang mùa hè dành cho nữ.",
+      "category": "Tops",
+      "description": "Áo thun tay raglan phối màu, mã 5115. Để chọn độ rộng, hãy đo ngang ngực của chiếc áo thun đang mặc vừa và đối chiếu với bảng số đo của shop.",
+      "shop": "39#xishui1",
+      "price_vnd": 59900,
+      "images": [],
+      "affiliate_url": "https://www.tiktok.com/t/ZSGN5Tbtt/",
+      "verification_status": "creator_generated",
+      "attribution_channel": "tiktok",
+      "verified_at": "2026-12-10"
+    },
+    {
+      "id": "1737418395297416335",
+      "slug": "san-pham-1737418395297416335",
+      "title": "[Bèo Béo Bigsize] Váy Ren Thiết Kế Cổ Tàu Cúc Ngọc Dáng Ngắn Xoè Phối Nơ Eo Form Bigsize 60-110Kg V052",
+      "category": "Dresses",
+      "description": "Váy ren dáng ngắn cổ tàu, mã V052 của Bèo Béo Bigsize. Hãy hỏi shop số đo thành phẩm ở eo và ngực, đồng thời kiểm tra chiều dài trước khi chọn size.",
+      "shop": "Bèo Béo Bigsize",
+      "price_vnd": 429680,
+      "images": [],
+      "affiliate_url": "https://www.tiktok.com/t/ZSGFq2U2j/",
+      "verification_status": "creator_generated",
+      "attribution_channel": "tiktok",
+      "verified_at": "2026-12-11"
+    }
+  ]
 }

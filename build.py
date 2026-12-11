@@ -312,7 +312,7 @@ write("/lookbook/" if STUDIO else "/", "Linh Nhi Mặc Đẹp | Video phối đ�
 <a class="mood-channel" href="{CHANNEL}" target="_blank" rel="noopener">TikTok của Nhi <span class="arrow-icon" aria-hidden="true"></span></a>
 </div></div></section>
 <section class="wrap edit section" id="video-noi-bat"><div class="section-head"><div><p class="eyebrow">Video phối đồ</p><h2>Look Nhi chọn</h2></div><a class="text-link" href="#video">Tất cả video</a></div><div class="spot-grid">{spotlights}</div></section>
-<aside class="wrap campaign-teaser"><div><p class="eyebrow">TikTok Shop</p><h2>Khám phá tủ đồ của Linh Nhi</h2><p>Xem các sản phẩm trong trang trưng bày trên TikTok. Nhi có thể nhận hoa hồng từ sản phẩm tiếp thị liên kết.</p></div><a class="primary" href="{SHOWCASE}" rel="sponsored noopener noreferrer" target="_blank">Xem trang trưng bày</a></aside>
+<aside class="wrap campaign-teaser"><div><p class="eyebrow">TikTok Shop</p><h2>Khám phá tủ đồ của Linh Nhi</h2><p>Xem các sản phẩm trong trang trưng bày trên TikTok. Trang có liên kết tiếp thị.</p></div><a class="primary" href="{SHOWCASE}" rel="sponsored noopener noreferrer" target="_blank">Xem trang trưng bày</a></aside>
 {holiday_teaser}
 {campaign_teaser}
 {video_section}

@@ -31,7 +31,7 @@ def fresh(value, today):
 def public_row(row, today, root):
     if not isinstance(row, dict):
         raise ValueError("product must be an object")
-    if row.get("verification_status") != "verified_creator" or row.get("attribution_channel") != "tiktok":
+    if row.get("verification_status") not in {"verified_creator", "creator_generated"} or row.get("attribution_channel") != "tiktok":
         raise ValueError("creator attribution not confirmed")
     if not all(isinstance(row.get(k), str) and row[k].strip() for k in ("id", "slug", "title", "category", "description", "shop", "affiliate_url", "verified_at")):
         raise ValueError("required product field missing")
@@ -77,8 +77,13 @@ def normalize(data, *, reviewed, today, root):
         try:
             if reviewed:
                 e = row["review"]
+                # A settled order is separate from the evidence that a standard Creator link was generated.
+                link_ready = e.get("eligible_for_commission") is True
+                if row.get("verification_status") == "creator_generated":
+                    link_ready = (e.get("source") == "riohub_standard_product_link"
+                                  and e.get("signed_in_creator_history_confirmed") is True)
                 if (e["creator"] != ACCOUNT or e["destination_product_id"] != row.get("id") or
-                        e["creator_ownership_confirmed"] is not True or e["eligible_for_commission"] is not True or
+                        e["creator_ownership_confirmed"] is not True or not link_ready or
                         e["commission_settles_via"] != "tiktok" or e["in_stock"] is not True or
                         e["approved_for_publication"] is not True or
                         (row.get("images") and e.get("exact_product_asset_rights_confirmed") is not True)):

@@ -41,6 +41,15 @@ class CatalogTest(unittest.TestCase):
         self.row["review"]["exact_product_asset_rights_confirmed"] = False
         self.assertEqual(self.norm([self.row])["products"][0]["images"], [])
 
+    def test_provider_generated_link_requires_signed_in_creator_history(self):
+        self.row["verification_status"] = "creator_generated"
+        self.row["review"].pop("eligible_for_commission")
+        self.row["review"]["source"] = "riohub_standard_product_link"
+        with self.assertRaises(ValueError):
+            self.norm([self.row])
+        self.row["review"]["signed_in_creator_history_confirmed"] = True
+        self.assertEqual(self.norm([self.row])["products"][0]["verification_status"], "creator_generated")
+
     def test_reject_old_or_wrong_link(self):
         for key,val in (("verified_at","2026-12-01"),("affiliate_url","https://vt.tiktok.com.evil.invalid/fake/"),("affiliate_url","https://www.tiktok.com/@linhnhi.2k04")):
             with self.subTest(key=key):
