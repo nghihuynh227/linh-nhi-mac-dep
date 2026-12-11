@@ -6,6 +6,7 @@ from hashlib import sha256
 from html import escape
 from pathlib import Path
 from shutil import copytree, rmtree
+from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 from scripts.sync_studio_catalog import public_row
@@ -101,6 +102,8 @@ def price(row):
 
 
 def image(src, alt="", attrs=""):
+    if src.startswith("https://"):
+        attrs += ' referrerpolicy="no-referrer" width="800" height="800"'
     return f'<img src="{e(src)}" alt="{e(alt)}" {attrs}>'
 
 
@@ -110,7 +113,7 @@ def tags(base, title, desc, path, picture="/studio/logo.svg"):
 <meta property="og:type" content="website"><meta property="og:site_name" content="NHI STUDIO">
 <meta property="og:locale" content="vi_VN"><meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(base + path)}">
-<meta property="og:image" content="{e(base + picture)}"><meta name="twitter:card" content="summary_large_image">"""
+<meta property="og:image" content="{e(urljoin(base + "/", picture))}"><meta name="twitter:card" content="summary_large_image">"""
 
 
 def page(base, title, desc, path, body, picture="/studio/logo.svg", noindex=False):
@@ -161,7 +164,7 @@ def linked_data(base, row):
         "url": url,
     }
     if row["images"]:
-        product["image"] = [base + image["src"] for image in row["images"]]
+        product["image"] = [urljoin(base + "/", image["src"]) for image in row["images"]]
     if row.get("rating") and row.get("rating_count"):
         product["aggregateRating"] = {
             "@type": "AggregateRating",

@@ -50,6 +50,20 @@ class CatalogTest(unittest.TestCase):
         self.row["review"]["signed_in_creator_history_confirmed"] = True
         self.assertEqual(self.norm([self.row])["products"][0]["verification_status"], "creator_generated")
 
+    def test_riohub_photo_requires_approval_and_exact_cdn_host(self):
+        cdn = "p16-oec-sg.ibyteimg.com"
+        src = f"https://{cdn}/tos-alisg-i-aphluv4xwc-sg/{'0' * 32}~tplv-aphluv4xwc-origin-image.image"
+        self.row["images"] = [dict(src=src, alt="Test", source="riohub_affiliate")]
+        self.row["asset_rights_verified"] = False
+        with self.assertRaises(ValueError):
+            self.norm([self.row])
+        self.row["review"]["riohub_affiliate_photo_approved"] = True
+        public = self.norm([self.row])["products"][0]
+        self.assertEqual(self.norm([public], reviewed=False)["products"], [public])
+        self.row["images"][0]["src"] = src.replace(cdn, f"{cdn}.invalid")
+        with self.assertRaises(ValueError):
+            self.norm([self.row])
+
     def test_reject_old_or_wrong_link(self):
         for key,val in (("verified_at","2026-12-01"),("affiliate_url","https://vt.tiktok.com.evil.invalid/fake/"),("affiliate_url","https://www.tiktok.com/@linhnhi.2k04")):
             with self.subTest(key=key):

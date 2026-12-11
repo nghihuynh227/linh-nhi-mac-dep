@@ -24,6 +24,9 @@ LINK_PATHS = {
     "www.tiktok.com": r"/t/[A-Za-z0-9_-]+/?",
 }
 
+RIOHUB_IMAGE_HOSTS = {"p16-oec-sg.ibyteimg.com", "p16-oec-va.ibyteimg.com"}
+
+
 def fresh(value, today):
     d = date.fromisoformat(value)
     return today - timedelta(days=7) <= d <= today
@@ -47,17 +50,27 @@ def public_row(row, today, root):
     images = row.get("images")
     if not isinstance(images, list) or len(images) > 12:
         raise ValueError("invalid product images")
-    if images and row.get("asset_rights_verified") is not True:
-        raise ValueError("product image rights not confirmed")
     result = {key: row[key] for key in PUBLIC_FIELDS if key in row}
     result["images"] = []
     for image in images:
         src, alt = image.get("src"), image.get("alt")
-        if not isinstance(src, str) or not re.fullmatch(r"/media/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:avif|webp|jpe?g|png)", src) or not isinstance(alt, str) or not alt.strip():
-            raise ValueError("image must be an approved local media asset with alt")
-        if not (root / "dist" / src.lstrip("/")).is_file():
-            raise ValueError("approved image file is missing")
-        result["images"].append({"src": src, "alt": alt})
+        if not isinstance(src, str) or not isinstance(alt, str) or not alt.strip():
+            raise ValueError("product image requires a source and alt text")
+        clean_image = {"src": src, "alt": alt}
+        if image.get("source") == "riohub_affiliate":
+            media = urlsplit(src)
+            if (media.scheme != "https" or media.netloc not in RIOHUB_IMAGE_HOSTS or media.fragment
+                    or not re.fullmatch(r"/tos-[a-z0-9-]+/[a-f0-9]{32}~tplv-[a-z0-9-]+-origin-image\.image", media.path)):
+                raise ValueError("invalid RioHub affiliate image URL")
+            clean_image["source"] = "riohub_affiliate"
+        else:
+            if row.get("asset_rights_verified") is not True:
+                raise ValueError("product image rights not confirmed")
+            if not re.fullmatch(r"/media/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:avif|webp|jpe?g|png)", src):
+                raise ValueError("image must be an approved local media asset")
+            if not (root / "dist" / src.lstrip("/")).is_file():
+                raise ValueError("approved image file is missing")
+        result["images"].append(clean_image)
     if "price_vnd" in row and (type(row["price_vnd"]) is not int or row["price_vnd"] <= 0):
         raise ValueError("invalid price")
     if "rating" in row and (type(row["rating"]) not in (int, float) or not 1 <= row["rating"] <= 5):
@@ -85,9 +98,14 @@ def normalize(data, *, reviewed, today, root):
                 if (e["creator"] != ACCOUNT or e["destination_product_id"] != row.get("id") or
                         e["creator_ownership_confirmed"] is not True or not link_ready or
                         e["commission_settles_via"] != "tiktok" or e["in_stock"] is not True or
-                        e["approved_for_publication"] is not True or
-                        (row.get("images") and e.get("exact_product_asset_rights_confirmed") is not True)):
+                        e["approved_for_publication"] is not True):
                     raise ValueError("review does not clear publication")
+                for img in row.get("images", []):
+                    approval_field = ("riohub_affiliate_photo_approved"
+                                      if img.get("source") == "riohub_affiliate"
+                                      else "exact_product_asset_rights_confirmed")
+                    if e.get(approval_field) is not True:
+                        raise ValueError("review does not approve the product image")
             clean = public_row(row, today, root)
             if clean["id"] in seen_ids or clean["slug"] in seen_slugs or clean["affiliate_url"] in seen_links:
                 raise ValueError("duplicate SKU, slug, or link")
