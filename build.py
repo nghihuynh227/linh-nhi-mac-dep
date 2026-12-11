@@ -99,7 +99,7 @@ WATCH_FEATURED = {**FEATURED, **{
 assert len({data[0] for data in WATCH_FEATURED.values()}) == len(WATCH_FEATURED)
 
 def nav(path):
-    links = [f'<a href="{"/lookbook/" if STUDIO else "/"}#video">Lookbook</a>'] if inline_videos else []
+    links = [f'<a href="{"/lookbook/" if STUDIO else "/"}#video">{"Phối đồ" if STUDIO else "Lookbook"}</a>'] if inline_videos else []
     if not STUDIO:
         links.append('<a href="https://nhistudio.onrender.com/">NHI STUDIO</a>')
     for tag, (slug, *_rest) in GROUPS.items():
