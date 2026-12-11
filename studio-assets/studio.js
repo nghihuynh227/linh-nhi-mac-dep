@@ -160,7 +160,6 @@
         const index = Number(thumb.dataset.thumb);
         track.scrollTo({ left: photos[index].offsetLeft - photos[0].offsetLeft,
           behavior: reducedMotion.matches ? "instant" : "smooth" });
-        selectThumb(index);
       });
     }
     if (thumbs.length) {

@@ -24,7 +24,7 @@ LINK_PATHS = {
     "www.tiktok.com": r"/t/[A-Za-z0-9_-]+/?",
 }
 
-RIOHUB_IMAGE_HOSTS = {"p16-oec-sg.ibyteimg.com", "p16-oec-va.ibyteimg.com"}
+RIOHUB_IMAGE_HOSTS = {"p16-oec-sg.ibyteimg.com", "p16-oec-va.ibyteimg.com", "p19-oec-sg.ibyteimg.com"}
 
 
 def fresh(value, today):
@@ -60,7 +60,7 @@ def public_row(row, today, root):
         if image.get("source") == "riohub_affiliate":
             media = urlsplit(src)
             if (media.scheme != "https" or media.netloc not in RIOHUB_IMAGE_HOSTS or media.fragment
-                    or not re.fullmatch(r"/tos-[a-z0-9-]+/[a-f0-9]{32}~tplv-[a-z0-9-]+-origin-image\.image", media.path)):
+                    or not re.fullmatch(r"/tos-[a-z0-9-]+/[a-f0-9]{32}~tplv-[a-z0-9-]+-(?:origin-image\.image|resize-jpeg:800:800\.jpeg)", media.path)):
                 raise ValueError("invalid RioHub affiliate image URL")
             clean_image["source"] = "riohub_affiliate"
         else:
