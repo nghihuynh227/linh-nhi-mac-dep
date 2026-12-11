@@ -7,6 +7,8 @@ from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xml_escape
 import hashlib
 
+from studio import HOLIDAY_EDIT, SEASONAL, build_storefront
+
 STUDIO = environ.get("NHI_STUDIO") == "1"
 BASE = (environ.get("RENDER_EXTERNAL_URL") or ("https://nhistudio.onrender.com" if STUDIO else "https://linh-nhi-mac-dep.onrender.com")).rstrip("/")
 CHANNEL = "https://www.tiktok.com/@linhnhi.2k04"
@@ -370,14 +372,21 @@ for tag, (slug, label, headline, tips) in GROUPS.items():
 {flat_width_answer + fit_tool if slug=="ao-thun" else ""}{further}</article>{related_videos}{original_links(item for item in videos if video_id(item) not in inline_videos and tag in item["Nhóm theo caption"].split(" / "))}""",poster=poster)
 
 video_entries = {}
+holiday_clips = {"7691706191306607880", "7691309652117638401", "7691362180528147730"}
 for vid, (slug, title, tip, category) in WATCH_FEATURED.items():
     poster = vid if vid in inline_videos and (OUT / "media" / f"{vid}.jpg").is_file() else None
     player = f'<div class="watch-video"><div class="media">{video_player(vid)}{favorite_button(vid)}</div></div>' if vid in inline_videos else '<p class="empty">Video chưa thể phát trên trang này.</p>'
+    holiday_cta = ""
+    if STUDIO and vid in holiday_clips:
+        destination = f"{HOLIDAY_EDIT}?src_video={vid}"
+        holiday_cta = (f'<section class="watch-tip"><h2>Mua sắm cuối năm</h2>'
+                       f'<p>Chọn theo nhu cầu và xem ảnh từng mẫu. Các mẫu mua sắm có thể khác trang phục trong video.</p>'
+                       f'<a class="primary" href="{escape(destination, quote=True)}">Xem đầm, áo và set đồ cuối năm</a></section>')
     write(f"/{slug}/", f"{title} | Linh Nhi Mặc Đẹp", f"{title}. {tip}",
           f"""<article class="wrap watch"><a class="back" href="/#video-noi-bat">Video nổi bật</a>
 <div class="watch-layout">{player}<div class="watch-copy"><p class="eyebrow">Video phối đồ</p><h1>{escape(title)}</h1>
 <div class="guide-actions">{tiktok_link(CHANNEL + "/video/" + vid, "Xem clip gốc trên TikTok")}</div>
-{purchase_panel(videos_by_id[vid])}<section class="watch-tip"><h2>Gợi ý khi xem</h2><p>{tip}</p>
+{purchase_panel(videos_by_id[vid])}{holiday_cta}<section class="watch-tip"><h2>Gợi ý khi xem</h2><p>{tip}</p>
 <a class="secondary" href="/{category}/">Xem hướng dẫn phối đồ</a></section>
 <p class="credit">Nguồn video: @linhnhi.2k04</p><a class="secondary" href="{CAMPAIGN_PATH}">Xem series Mặc đẹp không đoán size</a></div></div></article>""", poster=poster)
     if poster:
@@ -391,8 +400,6 @@ for vid, (slug, title, tip, category) in WATCH_FEATURED.items():
             f"<video:{key}>{xml_escape(value)}</video:{key}>" for key, value in fields.items()
         ) + "</video:video>"
 urls = ["/", FLORAL_PATH, CAMPAIGN_PATH, HOLIDAY_PATH, *(f"/{values[0]}/" for values in GROUPS.values()), *(f"/{values[0]}/" for values in WATCH_FEATURED.values())]
-from studio import HOLIDAY_EDIT, SEASONAL, build_storefront
-
 write(SEASONAL, "Phối đồ Noel, Tết Dương lịch và Tết 2027 | NHI STUDIO",
       "Ba cách phối đồ nữ cho Noel, tiệc cuối năm và Tết 2027. Tham khảo màu sắc, dáng váy và cách chọn size.",
       f"""<article class="wrap guide"><a class="back" href="{"/" if STUDIO else "/nhi-studio/"}">NHI STUDIO</a>
