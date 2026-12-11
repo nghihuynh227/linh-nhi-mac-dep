@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-12",
+  "slot": "03:00 ICT",
+  "status": "partial",
+  "sources": [
+    {
+      "url": "https://kenh14.vn/bat-mood-le-hoi-gen-z-hao-huc-hoan-thanh-wishlist-trong-dai-tiec-mua-sam-cuoi-nam-215261210115142712.chn",
+      "date": "2026-12-10",
+      "observation": "Seasonal shopping editorial; party and holiday use cases, not SKU demand."
+    },
+    {
+      "url": "https://jm.com.vn/festive-deals-jm-yearend-sale-2026-999-thiet-ke-dong-gia-chi-tu-199k-n183254.html",
+      "date": "2026-12-10",
+      "observation": "Public competing year-end promotion 10–18 December; price positioning only, not our SKU discounts."
+    }
+  ],
+  "done": [
+    "Read operations, urgent checkpoint, catalog and previous available log.",
+    "Render confirms existing production commit f6d6a3530e65ecd8f789259da49602a511f0ffe7 live; no redeploy.",
+    "Public RioHub bio fetch unavailable; no current product availability or discount verified.",
+    "Queued two seasonal content opportunities for existing product IDs; no new SKU verified."
+  ],
+  "decision": "Test occasion-specific copy for B700 and MIMI on authorized existing channels only after current availability and affiliate eligibility checks; no voucher claims or new video.",
+  "blocker": "No authorized RioHub/TikTok publishing surface or current SKU evidence available; no new publication or measured growth.",
+  "next": "Content Growth check current SKU availability and creator access; no publication without permission."
+}
