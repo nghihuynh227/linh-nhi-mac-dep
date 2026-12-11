@@ -1,0 +1,17 @@
+{
+  "slot": "2026-12-11 09:00 +07:00",
+  "status": "blocked",
+  "sources": [
+    "https://nhistudio.onrender.com/phoi-do-le-tet/",
+    "https://nhistudio.onrender.com/cua-hang/",
+    "https://github.com/nghihuynh227/linh-nhi-mac-dep/blob/marketing-ops/marketing/nhi-studio-release.md"
+  ],
+  "actions": [
+    "Read state and operations/release checkpoints; prior slot and previous-day matching log not found.",
+    "Checked both production destination URLs; public HTTP retrieval unavailable in current environment.",
+    "Checked Render deployment and available distribution connectors; no verified authorized publishing channel for existing content."
+  ],
+  "decision": "No publication or deployment; do not promote unverified SKU or count test requests as traffic.",
+  "blocker": "Public destination verification and authorized social publishing unavailable; creator attribution unresolved.",
+  "next": "Resume when authorized channel and verified creator links are available; retain existing campaign and avoid duplicate drafts."
+}
