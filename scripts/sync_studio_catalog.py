@@ -6,18 +6,18 @@ import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "studio-catalog.json"
-CATEGORIES = {"Dresses", "Tops", "Skirts", "Sets", "Outerwear", "Accessories"}
+CATEGORIES = {"Dresses", "Tops", "Skirts", "Sets", "Outerwear", "Accessories", "Bottoms", "Beauty", "Other"}
 ACCOUNT = "linhnhi.2k04"
 PUBLIC_FIELDS = (
     "id", "slug", "title", "category", "description", "shop", "price_vnd",
     "rating", "rating_count", "colors", "sizes", "images",
     "asset_rights_verified", "affiliate_url", "verification_status",
-    "attribution_channel", "verified_at"
+    "attribution_channel", "verified_at", "published_at"
 )
 LINK_PATHS = {
     "vt.tiktok.com": r"/(?:[A-Za-z0-9_-]+/?)",
@@ -29,12 +29,32 @@ RIOHUB_IMAGE_HOSTS = {"p16-oec-sg.ibyteimg.com", "p16-oec-va.ibyteimg.com", "p19
 
 def fresh(value, today):
     d = date.fromisoformat(value)
-    return today - timedelta(days=7) <= d <= today
+    return today - timedelta(days=6) <= d <= today
 
-def public_row(row, today, root):
+def general_affiliate_matches(link, product_id):
+    """Verify the public URL shape issued by RioHub for the given TikTok product."""
+    try:
+        url = urlsplit(link)
+        if (len(link) > 1800 or url.scheme != "https" or url.netloc != "www.tiktok.com"
+                or url.path != f"/view/product/{product_id}" or url.fragment):
+            return False
+        query = parse_qs(url.query, strict_parsing=True, max_num_fields=24)
+        if (query.get("scene") != ["pdp"] or query.get("utm_source") != ["open_api"]
+                or query.get("div_media_source") != ["affiliate"]
+                or query.get("touch_point_product_id") != [product_id]
+                or len(query.get("chain_key", [])) != 1):
+            return False
+        chain = json.loads(query["chain_key"][0])
+        return (isinstance(chain, dict) and chain.get("t") == 1 and chain.get("sc") == "OPEN_API"
+                and bool(re.fullmatch(r"[0-9]{25,45}", chain.get("k", ""))))
+    except (TypeError, ValueError):
+        return False
+
+
+def public_row(row, today, root, *, require_fresh=True):
     if not isinstance(row, dict):
         raise ValueError("product must be an object")
-    if row.get("verification_status") not in {"verified_creator", "creator_generated"} or row.get("attribution_channel") != "tiktok":
+    if row.get("verification_status") not in {"verified_creator", "creator_generated", "creator_batch_generated"} or row.get("attribution_channel") != "tiktok":
         raise ValueError("creator attribution not confirmed")
     if not all(isinstance(row.get(k), str) and row[k].strip() for k in ("id", "slug", "title", "category", "description", "shop", "affiliate_url", "verified_at")):
         raise ValueError("required product field missing")
@@ -43,10 +63,16 @@ def public_row(row, today, root):
     if row["category"] not in CATEGORIES:
         raise ValueError("unrecognized category")
     url = urlsplit(row["affiliate_url"])
-    if url.scheme != "https" or url.netloc not in LINK_PATHS or not re.fullmatch(LINK_PATHS[url.netloc], url.path) or url.fragment or url.query:
+    if row["verification_status"] == "creator_batch_generated":
+        if not general_affiliate_matches(row["affiliate_url"], row["id"]):
+            raise ValueError("RioHub batch URL does not match the product")
+    elif (url.scheme != "https" or url.netloc not in LINK_PATHS
+          or not re.fullmatch(LINK_PATHS[url.netloc], url.path) or url.fragment or url.query):
         raise ValueError("not an approved TikTok short-link shape")
-    if not fresh(row["verified_at"], today):
+    if date.fromisoformat(row["verified_at"]) > today or (require_fresh and not fresh(row["verified_at"], today)):
         raise ValueError("verification stale or in the future")
+    if "published_at" in row and date.fromisoformat(row["published_at"]) > today:
+        raise ValueError("publication date is in the future")
     images = row.get("images")
     if not isinstance(images, list) or len(images) > 12:
         raise ValueError("invalid product images")
@@ -82,7 +108,7 @@ def public_row(row, today, root):
             raise ValueError("invalid variant list")
     return result
 
-def normalize(data, *, reviewed, today, root):
+def normalize(data, *, reviewed, today, root, require_fresh=True):
     if not isinstance(data, dict) or data.get("version") != 1 or not isinstance(data.get("products"), list):
         raise ValueError("expected catalog version 1")
     seen_ids, seen_slugs, seen_links, rows = set(), set(), set(), []
@@ -95,6 +121,10 @@ def normalize(data, *, reviewed, today, root):
                 if row.get("verification_status") == "creator_generated":
                     link_ready = (e.get("source") == "riohub_standard_product_link"
                                   and e.get("signed_in_creator_history_confirmed") is True)
+                if row.get("verification_status") == "creator_batch_generated":
+                    link_ready = (e.get("source") == "riohub_general_links"
+                                  and e.get("signed_in_creator_batch_confirmed") is True
+                                  and e.get("eligible_for_commission") is True)
                 if (e["creator"] != ACCOUNT or e["destination_product_id"] != row.get("id") or
                         e["creator_ownership_confirmed"] is not True or not link_ready or
                         e["commission_settles_via"] != "tiktok" or e["in_stock"] is not True or
@@ -106,7 +136,7 @@ def normalize(data, *, reviewed, today, root):
                                       else "exact_product_asset_rights_confirmed")
                     if e.get(approval_field) is not True:
                         raise ValueError("review does not approve the product image")
-            clean = public_row(row, today, root)
+            clean = public_row(row, today, root, require_fresh=require_fresh)
             if clean["id"] in seen_ids or clean["slug"] in seen_slugs or clean["affiliate_url"] in seen_links:
                 raise ValueError("duplicate SKU, slug, or link")
             if not reviewed and clean != row:

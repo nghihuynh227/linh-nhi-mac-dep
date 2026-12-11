@@ -26,6 +26,20 @@
     }
   }
 
+  const recentKey = "nhistudio.recent.v1";
+  const detail = document.querySelector("[data-detail-slug]");
+  let recent = [];
+  try {
+    const entries = JSON.parse(localStorage.getItem(recentKey) || "[]");
+    recent = Array.isArray(entries) ? entries.filter(value => typeof value === "string") : [];
+    if (detail) {
+      const slug = detail.dataset.detailSlug;
+      recent = [slug, ...recent.filter(value => value !== slug)].slice(0, 24);
+      localStorage.setItem(recentKey, JSON.stringify(recent));
+    }
+  } catch {}
+  const more = document.querySelector("[data-more]");
+  let limit = 24;
   const grid = document.querySelector("[data-grid]");
   const filters = document.querySelector("[data-filters]");
   const search = document.querySelector("#shop-search");
@@ -37,6 +51,17 @@
   const mode = grid?.dataset.mode;
   const categoryInput = filters?.querySelector("[name=category]");
   const sortInput = filters?.querySelector("[name=sort]");
+  const budget = filters?.querySelector("[name=budget]");
+  const color = filters?.querySelector("[name=color]");
+  const rating = filters?.querySelector("[name=rating]");
+  function saveFilters() {
+    for (const input of filters?.querySelectorAll("select") || []) {
+      if (input.value) params.set(input.name, input.value);
+      else params.delete(input.name);
+    }
+    const query = params.toString();
+    history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
+  }
   let collection = collections.some(link => link.dataset.collection === params.get("nhom"))
     ? params.get("nhom") : "suggested";
 
@@ -45,9 +70,14 @@
     const query = mode === "shop" ? normalize(params.get("q") || "") : "";
     const terms = query ? query.split(/\s+/) : [];
     const category = categoryInput?.value || "";
-    const sort = sortInput?.value || (collection === "trends" ? "best" : collection);
+    const sort = sortInput?.value || collection;
+    const range = budget?.value.split("-") || [];
+    const min = Number(range[0]);
+    const max = range[1] ? Number(range[1]) : Infinity;
     const sorted = [...cards];
     if (sort === "best") sorted.sort((a, b) => Number(b.dataset.sold) - Number(a.dataset.sold));
+    if (sort === "recent") sorted.sort((a, b) => recent.indexOf(a.dataset.slug) - recent.indexOf(b.dataset.slug));
+    if (sort === "trends") sorted.sort((a, b) => Number(a.dataset.trend) - Number(b.dataset.trend));
     if (sort === "new") sorted.sort((a, b) => b.dataset.added.localeCompare(a.dataset.added));
     if (sort === "low" || sort === "high") {
       const factor = sort === "low" ? 1 : -1;
@@ -60,9 +90,14 @@
     for (const card of sorted) {
       const filterMatch = (!category || category === card.dataset.category)
         && (!terms.length || terms.every(term => normalize(card.dataset.search).includes(term)))
-        && (collection !== "trends" || card.dataset.trend === "1");
-      card.hidden = mode === "saved" ? !saved.has(card.dataset.slug) : !filterMatch;
-      if (!card.hidden) count++;
+        && (collection !== "trends" || Number(card.dataset.trend) > 0)
+        && (collection !== "recent" || recent.includes(card.dataset.slug))
+        && (!budget?.value || (card.dataset.price && Number(card.dataset.price) >= min && Number(card.dataset.price) < max))
+        && (!color?.value || card.dataset.colors.split("|").includes(color.value))
+        && (!rating?.value || Number(card.dataset.rating) >= Number(rating.value));
+      const matches = mode === "saved" ? saved.has(card.dataset.slug) : filterMatch;
+      card.hidden = !matches || count >= limit;
+      if (matches) count++;
       grid.append(card);
     }
     for (const link of collections) {
@@ -70,27 +105,30 @@
       else link.removeAttribute("aria-current");
     }
     results.hidden = mode === "home" && collection === "suggested";
-    results.textContent = collection === "trends"
-      ? count + " mẫu gợi ý theo lượt bán đã ghi nhận"
-      : count + " sản phẩm";
+    results.textContent = count + " sản phẩm";
+    more.hidden = count <= limit;
     empty.hidden = count > 0;
-    empty.textContent = mode === "saved" ? "Bạn chưa lưu sản phẩm nào." : "Chưa tìm thấy sản phẩm phù hợp.";
+    empty.textContent = mode === "saved" ? "Bạn chưa lưu sản phẩm nào."
+      : collection === "recent" ? "Bạn chưa xem sản phẩm nào trên thiết bị này." : "Chưa tìm thấy sản phẩm phù hợp.";
   }
 
   if (search && mode === "shop") search.value = params.get("q") || "";
   if (filters) {
-    if ([...categoryInput.options].some(option => option.value === params.get("category"))) {
-      categoryInput.value = params.get("category");
+    for (const select of filters.querySelectorAll("select")) {
+      const value = params.get(select.name);
+      if ([...select.options].some(option => option.value === value)) select.value = value;
     }
     filters.hidden = false;
     filters.addEventListener("change", () => {
-      if (categoryInput.value) params.set("category", categoryInput.value);
-      else params.delete("category");
-      const query = params.toString();
-      history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
+      limit = 24;
+      saveFilters();
       updateGrid();
     });
   }
+  more?.addEventListener("click", () => {
+    limit += 24;
+    updateGrid();
+  });
   for (const link of collections) {
     link.addEventListener("click", event => {
       if (!grid || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -98,7 +136,8 @@
       collection = link.dataset.collection;
       if (sortInput) sortInput.value = "";
       params.set("nhom", collection);
-      history.replaceState(null, "", location.pathname + "?" + params + location.hash);
+      limit = 24;
+      saveFilters();
       updateGrid();
     });
   }
@@ -188,20 +227,91 @@
     dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
   }
 
+  for (const choice of document.querySelectorAll("[data-choice]")) {
+    choice.addEventListener("click", () => {
+      for (const button of choice.closest(".option").querySelectorAll("[data-choice]")) {
+        button.setAttribute("aria-pressed", String(choice === button));
+      }
+      if (choice.hasAttribute("data-variant-photo")) {
+        gallery?.querySelector('[data-thumb="' + choice.dataset.variantPhoto + '"]')?.click();
+      }
+      const feedback = document.querySelector("[data-variant-feedback]");
+      feedback.hidden = false;
+      feedback.textContent = "Đã chọn " + choice.textContent + ". Chọn lại phân loại trên TikTok Shop khi mua.";
+    });
+  }
+
+  function showImageFallback(img) {
+    const parent = img.closest(".pc-media, .pdp-main-img, .pdp-thumb");
+    if (!parent || img.hidden) return;
+    img.hidden = true;
+    const fallback = document.createElement("span");
+    fallback.className = "image-fallback";
+    fallback.textContent = "Ảnh chưa tải được";
+    parent.append(fallback);
+    if (parent.matches("[data-photo]")) {
+      parent.removeAttribute("href");
+      parent.setAttribute("aria-label", "Ảnh chưa tải được");
+    }
+  }
+  for (const img of document.querySelectorAll(".pc-media img, .pdp-gallery img[src]")) {
+    img.addEventListener("error", () => showImageFallback(img));
+    if (img.complete && img.naturalWidth === 0) showImageFallback(img);
+  }
+
+  let trackEvent = () => {};
+  const gaId = document.body.dataset.ga4;
+  const consentKey = "nhistudio.analytics.v1";
+  if (gaId && navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl) {
+    const consent = document.querySelector("[data-analytics-toggle]");
+    function startAnalytics() {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", gaId, { send_page_view: false, allow_google_signals: false,
+        allow_ad_personalization_signals: false });
+      trackEvent = (name, fields = {}) => gtag("event", name, {
+        page_location: location.origin + location.pathname, ...fields
+      });
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
+      document.head.append(script);
+      trackEvent("page_view");
+      if (detail) trackEvent("view_item", { items: [{ item_id: detail.dataset.detailSlug }] });
+    }
+    try {
+      const allowed = localStorage.getItem(consentKey) === "yes";
+      if (allowed) startAnalytics();
+      if (consent) {
+        consent.closest("section").hidden = false;
+        consent.setAttribute("aria-pressed", String(allowed));
+        consent.textContent = allowed ? "Dừng đo lường" : "Cho phép đo lường";
+        consent.addEventListener("click", () => {
+          localStorage.setItem(consentKey, allowed ? "no" : "yes");
+          location.reload();
+        });
+      }
+    } catch {}
+  }
+
   for (const link of document.querySelectorAll("[data-affiliate-verified]")) {
-    const until = Date.parse(link.dataset.affiliateVerified + "T00:00:00+07:00") + 8 * 86400000;
-    const current = () => Number.isFinite(until) && Date.now() < until;
-    const hideExpired = event => {
-      if (current()) return;
-      event?.preventDefault();
-      link.hidden = true;
-      const note = document.createElement("p");
-      note.className = "price-note";
-      note.textContent = "Hiện chưa có liên kết mua cho mẫu này.";
-      link.after(note);
-    };
-    link.hidden = !current();
-    if (link.hidden) hideExpired();
-    link.addEventListener("click", hideExpired);
+    const until = Date.parse(link.dataset.affiliateVerified + "T00:00:00+07:00") + 7 * 86400000;
+    const fallback = link.parentElement.querySelector("[data-buy-fallback]");
+    function refreshLink() {
+      const active = Number.isFinite(until) && Date.now() < until;
+      link.hidden = !active;
+      if (fallback) fallback.hidden = active;
+      return active;
+    }
+    refreshLink();
+    window.addEventListener("focus", refreshLink);
+    link.addEventListener("click", event => {
+      if (!refreshLink()) {
+        event.preventDefault();
+        return;
+      }
+      trackEvent("affiliate_click", { item_id: link.dataset.productId });
+    });
   }
 })();

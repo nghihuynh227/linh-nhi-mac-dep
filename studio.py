@@ -4,12 +4,13 @@ import re
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 from html import escape
+from os import environ
 from pathlib import Path
 from shutil import copytree, rmtree
 from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
-from scripts.sync_studio_catalog import public_row
+from scripts.sync_studio_catalog import fresh, public_row
 
 SHOP = "/cua-hang/"
 ASSETS = Path(__file__).resolve().parent / "studio-assets"
@@ -21,9 +22,15 @@ SPOTLIGHT = ("1737253022294967707", "1733605124644308843", "1736948603545159498"
              "1735005563217348251", "1737198603251844196", "1737273869090849904",
              "1737289758670882418")
 CATEGORIES = {"Dresses": "Đầm & váy", "Tops": "Áo nữ", "Sets": "Set đồ",
-              "Skirts": "Chân váy", "Outerwear": "Áo khoác", "Accessories": "Phụ kiện"}
+              "Skirts": "Chân váy", "Outerwear": "Áo khoác", "Accessories": "Phụ kiện",
+              "Bottoms": "Quần nữ", "Beauty": "Làm đẹp", "Other": "Khác"}
 COLLECTIONS = {"suggested": "Gợi ý cho bạn", "new": "Mới lên kệ",
-               "best": "Bán chạy", "trends": "Xu hướng phối đồ"}
+               "best": "Bán chạy", "recent": "Đã xem"}
+CATEGORY_SLUGS = dict(zip(CATEGORIES, ("dam-vay", "ao-nu", "set-do", "chan-vay", "ao-khoac",
+                                       "phu-kien", "quan-nu", "lam-dep", "khac")))
+STYLES = {"du-tiec": ("Đồ dự tiệc", r"dự tiệc|dạ hội|tiệc đêm"),
+          "cong-so": ("Thời trang công sở", r"công sở|đi làm"),
+          "dao-pho": ("Đồ dạo phố", r"dạo phố|đi chơi")}
 CHANNEL = "https://www.tiktok.com/@linhnhi.2k04"
 DISCLOSURE = "Trang có liên kết tiếp thị. Đặt hàng và thanh toán trên TikTok Shop."
 SEASONAL = "/phoi-do-le-tet/"
@@ -47,9 +54,13 @@ def e(value):
     return escape(str(value), quote=True)
 
 
+def today_vn():
+    return datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date()
+
+
 def eligible(out, row):
     try:
-        checked = public_row(row, datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date(), out.resolve().parent)
+        checked = public_row(row, today_vn(), out.resolve().parent, require_fresh=False)
         return checked == row
     except (TypeError, ValueError, KeyError, AttributeError):
         return False
@@ -74,7 +85,7 @@ def showcase_rows(verified):
     facts = json.loads(Path("studio-product-facts.json").read_text(encoding="utf-8"))
     by_id = {row["id"]: row for row in verified}
     rows = {listing["id"]: {**listing, "shown_in_showcase": True} for listing in snapshot["products"]}
-    today = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date()
+    today = today_vn()
     for sku in set(rows) | by_id.keys():
         listing = rows.get(sku, {})
         row = {**listing, **by_id.get(sku, {})}
@@ -83,13 +94,13 @@ def showcase_rows(verified):
             row.pop("price_vnd", None)
         row.setdefault("description", record.get("guidance", ""))
         row["name"] = record.get("short_name") or (row["images"][0]["alt"] if row["images"] else row["title"])
-        row["added_at"] = record.get("added_at", row["verified_at"])
+        row["added_at"] = record.get("added_at", row.get("published_at", row["verified_at"]))
         if product_date := record.get("verified_at"):
             if date.fromisoformat(product_date) >= today - timedelta(days=14):
                 for field in ("rating", "rating_count", "displayed_variant", "sold_display", "list_price_vnd"):
                     if field in record:
                         row[field] = record[field]
-        for field in ("material", "size_chart"):
+        for field in ("material", "size_chart", "color_photos", "trending_rank_7d"):
             if field in record:
                 row[field] = record[field]
         rows[sku] = row
@@ -131,6 +142,11 @@ def search_form():
 <button type="submit">Tìm kiếm</button></form>'''
 
 
+def analytics_setting(mount):
+    value = environ.get("STUDIO_GA4_ID", "")
+    return f' data-ga4="{value}"' if not mount and re.fullmatch(r"G-[A-Z0-9]{7,20}", value) else ""
+
+
 def page(base, mount, path, title, desc, body, picture, noindex, kind):
     current_url = base + mount + path
     nav = [(SHOP, "Sản phẩm"), (f"{SHOP}?category=Dresses", "Đầm & váy"),
@@ -152,7 +168,7 @@ def page(base, mount, path, title, desc, body, picture, noindex, kind):
 {'<meta name="robots" content="noindex,follow">' if noindex or mount else ''}
 <link rel="stylesheet" href="/studio/studio.css?v={STYLE_VERSION}">
 <script src="/studio/studio.js?v={SCRIPT_VERSION}" defer></script></head>
-<body class="{kind}"><a class="skip" href="#noi-dung">Chuyển tới nội dung</a>
+<body class="{kind}"{analytics_setting(mount)}><a class="skip" href="#noi-dung">Chuyển tới nội dung</a>
 <header class="header"><div class="frame mast"><a class="wordmark" href="/" aria-label="NHI STUDIO, trang chủ">NHI<span> STUDIO</span></a>
 {search_form()}<a class="head-wish" href="{SAVED}" aria-label="Sản phẩm yêu thích">{icon("heart")}<span>Yêu thích</span><small data-save-count hidden></small></a></div>
 <nav class="frame main-nav" aria-label="Danh mục chính">{desktop}</nav></header>
@@ -244,7 +260,8 @@ def product_cards(rows):
         search = " ".join([row["name"], row["title"], row["shop"], category_name(row), row["description"]])
         cards.append(f'''<article class="product-card" data-card data-category="{e(row["category"])}"
 data-search="{e(search)}" data-sold="{sales(row)}" data-added="{e(row["added_at"])}" data-price="{e(row.get("price_vnd", ""))}"
-data-trend="{int(sales(row) >= 2000)}" data-slug="{e(row["slug"])}">
+data-trend="{e(row.get("trending_rank_7d", ""))}" data-rating="{e(row.get("rating", ""))}"
+data-colors="{e("|".join(row.get("colors", [])))}" data-slug="{e(row["slug"])}">
 <a class="pc-link" href="{product_path(row)}">
 <div class="pc-media">{image(cover["src"], cover["alt"], 'loading="lazy" decoding="async"')}</div>
 <div class="pc-body"><p class="pc-shop">{e(row["shop"])}</p><h3>{e(row["name"])}</h3>
@@ -266,11 +283,33 @@ def category_tiles(rows):
     return f'<div class="category-tiles">{"".join(tiles)}</div>' if tiles else ""
 
 
-def collection_nav():
-    return '<nav class="collection-tabs" aria-label="Bộ sưu tập">' + "".join(
+def collection_nav(rows):
+    groups = dict(COLLECTIONS)
+    if any(row.get("trending_rank_7d") for row in rows):
+        groups["trends"] = "Xu hướng 7 ngày"
+    return '<nav class="collection-tabs" aria-label="Cách khám phá sản phẩm">' + "".join(
         f'<a href="{SHOP}?nhom={key}#san-pham" data-collection="{key}">{name}</a>'
-        for key, name in COLLECTIONS.items()
+        for key, name in groups.items()
     ) + '</nav>'
+
+
+def style_items(rows, key):
+    _, pattern = STYLES[key]
+    return [row for row in rows if re.search(pattern, row["title"], re.IGNORECASE)]
+
+
+def style_links(rows):
+    links = "".join(f'<a href="/bo-suu-tap/{key}/">{e(label)}</a>' for key, (label, _) in STYLES.items()
+                    if style_items(rows, key))
+    return f'<nav class="collection-tabs" aria-label="Phong cách">{links}</nav>' if links else ""
+
+
+def item_list_data(base, rows, path):
+    items = [{"@type": "ListItem", "position": i, "url": base + product_path(row)}
+             for i, row in enumerate(rows, 1)]
+    payload = json.dumps({"@context": "https://schema.org", "@type": "ItemList",
+                          "url": base + path, "itemListElement": items}, ensure_ascii=False)
+    return '<script type="application/ld+json">' + payload.replace("<", chr(92) + "u003c") + '</script>'
 
 
 def catalog_grid(rows, kind):
@@ -278,14 +317,23 @@ def catalog_grid(rows, kind):
     if kind == "shop":
         options = "".join(f'<option value="{key}">{e(label)}</option>' for key, label in CATEGORIES.items()
                           if any(r["category"] == key for r in rows))
+        colors = sorted({color for row in rows for color in row.get("colors", [])}, key=str.casefold)
+        color_options = "".join(f'<option value="{e(c)}">{e(c)}</option>' for c in colors)
+        color_filter = f'<label>Màu sắc <select name="color"><option value="">Tất cả màu</option>{color_options}</select></label>' if colors else ""
         filters = f'''<div class="filters" data-filters hidden>
 <label>Danh mục <select name="category"><option value="">Tất cả danh mục</option>{options}</select></label>
 <label>Sắp xếp <select name="sort"><option value="">NHI chọn</option><option value="new">Mới lên kệ</option>
 <option value="best">Bán chạy</option><option value="low">Giá thấp đến cao</option>
-<option value="high">Giá cao đến thấp</option></select></label></div>'''
+<option value="high">Giá cao đến thấp</option></select></label>
+<label>Khoảng giá <select name="budget"><option value="">Tất cả mức giá</option>
+<option value="0-100000">Dưới 100.000 ₫</option><option value="100000-250000">100.000–249.999 ₫</option>
+<option value="250000-500000">250.000–499.999 ₫</option><option value="500000-">Từ 500.000 ₫</option>
+</select></label>{color_filter}
+<label>Đánh giá <select name="rating"><option value="">Tất cả</option><option value="4">Từ 4 sao</option>
+<option value="4.5">Từ 4,5 sao</option></select></label></div>'''
     return (f'{filters}<p class="results" data-results aria-live="polite" hidden></p>'
             f'<div class="product-grid" data-grid data-mode="{kind}">{product_cards(rows)}</div>'
-            '<p class="empty" data-empty hidden></p>')
+            '<p class="empty" data-empty hidden></p><button type="button" class="secondary more-products" data-more hidden>Xem thêm sản phẩm</button>')
 
 
 def gallery(row):
@@ -314,11 +362,13 @@ def gallery(row):
 
 
 def purchase(row):
-    if url := row.get("affiliate_url"):
+    url = row.get("affiliate_url")
+    if url and fresh(row["verified_at"], today_vn()):
         return (f'<div class="purchase"><a class="button buy" href="{e(url)}" target="_blank" '
                 f'rel="sponsored noopener noreferrer" data-affiliate-verified="{e(row["verified_at"])}" '
                 f'data-outbound="affiliate" data-product-id="{e(row["id"])}" hidden>'
-                f'{icon("shop")} Mua ngay trên TikTok {icon("expand")}</a>'
+                f'{icon("shop")} Mua ngay trên TikTok<span class="buy-price">{money(row.get("price_vnd"))}</span>{icon("expand")}</a>'
+                f'<a class="button buy" href="{SHOWCASE}" data-buy-fallback hidden target="_blank" rel="sponsored noopener noreferrer">Xem gian hàng TikTok</a>'
                 '<noscript><p>Bật JavaScript để kiểm tra liên kết mua hàng.</p></noscript></div>')
     if row.get("shown_in_showcase"):
         return (f'<div class="purchase"><a class="button buy" href="{SHOWCASE}" target="_blank" '
@@ -342,8 +392,13 @@ def product_detail(row, ready):
     options = []
     for key, label in (("colors", "Màu sắc"), ("sizes", "Kích thước")):
         if values := row.get(key):
-            chips = "".join(f'<li>{e(value)}</li>' for value in values)
-            options.append(f'<div class="option"><strong>{label}</strong><ul>{chips}</ul></div>')
+            matches = row.get("color_photos", {}) if key == "colors" else {}
+            def choice(value):
+                image_index = matches.get(value)
+                attr = f' data-variant-photo="{image_index}"' if type(image_index) is int and 0 <= image_index < len(row["images"]) else ""
+                return f'<li><button type="button" data-choice="{key}" aria-pressed="false"{attr}>{e(value)}</button></li>'
+            chips = "".join(choice(value) for value in values)
+            options.append(f'<div class="option" role="group" aria-label="{label}"><strong>{label}</strong><ul>{chips}</ul></div>')
     if not options and row.get("displayed_variant"):
         options.append(f'<p class="variant"><strong>Phân loại đã xem</strong> {e(row["displayed_variant"])}</p>')
     review = ""
@@ -353,16 +408,23 @@ def product_detail(row, ready):
 <p>Tổng hợp {row["rating_count"]} lượt đánh giá trên TikTok Shop.</p></details>'''
     material = f'<p><strong>Chất liệu</strong> {e(row["material"])}</p>' if row.get("material") else ""
     info = f'<details class="pdp-panel" open><summary>Mô tả sản phẩm</summary><p>{e(row["description"])}</p>{material}</details>' if row["description"] else ""
-    candidates = [r for r in ready if r["id"] != row["id"]]
-    related = sorted(candidates, key=lambda r: r["category"] != row["category"])[:4]
+    def words(title):
+        return set(re.findall(r"\w{3,}", title.casefold()))
+    anchors = words(row["name"])
+    def similarity(candidate):
+        overlap = len(anchors & words(candidate["name"]))
+        same_shop = candidate["shop"].casefold() == row["shop"].casefold()
+        return (-overlap, not same_shop, -sales(candidate))
+    candidates = [r for r in ready if r["id"] != row["id"] and r["category"] == row["category"]]
+    related = sorted(candidates, key=similarity)[:4]
     others = f'<section class="frame section related"><h2>Sản phẩm tương tự</h2><div class="product-grid">{product_cards(related)}</div></section>' if related else ""
     return f'''<div class="frame"><nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span>
 <a href="{category_path(row)}">{e(category_name(row))}</a><span aria-hidden="true">/</span><span>{e(row["name"])}</span></nav>
-<article class="pdp-grid{' text-detail' if not row["images"] else ""}">{gallery(row)}
+<article class="pdp-grid{' text-detail' if not row["images"] else ""}" data-detail-slug="{e(row["slug"])}">{gallery(row)}
 <section class="pdp-info"><p class="pdp-shop">{e(row["shop"])}</p><h1>{e(row["name"])}</h1>
 {product_meta(row, review_link=True)}{price_markup(row)}
 {"<p class='price-note'>Giá tham khảo, xem giá hiện tại khi mua.</p>" if row.get("price_vnd") else ""}
-<div class="variants">{"".join(options)}</div>{purchase(row)}
+<div class="variants">{"".join(options)}<p class="variant-feedback" data-variant-feedback aria-live="polite" hidden></p></div>{purchase(row)}
 <div class="detail-actions">{favorite(row, True)}
 <button class="secondary" type="button" data-share hidden>{icon("share")} Chia sẻ</button>
 <span class="share-status" data-share-result role="status"></span></div>
@@ -393,12 +455,12 @@ def build_storefront(out, base, preview=False):
     cat_section = f'<section class="frame section categories"><h2>Mua theo danh mục</h2>{categories}</section>' if categories else ""
     home = f'''{hero}{cat_section}<section class="frame section" id="san-pham">
 <div class="section-head"><h2>Khám phá sản phẩm</h2><a class="see-all" href="{SHOP}">Xem tất cả {icon("arrow")}</a></div>
-{collection_nav()}{catalog_grid(ready, "home")}
+{collection_nav(ready)}{style_links(ready)}{catalog_grid(ready, "home")}
 </section>'''
     publish("/", "NHI STUDIO | Thời trang nữ và bí quyết phối đồ",
             "Khám phá đầm, áo và set đồ nữ do Linh Nhi tuyển chọn. Xem hình ảnh, giá và mua đúng sản phẩm trên TikTok Shop.", home)
     listing = f'''<section class="frame section listing" id="san-pham"><h1>Cửa hàng</h1>
-{category_tiles(ready)}{collection_nav()}{catalog_grid(ready, "shop")}</section>'''
+{category_tiles(ready)}{collection_nav(ready)}{catalog_grid(ready, "shop")}</section>'''
     publish(SHOP, "Cửa hàng thời trang nữ | NHI STUDIO", "Tìm đầm, áo nữ và set đồ có ảnh, giá và liên kết mua trên TikTok Shop.",
             listing, noindex=not ready)
     saved = f'''<section class="frame section listing"><h1>Sản phẩm yêu thích</h1>
@@ -409,11 +471,27 @@ def build_storefront(out, base, preview=False):
 <h2>Cách mua</h2><p>{DISCLOSURE} Kiểm tra giá cuối cùng, phí vận chuyển và đổi trả với gian hàng.</p>
 <h2>Kết nối với Linh Nhi</h2><p><a href="{CHANNEL}" rel="noopener noreferrer">@linhnhi.2k04 trên TikTok</a></p></article>'''
     privacy = '''<article class="frame section prose"><h1>Quyền riêng tư</h1>
-<p>Danh sách yêu thích được lưu trên trình duyệt của thiết bị này. Bạn có thể bỏ lưu từng món hoặc xóa dữ liệu trang web.</p>
+<p>Danh sách yêu thích và các mẫu vừa xem được lưu trên trình duyệt của thiết bị này. Bạn có thể xóa dữ liệu trang web bất cứ lúc nào.</p>
+<section data-analytics-settings hidden><h2>Đo lường truy cập</h2><p>Cho phép gửi số liệu về lượt vào trang, xem sản phẩm và bấm mua qua Google Analytics.</p>
+<button class="secondary" type="button" data-analytics-toggle aria-pressed="false">Cho phép đo lường</button></section>
 <h2>Mua hàng trên TikTok Shop</h2><p>Khi mở liên kết mua, bạn chuyển sang dịch vụ do TikTok điều hành. Hoạt động trên TikTok tuân theo chính sách riêng tư của nền tảng này.</p></article>'''
     publish("/about/", "Giới thiệu | NHI STUDIO", "Về cửa hàng thời trang nữ của Linh Nhi.", about)
     publish("/privacy/", "Quyền riêng tư | NHI STUDIO", "Cách trang sử dụng dữ liệu trình duyệt và liên kết bên ngoài.", privacy)
     indexed = []
+    if not preview:
+        sections = [
+            (f"/danh-muc/{CATEGORY_SLUGS[key]}/", label, [r for r in ready if r["category"] == key])
+            for key, label in CATEGORIES.items()
+        ] + [(f"/bo-suu-tap/{key}/", label, style_items(ready, key)) for key, (label, _) in STYLES.items()]
+        for path, label, products in sections:
+            if not products:
+                continue
+            desc = f"{label} tại NHI STUDIO. Xem hình ảnh, giá tham khảo và liên kết mua trên TikTok Shop."
+            content = (f'<section class="frame section listing" id="san-pham"><h1>{e(label)}</h1>'
+                       f'<p class="results">{e(desc)}</p>{catalog_grid(products, "shop")}</section>')
+            publish(path, f"{label} | NHI STUDIO", desc, content + item_list_data(base, products, path),
+                    products[0]["images"][0]["src"])
+            indexed.append(path)
     for row in rows:
         path = product_path(row)
         should_index = bool(row.get("affiliate_url") or row["description"])
