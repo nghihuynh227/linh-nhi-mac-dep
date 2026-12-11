@@ -52,3 +52,22 @@ Cập nhật 10/12/2026 (giờ Việt Nam).
 - [NHI STUDIO](https://nhistudio.onrender.com/) cập nhật banner Linh Nhi, Shop by category, bộ lọc từ URL và nút Shop on TikTok. Commit `6b3c99c1563aec6d7a132803964860b502eb9418`, Render `dep-dcdkn9vlot8c738qhn5g` live lúc 08:02 VN. Mục nổi bật chỉ mở khi có SKU đủ ảnh và link riêng. Lookbook dùng ảnh biên tập tách khỏi ảnh sản phẩm.
 - Kiểm thử Chromium 1440, 390 và 320 px trên bản build, gồm ảnh banner, tràn ngang, điều hướng danh mục, tìm kiếm, lưu và link trên thẻ/trang chi tiết. HTML, CSS, JS và ảnh banner trên production khớp từng byte với bản đã thử. Cloud Browser mở production và xác minh Tops lọc đúng, Showcase có nút riêng và ba sản phẩm hiển thị đúng link Creator. Tám bài test đồng bộ đạt.
 - Ba SKU chưa có ảnh được cấp quyền cho website. Đã kiểm tra màn Product Images của DELIZ trong Creator Center, tài liệu affiliate và nguồn ảnh có tên tương ứng. Mục này cho chọn ảnh bìa trong Creator Center; chưa tìm thấy cấp phép đăng lại trên tên miền riêng. Ảnh Linh Nhi chỉ xuất hiện trong khu vực thương hiệu và nội dung phối đồ. Hiện 0 SKU đủ cả hai điều kiện đưa lên mục nổi bật.
+
+## RioHub batch và trang sản phẩm, 11/12/2026
+
+- Playground `GET Thông tin SP`, creator `linhnhi.2k04`: HTTP 200, yêu cầu 10, trả 10, không thiếu ID. Tất cả có `main_image_url` và `has_inventory: true`. Endpoint không trả bộ ảnh biến thể hay đánh giá. Giá `sales_price_estimated` chỉ là ước tính. Giá tham khảo, phân loại và lượt bán mới được đối chiếu trên trang sản phẩm TikTok Shop; chỉ ghi sao khi thấy mục Customer reviews.
+- Tìm được ảnh chính thật của 10 mẫu qua tài khoản Creator. Phạm vi đăng ảnh trên tên miền NHI STUDIO chưa được xác nhận trong [điều khoản RioHub](https://riohub.vn/terms) hay [tài liệu API](https://riohub.vn/tiktok-shop-developer). Không lưu URL ảnh tạm vào public catalog. Video áo hồng của Linh Nhi ghi có nội dung AI và trang 5115 chỉ có lựa chọn xanh nhạt hoặc đen, nên không dùng khung hình video làm ảnh sản phẩm.
+- Mười link sản phẩm chuẩn dưới kết nối Creator đã mở đúng món và shop trên TikTok. [RioHub công bố](https://riohub.vn/video/hoa-hong-tiktok-shop-ve-dau) affiliate chuẩn được TikTok trả vào tài khoản Creator. Quyền ghi nhận của từng phiên mua, số đơn và khoản thực nhận chưa được quan sát. Không tạo đơn thử.
+- Bản production `c96c767c7ef3d1b6540a9a1c88c02d4c4b87e9f1` live lúc 13:21 VN, Render `dep-dcdpcrd9fdbs73af4280`. Cloud Browser kiểm đủ 109 thẻ, 10 nút riêng, tìm `B700` ra đúng một món. Trang khách không còn mã SKU trong lời dẫn, ngày kiểm tra nội bộ hoặc thông tin hoa hồng.
+- Ca Growth Ops dùng `riohub_creator_link` cho bằng chứng nguồn và đích, `product_image_review.offsite_use_permission` cho quyền ảnh. Giữ `affiliate_url` chưa xác minh độc lập theo schema marketing hiện có. File public của storefront là `studio-catalog.json`. Khóa Playground chỉ dùng trong RioHub để thử lô đã phê duyệt. Không đưa khóa vào repo hoặc Automation. Tiếp tục đồng bộ từ lịch hiện có. Chưa chuyển hướng 301 hay ghi nhận số click outbound.
+
+- [DELIZ AL69](https://nhistudio.onrender.com/cua-hang/san-pham-1733457601077151497/) · https://www.tiktok.com/t/ZSGFqjPYS/
+- [HTIQUE LA32](https://nhistudio.onrender.com/cua-hang/san-pham-1733605124644308843/) · https://www.tiktok.com/t/ZSGFsAqob/
+- [Raglan 5115](https://nhistudio.onrender.com/cua-hang/san-pham-1735005563217348251/) · https://www.tiktok.com/t/ZSGN5Tbtt/
+- [Lollaye S.02](https://nhistudio.onrender.com/cua-hang/san-pham-1736700384241288821/) · https://www.tiktok.com/t/ZSGFsjb3y/
+- [Sóc Nâu B700](https://nhistudio.onrender.com/cua-hang/san-pham-1736948603545159498/) · https://www.tiktok.com/t/ZSGFsYPF3/
+- [ND.ROSE NDS10](https://nhistudio.onrender.com/cua-hang/san-pham-1737198603251844196/) · https://www.tiktok.com/t/ZSGFsf3y1/
+- [Quinee đầm gấm](https://nhistudio.onrender.com/cua-hang/san-pham-1737253022294967707/) · https://www.tiktok.com/t/ZSGFsF2UY/
+- [LOLY STORE XY783](https://nhistudio.onrender.com/cua-hang/san-pham-1737273869090849904/) · https://www.tiktok.com/t/ZSGFs9nWt/
+- [Q3T set váy tim](https://nhistudio.onrender.com/cua-hang/san-pham-1737289758670882418/) · https://www.tiktok.com/t/ZSGFsYqnR/
+- [Bèo Béo V052](https://nhistudio.onrender.com/cua-hang/san-pham-1737418395297416335/) · https://www.tiktok.com/t/ZSGFq2U2j/

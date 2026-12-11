@@ -5,7 +5,7 @@
   "surface": "Showcase Products / Buy now",
   "product_count": 138,
   "verified_individual_links": 0,
-  "verification_notes": "Signed-in creator inventory, seven pages. Public short link reached a native app showcase route. Desktop row actions offered Hide, Edit and Remove. On product 1735005563217348251 the title showed a tooltip and Edit opened Product Images. No creator product affiliate URL was observed. Null means unverified. Video association was not tested. Follow-up: a creator product share URL was verified for product 1731775935398119150. Commission eligibility is unconfirmed. On 2026-12-11 two additional RioHub product links passed exact destination checks. Their tracking eligibility and settlement route are pending independently; affiliate_url remains null.",
+  "verification_notes": "Signed-in creator inventory, seven pages. Public short link reached a native app showcase route. Desktop row actions offered Hide, Edit and Remove. On product 1735005563217348251 the title showed a tooltip and Edit opened Product Images. No creator product affiliate URL was observed. Null means unverified. Video association was not tested. Follow-up: a creator product share URL was verified for product 1731775935398119150. Commission eligibility is unconfirmed. On 2026-12-11 two additional RioHub product links passed exact destination checks. Their tracking eligibility and settlement route are pending independently; affiliate_url remains null. Follow-up on 2026-12-11: ten standard RioHub product links under the active Creator were matched to the exact TikTok destinations, including seven newly generated. For automation, these are recorded under riohub_creator_link; verified_individual_links counts independently confirmed affiliate eligibility, not provider-generated link records. The read-only product API returned a main image and in-stock signal for 10/10. External publication rights for the photos remain unconfirmed.",
   "products": [
     {
       "product_id": "1730319781206133616",
@@ -230,16 +230,24 @@
         "url": "https://www.tiktok.com/t/ZSGN5Tbtt/",
         "creator": "@linhnhi.2k04",
         "sub_id": "linhnhi-5115",
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "destination_verified": true,
-        "source": "Signed-in RioHub generator with linhnhi.2k04 as the sole active default TikTok Shop connection; link appeared in history and TikTok opened exact product and seller.",
-        "payout_verified": false
+        "source": "Standard link in the authenticated RioHub Creator session. Cloud Browser verified exact TikTok Shop Product ID and seller.",
+        "payout_verified": false,
+        "commission_eligibility": "creator_generated_standard_product_link",
+        "settlement_route": "tiktok_per_riohub_standard_affiliate_documentation"
       },
       "showcase_audit": {
         "price": "59.900₫",
         "estimated_commission": "5.391₫",
         "stock": "In stock (46.6K)",
         "status": "Live"
+      },
+      "product_image_review": {
+        "date": "2026-12-11",
+        "provider": "RioHub Creator product API",
+        "main_image_returned": true,
+        "offsite_use_permission": "unconfirmed"
       }
     },
     {
@@ -258,10 +266,16 @@
         "creator": "@linhnhi.2k04",
         "date": "2026-12-11",
         "destination_verified": true,
-        "source": "Signed-in RioHub link history under the sole active default Creator; Cloud Browser opened the exact TikTok Shop Product ID and seller.",
-        "commission_eligibility": "not_confirmed_for_this_link",
-        "settlement_route": "unconfirmed",
+        "source": "Standard link in the authenticated RioHub Creator session. Cloud Browser verified exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "creator_generated_standard_product_link",
+        "settlement_route": "tiktok_per_riohub_standard_affiliate_documentation",
         "payout_verified": false
+      },
+      "product_image_review": {
+        "date": "2026-12-11",
+        "provider": "RioHub Creator product API",
+        "main_image_returned": true,
+        "offsite_use_permission": "unconfirmed"
       }
     },
     {
@@ -280,10 +294,16 @@
         "creator": "@linhnhi.2k04",
         "date": "2026-12-11",
         "destination_verified": true,
-        "source": "Signed-in RioHub link history under the sole active default Creator; Cloud Browser opened the exact TikTok Shop Product ID and seller.",
-        "commission_eligibility": "not_confirmed_for_this_link",
-        "settlement_route": "unconfirmed",
+        "source": "Standard link in the authenticated RioHub Creator session. Cloud Browser verified exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "creator_generated_standard_product_link",
+        "settlement_route": "tiktok_per_riohub_standard_affiliate_documentation",
         "payout_verified": false
+      },
+      "product_image_review": {
+        "date": "2026-12-11",
+        "provider": "RioHub Creator product API",
+        "main_image_returned": true,
+        "offsite_use_permission": "unconfirmed"
       }
     },
     {
@@ -632,6 +652,22 @@
         "estimated_commission": "29.900₫",
         "stock": "In stock (37)",
         "status": "Live"
+      },
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGFsf3y1/",
+        "creator": "@linhnhi.2k04",
+        "date": "2026-12-11",
+        "destination_verified": true,
+        "source": "Standard link in the authenticated RioHub Creator session. Cloud Browser verified exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "creator_generated_standard_product_link",
+        "settlement_route": "tiktok_per_riohub_standard_affiliate_documentation",
+        "payout_verified": false
+      },
+      "product_image_review": {
+        "date": "2026-12-11",
+        "provider": "RioHub Creator product API",
+        "main_image_returned": true,
+        "offsite_use_permission": "unconfirmed"
       }
     },
     {
@@ -680,6 +716,22 @@
         "estimated_commission": "31.000₫",
         "stock": "In stock (986)",
         "status": "Live"
+      },
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGFsjb3y/",
+        "creator": "@linhnhi.2k04",
+        "date": "2026-12-11",
+        "destination_verified": true,
+        "source": "Standard link in the authenticated RioHub Creator session. Cloud Browser verified exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "creator_generated_standard_product_link",
+        "settlement_route": "tiktok_per_riohub_standard_affiliate_documentation",
+        "payout_verified": false
+      },
+      "product_image_review": {
+        "date": "2026-12-11",
+        "provider": "RioHub Creator product API",
+        "main_image_returned": true,
+        "offsite_use_permission": "unconfirmed"
       }
     },
     {
@@ -740,6 +792,22 @@
         "estimated_commission": "57.000₫",
         "stock": "In stock (289)",
         "status": "Live"
+      },
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGFsF2UY/",
+        "creator": "@linhnhi.2k04",
+        "date": "2026-12-11",
+        "destination_verified": true,
+        "source": "Standard link in the authenticated RioHub Creator session. Cloud Browser verified exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "creator_generated_standard_product_link",
+        "settlement_route": "tiktok_per_riohub_standard_affiliate_documentation",
+        "payout_verified": false
+      },
+      "product_image_review": {
+        "date": "2026-12-11",
+        "provider": "RioHub Creator product API",
+        "main_image_returned": true,
+        "offsite_use_permission": "unconfirmed"
       }
     },
     {
@@ -848,6 +916,22 @@
         "estimated_commission": "34.694₫",
         "stock": "In stock (19.7K)",
         "status": "Live"
+      },
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGFsYPF3/",
+        "creator": "@linhnhi.2k04",
+        "date": "2026-12-11",
+        "destination_verified": true,
+        "source": "Standard link in the authenticated RioHub Creator session. Cloud Browser verified exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "creator_generated_standard_product_link",
+        "settlement_route": "tiktok_per_riohub_standard_affiliate_documentation",
+        "payout_verified": false
+      },
+      "product_image_review": {
+        "date": "2026-12-11",
+        "provider": "RioHub Creator product API",
+        "main_image_returned": true,
+        "offsite_use_permission": "unconfirmed"
       }
     },
     {
@@ -1148,6 +1232,22 @@
         "estimated_commission": "25.382₫",
         "stock": "In stock (643)",
         "status": "Live"
+      },
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGFsYqnR/",
+        "creator": "@linhnhi.2k04",
+        "date": "2026-12-11",
+        "destination_verified": true,
+        "source": "Standard link in the authenticated RioHub Creator session. Cloud Browser verified exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "creator_generated_standard_product_link",
+        "settlement_route": "tiktok_per_riohub_standard_affiliate_documentation",
+        "payout_verified": false
+      },
+      "product_image_review": {
+        "date": "2026-12-11",
+        "provider": "RioHub Creator product API",
+        "main_image_returned": true,
+        "offsite_use_permission": "unconfirmed"
       }
     },
     {
@@ -1314,6 +1414,22 @@
         "estimated_commission": "27.960₫",
         "stock": "In stock (403)",
         "status": "Live"
+      },
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGFs9nWt/",
+        "creator": "@linhnhi.2k04",
+        "date": "2026-12-11",
+        "destination_verified": true,
+        "source": "Standard link in the authenticated RioHub Creator session. Cloud Browser verified exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "creator_generated_standard_product_link",
+        "settlement_route": "tiktok_per_riohub_standard_affiliate_documentation",
+        "payout_verified": false
+      },
+      "product_image_review": {
+        "date": "2026-12-11",
+        "provider": "RioHub Creator product API",
+        "main_image_returned": true,
+        "offsite_use_permission": "unconfirmed"
       }
     },
     {
@@ -1518,6 +1634,22 @@
         "estimated_commission": "39.000₫",
         "stock": "In stock (99)",
         "status": "Live"
+      },
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGFsAqob/",
+        "creator": "@linhnhi.2k04",
+        "date": "2026-12-11",
+        "destination_verified": true,
+        "source": "Standard link in the authenticated RioHub Creator session. Cloud Browser verified exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "creator_generated_standard_product_link",
+        "settlement_route": "tiktok_per_riohub_standard_affiliate_documentation",
+        "payout_verified": false
+      },
+      "product_image_review": {
+        "date": "2026-12-11",
+        "provider": "RioHub Creator product API",
+        "main_image_returned": true,
+        "offsite_use_permission": "unconfirmed"
       }
     },
     {
@@ -1801,5 +1933,6 @@
       "estimated_commission_vnd": 24900,
       "qualification": "Preliminary shortlist by fashion keywords, in-stock Live status and absolute estimated commission. Demand and link eligibility still to verify."
     }
-  ]
+  ],
+  "creator_generated_product_links": 10
 }
