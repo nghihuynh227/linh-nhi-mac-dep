@@ -5,7 +5,7 @@
   "surface": "Showcase Products / Buy now",
   "product_count": 138,
   "verified_individual_links": 0,
-  "verification_notes": "Signed-in creator inventory, seven pages. Public short link reached a native app showcase route. Desktop row actions offered Hide, Edit and Remove. On product 1735005563217348251 the title showed a tooltip and Edit opened Product Images. No creator product affiliate URL was observed. Null means unverified. Video association was not tested. Follow-up: a creator product share URL was verified for product 1731775935398119150. Commission eligibility is unconfirmed.",
+  "verification_notes": "Signed-in creator inventory, seven pages. Public short link reached a native app showcase route. Desktop row actions offered Hide, Edit and Remove. On product 1735005563217348251 the title showed a tooltip and Edit opened Product Images. No creator product affiliate URL was observed. Null means unverified. Video association was not tested. Follow-up: a creator product share URL was verified for product 1731775935398119150. Commission eligibility is unconfirmed. On 2026-12-11 two additional RioHub product links passed exact destination checks. Their tracking eligibility and settlement route are pending independently; affiliate_url remains null.",
   "products": [
     {
       "product_id": "1730319781206133616",
@@ -252,6 +252,16 @@
         "estimated_commission": "26.200₫",
         "stock": "In stock (42)",
         "status": "Live"
+      },
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGFq2U2j/",
+        "creator": "@linhnhi.2k04",
+        "date": "2026-12-11",
+        "destination_verified": true,
+        "source": "Signed-in RioHub link history under the sole active default Creator; Cloud Browser opened the exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "not_confirmed_for_this_link",
+        "settlement_route": "unconfirmed",
+        "payout_verified": false
       }
     },
     {
@@ -264,6 +274,16 @@
         "estimated_commission": "33.200₫",
         "stock": "In stock (37K)",
         "status": "Live"
+      },
+      "riohub_creator_link": {
+        "url": "https://www.tiktok.com/t/ZSGFqjPYS/",
+        "creator": "@linhnhi.2k04",
+        "date": "2026-12-11",
+        "destination_verified": true,
+        "source": "Signed-in RioHub link history under the sole active default Creator; Cloud Browser opened the exact TikTok Shop Product ID and seller.",
+        "commission_eligibility": "not_confirmed_for_this_link",
+        "settlement_route": "unconfirmed",
+        "payout_verified": false
       }
     },
     {
