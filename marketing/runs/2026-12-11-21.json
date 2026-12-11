@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-11",
+  "slot": "21:00 ICT",
+  "status": "partial",
+  "sources": [
+    "https://riohub.vn/u/linhnhi.2k04",
+    "https://nhistudio.onrender.com/goi-y-mua-sam-cuoi-nam/",
+    "https://github.com/nghihuynh227/linh-nhi-mac-dep/blob/marketing-ops/marketing/revenue-urgent-2026-12-11.md"
+  ],
+  "done": [
+    "Reviewed state, operations, current showcase audit, urgent campaign and prior available slot.",
+    "Render confirmed production commit f6d6a3530e65ecd8f789259da49602a511f0ffe7 live.",
+    "Public bio and campaign page retrieval unavailable in current web environment; did not bypass restrictions.",
+    "No new publication, SKU addition, UI or SEO changes."
+  ],
+  "decision": "Retain existing production and creator links; campaign less than 48 hours old. Do not count technical checks as traffic.",
+  "blocker": "No authorized RioHub dashboard or creator browser action in current session; cannot refresh card destination, distinguish test clicks, reconcile orders by campaign identifiers or publish on an authorized external social channel.",
+  "next": "Reconcile both priority cards and campaign orders in existing authorized session when available; retain last verified link evidence without extending validity."
+}
