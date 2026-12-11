@@ -2,6 +2,7 @@
 import json
 import re
 from datetime import date, datetime, timedelta
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from shutil import copytree, rmtree
@@ -10,13 +11,15 @@ from zoneinfo import ZoneInfo
 from scripts.sync_studio_catalog import public_row
 
 SHOP = "/cua-hang/"
+ASSETS = Path(__file__).resolve().parent / "studio-assets"
+STYLE_VERSION = sha256((ASSETS / "studio.css").read_bytes()).hexdigest()[:10]
+SCRIPT_VERSION = sha256((ASSETS / "studio.js").read_bytes()).hexdigest()[:10]
 SHOWCASE = "https://vt.tiktok.com/ZS95GW4FkT9we-RwPFq/"
 SPOTLIGHT = ("1736642498967340286", "1733457601077151497", "1731775935398119150",
              "1735005563217348251", "1737418395297416335")
 
 CHANNEL = "https://www.tiktok.com/@linhnhi.2k04"
-DISCLOSURE = ("Giao dịch được thực hiện trên TikTok Shop. "
-              "Trang có liên kết tiếp thị.")
+DISCLOSURE = "This site contains affiliate links. Checkout takes place on TikTok Shop."
 SEASONAL = "/phoi-do-le-tet/"
 LOOKS = [
     ("01 · OCCASION", "Đầm hoa cho dịp đặc biệt", "Chọn màu túi để không lấn át phần hoa trên đầm.", "linh-nhi-cover.webp", "/dam-sinh-nhat-trang-phoi-tui-mau-gi/"),
@@ -85,7 +88,7 @@ def showcase_rows(verified):
 
 def showcase_link(sku=""):
     return (f'<a class="pill solid" href="{SHOWCASE}" rel="sponsored noopener noreferrer" '
-            f'target="_blank" data-outbound="showcase" data-product-id="{e(sku)}">Open TikTok Showcase</a>')
+            f'target="_blank" data-outbound="showcase" data-product-id="{e(sku)}">View Showcase</a>')
 
 
 def product_path(row):
@@ -115,16 +118,15 @@ def page(base, title, desc, path, body, picture="/studio/logo.svg", noindex=Fals
     return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {meta}{'<meta name="robots" content="noindex,follow">' if noindex else ''}
-<link rel="stylesheet" href="/studio/studio.css"><script src="/studio/studio.js" defer></script>
+<link rel="stylesheet" href="/studio/studio.css?v={STYLE_VERSION}"><script src="/studio/studio.js?v={SCRIPT_VERSION}" defer></script>
 </head><body><a class="skip" href="#content" lang="en">Skip to content</a>
-<div class="edition" lang="en">FASHION DISCOVERY <span> · </span> VIETNAM</div>
 <header class="mast"><div class="frame mast-inner">
 <a class="wordmark" href="/" aria-label="NHI STUDIO home" lang="en">NHI STUDIO<span>STYLE YOUR EVERYDAY</span></a>
-<nav aria-label="Main navigation" lang="en"><a href="/cua-hang/">Shop</a><a href="/lookbook/">Lookbook</a><a href="{SEASONAL}">Seasonal</a><a href="/da-luu/">Saved <small data-save-count>0</small></a></nav>
+<nav aria-label="Main navigation" lang="en"><a href="/cua-hang/">Shop</a><a href="/cua-hang/?category=Dresses">Dresses</a><a href="/lookbook/">Lookbook</a><a href="{SEASONAL}">Seasonal</a><a href="/da-luu/">Saved <small data-save-count>0</small></a></nav>
 </div></header><main id="content">{body}</main>
 <footer class="foot"><div class="frame foot-grid"><div><a class="wordmark" href="/" lang="en">NHI STUDIO<span>STYLE YOUR EVERYDAY</span></a><p>Gợi ý phối đồ và chọn trang phục phù hợp hơn cho mỗi ngày.</p></div>
 <div><a href="/cua-hang/" lang="en">Shop</a><a href="/lookbook/" lang="en">Lookbook</a><a href="{CHANNEL}" target="_blank" rel="noopener">TikTok @linhnhi.2k04</a></div>
-<div><strong lang="en">Affiliate disclosure</strong><p>{DISCLOSURE}</p><p><a href="/about/" lang="en">About</a> · <a href="/privacy/" lang="en">Privacy</a></p></div>
+<div><p lang="en">{DISCLOSURE}</p><p><a href="/about/" lang="en">About</a> · <a href="/privacy/" lang="en">Privacy</a></p></div>
 </div></footer></body></html>"""
 
 
@@ -178,7 +180,7 @@ def buy_link(row):
     return (
         f'<a class="pill solid" href="{e(url)}" rel="sponsored noopener noreferrer" target="_blank" '
         f'data-affiliate-verified="{e(row["verified_at"])}" data-outbound="affiliate" '
-        f'data-product-id="{e(row["id"])}" lang="en" hidden>View on TikTok Shop</a>'
+        f'data-product-id="{e(row["id"])}" lang="en" hidden>Shop on TikTok</a>'
     )
 
 
@@ -199,7 +201,7 @@ def product_cards(rows):
 
 
 def build_storefront(out, base, preview=False):
-    copytree("studio-assets", out / "studio", dirs_exist_ok=True)
+    copytree(ASSETS, out / "studio", dirs_exist_ok=True)
     rows = showcase_rows(catalog(out))
     mount = "/nhi-studio" if preview else ""
     shop_output = out / (mount + SHOP).strip("/")
@@ -220,17 +222,28 @@ def build_storefront(out, base, preview=False):
     heroimg = '/media/linh-nhi-cover.webp'
     guides = "".join(f'<a href="{href}"><span class="kicker" lang="en">{kind}</span><strong>{title}</strong><span class="arrow-ne" aria-hidden="true"></span></a>'
                      for kind, title, href in [*GUIDES, ("Seasonal", "Phối đồ dịp lễ Tết", SEASONAL)])
-    featured = (f'<div class="tiles">{product_cards(rows[:6])}</div>' if rows else
-                 '<p>Chưa có sản phẩm nào đủ dữ liệu và liên kết đã xác minh để giới thiệu. Bạn có thể xem phom từ lookbook và tham khảo cách chọn size trước.</p>')
-    home = f"""<section class="hero frame">
-<div class="hero-copy"><p class="kicker" lang="en">THE EVERYDAY EDIT · VOL. 01</p>
-<h1 lang="en">Style your<br><em>everyday.</em></h1><p>Chọn đồ theo dịp, xem phom qua clip thật và tìm cảm hứng từ những món bạn đã có.</p>
-<div class="actions"><a class="pill solid" href="/lookbook/" lang="en">View lookbook <span class="arrow-ne" aria-hidden="true"></span></a><a class="line" href="{SHOP}" lang="en">Explore the catalog</a></div></div>
-<figure class="hero-photo">{image(heroimg, 'Linh Nhi mặc đầm trắng ngà đính hoa hồng nhạt', 'width="720" height="1280" fetchpriority="high"')}
-<figcaption lang="en">LOOKBOOK / 01 <span>STYLE INSPIRATION</span></figcaption></figure></section>
-<section class="frame block" id="video-noi-bat"><div class="section-head"><div><p class="kicker" lang="en">THE LOOKBOOK</p><h2>Ba cách lên đồ</h2></div><a class="line" href="/lookbook/#video" lang="en">All videos</a></div><div class="tiles" id="video">{look_cards()}</div></section>
-<section class="frame block" id="featured"><div class="section-head"><div><p class="kicker" lang="en">THE STUDIO SHOP</p><h2>Chọn lọc từ TikTok Shop</h2></div><a class="line" href="{SHOP}" lang="en">Shop directory</a></div>{featured}</section>
-<section class="guide-band" id="style-guides"><div class="frame block"><p class="kicker" lang="en">THE FIT NOTES</p><h2>Chọn đồ theo cách bạn mặc</h2><div class="guide-grid">{guides}</div></div></section>"""
+    categories = "".join(
+        f'<a class="collection" href="{SHOP}?category={name}#catalog" data-category-link="{name}"><span>{name}</span>'
+        '<span class="arrow-ne" aria-hidden="true"></span></a>'
+        for name in ("Dresses", "Tops", "Sets")
+        if any(row["category"] == name for row in rows)
+    )
+    featured_rows = [row for row in rows if row["images"] and row.get("affiliate_url")][:6]
+    featured = (f'<section class="frame block" id="featured"><div class="section-head">'
+                f'<h2>Featured products</h2><a class="line" href="{SHOP}">Shop all</a></div>'
+                f'<div class="tiles">{product_cards(featured_rows)}</div></section>' if featured_rows else "")
+    home = f"""<section class="hero frame" lang="en">
+<div class="hero-copy">
+<h1>Style your<br><em>everyday.</em></h1>
+<p>Discover women’s fashion and outfit inspiration, curated by Linh Nhi.</p>
+<div class="actions"><a class="pill solid" href="{SHOP}">Shop the edit <span class="arrow-ne" aria-hidden="true"></span></a><a class="line" href="/lookbook/">View lookbook</a></div></div>
+<figure class="hero-photo">{image(heroimg, 'Linh Nhi wearing an ivory floral dress', 'width="720" height="1280" fetchpriority="high"')}</figure></section>
+<section class="frame block collection-block" lang="en" aria-labelledby="collections-title">
+<div class="section-head"><h2 id="collections-title">Shop by category</h2><a class="line" href="{SHOP}">View all</a></div>
+<div class="collections">{categories}</div></section>
+{featured}
+<section class="frame block lookbook-block" id="video-noi-bat"><div class="section-head" lang="en"><h2>Style inspiration</h2><a class="line" href="/lookbook/#video">View lookbook</a></div><div class="tiles" id="video">{look_cards()}</div></section>
+<section class="guide-band" id="style-guides"><div class="frame block"><h2 lang="en">Fit &amp; styling guides</h2><div class="guide-grid">{guides}</div></div></section>"""
     publish("/", "NHI STUDIO | Thời trang nữ và bí quyết phối đồ", "Khám phá lookbook của Linh Nhi, hướng dẫn chọn size và gợi ý phối đồ theo dịp.", home, heroimg)
     cats = "".join(f'<option value="{e(c)}">{e(c)}</option>' for c in sorted({r["category"] for r in rows}))
     controls = f"""<form class="filters" data-filters lang="en" hidden>
@@ -238,12 +251,14 @@ def build_storefront(out, base, preview=False):
 <label>Category<select name="category"><option value="">All categories</option>{cats}</select></label>
 <label>Sort by<select name="sort"><option value="">Studio picks</option><option value="latest">Latest checked</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
 </form>"""
-    grid = f'<div class="tiles" data-grid>{product_cards(rows)}</div>' if rows else ""
+    grid = f'<div class="tiles" id="catalog" data-grid>{product_cards(rows)}</div>' if rows else ""
     empty = """<div class="empty"><p class="kicker" lang="en">CURATION IN PROGRESS</p><h2>Danh mục đang được kiểm tra</h2>
 <p>Studio chỉ đăng sản phẩm khi nguồn hình ảnh và liên kết tiếp thị được xác minh. Trong lúc đó, bạn có thể xem các video phối đồ hoặc học cách so size.</p>
 <div class="actions"><a class="pill solid" href="/lookbook/" lang="en">View lookbook</a><a class="line" href="/#style-guides" lang="en">Read style guides</a></div></div>"""
-    shop = f"""<section class="frame listing"><p class="kicker" lang="en">THE SHOP DIRECTORY</p><h1 lang="en">Shop the edit.</h1><p>{DISCLOSURE}</p>
-<div class="actions">{showcase_link()}</div>
+    shop = f"""<section class="frame listing">
+<div class="shop-header" lang="en"><h1>Shop the edit.</h1>{showcase_link()}</div>
+<nav class="collections catalog-collections" aria-label="Shop categories" lang="en">
+<a href="{SHOP}#catalog" data-category-link="">All</a>{categories}</nav>
 {controls if rows else ''}<p data-count role="status" aria-live="polite" lang="en"></p>
 {grid or empty}</section>"""
     publish(SHOP, "Shop | NHI STUDIO", "Danh mục thời trang nữ tại NHI STUDIO.", shop, heroimg, noindex=not rows)
@@ -283,10 +298,10 @@ def build_storefront(out, base, preview=False):
         buy = buy_link(row)
         fallback = showcase_link(row["id"]) if not buy and row.get("shown_in_showcase") else ""
         route_note = "" if direct else (
-            f'<p>Tìm tên hoặc mã <strong>{row["id"]}</strong> trong Showcase của Linh Nhi. '
-            'Nút bên dưới mở trang trưng bày chung.</p>'
+            f'<p lang="en">Find product <strong>{row["id"]}</strong> in Linh Nhi’s Showcase. '
+            'The link below opens the full Showcase.</p>'
         )
-        gallery = f'<div class="gallery">{images}</div>' if images else ""
+        gallery = f'<div class="gallery" aria-label="Product photos">{images}</div>' if images else ""
         detail_class = "detail" if images else "text-detail"
         checked_at = row.get("showcase_date", row["verified_at"])
         product = f"""<article class="frame listing"><a class="line" href="{SHOP}" lang="en">Back to shop</a>
@@ -294,9 +309,9 @@ def build_storefront(out, base, preview=False):
 <p class="kicker">{e(row['category'])} · {e(row['shop'])}</p><h1>{e(row['title'])}</h1><p>{e(row['description'])}</p>
 {f'<p class="price">{p}</p><p>Giá tham khảo tại thời điểm ghi nhận. Xem giá hiện tại và tồn kho trên TikTok Shop.</p>' if p else ''}
 {review}{options}{fact_lines}<p lang="en">Catalog checked <time datetime="{checked_at}">{checked_at}</time></p>
-{route_note}<div class="actions">{buy}{fallback}
+{route_note}<div class="actions product-purchase">{buy}{fallback}
 <button type="button" data-save="{e(row['slug'])}" aria-pressed="false" lang="en" hidden>Save</button>
-<button type="button" data-share lang="en" hidden>Share</button><span aria-live="polite" data-share-result></span></div><p class="disclosure">{DISCLOSURE}</p></section></div></article>
+<button type="button" data-share lang="en" hidden>Share</button><span aria-live="polite" data-share-result></span></div><p class="disclosure" lang="en">{DISCLOSURE}</p></section></div></article>
 {related_section}{linked_data(base, row) if direct and not preview else ""}"""
         picture = row["images"][0]["src"] if row["images"] else "/studio/logo.svg"
         has_editorial = bool(row["description"])

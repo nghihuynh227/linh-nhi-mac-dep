@@ -9,3 +9,113 @@
 .product{min-width:0}
 .product:not(:has(.photo)){padding:1.1rem;border:1px solid var(--line);border-radius:.25rem}
 .text-detail{max-width:46rem;margin-top:1.5rem}
+
+@font-face {
+  font-family: "Studio Sans";
+  src: url("/fonts/NotoSans-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Studio Sans";
+  src: url("/fonts/NotoSans-Bold.woff") format("woff");
+  font-weight: 650 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Studio Serif";
+  src: url("/fonts/NotoSerif-Regular.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Studio Serif";
+  src: url("/fonts/NotoSerif-Italic.woff") format("woff");
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fcfaf7;
+  --sheet: #eee5dc;
+  --ink: #282321;
+  --line: #ded4ca;
+  --accent: #633d38;
+  --muted: #665953;
+}
+
+body { font-family: "Studio Sans", system-ui, sans-serif; }
+h1, h2, h3, .wordmark, .collection { font-family: "Studio Serif", Georgia, serif; }
+.mast { background: #fffdfb; }
+.mast-inner { min-height: 76px; }
+.mast nav a { padding-block: .5rem; font-size: .83rem; }
+.hero { grid-template-columns: 1fr 1fr; }
+.hero-copy { padding: clamp(29px, 5vw, 72px); }
+.hero-copy h1 { margin-top: 0; }
+.hero-photo { min-height: clamp(350px, 36vw, 485px); }
+.hero-photo img { object-position: center 9%; }
+.collection-block { padding-block: clamp(25px, 4vw, 53px); }
+.collections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.collection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .45rem;
+  min-height: 72px;
+  padding: clamp(.6rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  background: #fffdfb;
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+  text-decoration: none;
+}
+.collection:hover { background: var(--sheet); }
+.collection .arrow-ne { width: .47em; height: .47em; margin-right: .22em; }
+.collection .arrow-ne:before { width: .7em; top: .18em; left: -.07em; }
+.lookbook-block { padding-top: 1.35rem; }
+.shop-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.shop-header h1 { margin: 0; }
+.shop-header .pill { background: transparent; color: var(--ink); border-color: var(--line); }
+.shop-header .pill:hover { background: var(--sheet); }
+.catalog-collections { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin: 1.15rem 0; }
+.catalog-collections a {
+  min-height: 44px;
+  padding: .65rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffdfb;
+  font: 650 .86rem "Studio Sans", system-ui, sans-serif;
+  text-decoration: none;
+}
+.catalog-collections .arrow-ne { display: none; }
+.catalog-collections a:hover, .catalog-collections a[aria-current="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+#catalog { scroll-margin-top: 20px; }
+.product {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.product h3 { overflow-wrap: anywhere; font-size: clamp(.95rem, 1.45vw, 1.2rem); line-height: 1.35; }
+.product .actions { margin-top: auto; padding-top: .75rem; gap: .5rem; }
+.product button { margin-top: 0; }
+.product .pill { text-align: center; }
+.detail p + p, .text-detail p + p { margin-top: .65rem; }
+.gallery a:first-child { grid-column: 1/-1; }
+.gallery img:first-child { grid-column: auto; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr 1fr; }
+  .hero-copy { padding: clamp(12px, 4vw, 24px); }
+  .hero-copy h1 { font-size: clamp(1.85rem, 7.7vw, 3.4rem); }
+  .hero-copy > p:not(.kicker) { font-size: .8rem; }
+  .hero .actions { align-items: start; flex-direction: column; gap: .6rem; margin-top: .9rem; }
+  .hero .pill { font-size: .78rem; gap: .45rem; padding-inline: .6rem; }
+  .hero-photo { min-height: 245px; }
+  .hero-photo img { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-position: 48% 25%; }
+  .product .actions .pill, .product-purchase .pill { width: 100%; }
+  .tiles[data-grid] { gap: .55rem; }
+  .product:not(:has(.photo)) { padding: .69rem; }
+  .shop-header .pill { margin-block: .25rem; }
+}

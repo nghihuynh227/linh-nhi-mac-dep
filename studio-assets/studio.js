@@ -37,10 +37,18 @@
       if (!card.hidden) shown++;
       if (filters) grid.append(card);
     }
+    for (const link of document.querySelectorAll(".catalog-collections [data-category-link]")) {
+      if (link.dataset.categoryLink === category) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
     count.textContent = shown ? (shown === 1 ? "1 item" : shown + " items") :
       (savedPage ? "No saved products yet." : "No matching products.");
   }
   if (filters) {
+    const categoryParam = new URLSearchParams(location.search).get("category");
+    if (Array.from(filters.elements.category.options).some(option => option.value === categoryParam)) {
+      filters.elements.category.value = categoryParam;
+    }
     filters.hidden = false;
     filters.addEventListener("input", refresh);
     filters.addEventListener("submit", event => event.preventDefault());
@@ -76,7 +84,7 @@
       if (Number.isFinite(expires) && Date.now() < expires) return;
       if (event) event.preventDefault();
       const note = document.createElement("p");
-      note.textContent = "Liên kết đang chờ kiểm tra lại.";
+      note.textContent = "Product link is being checked.";
       link.replaceWith(note);
     };
     if (Number.isFinite(expires) && Date.now() < expires) link.hidden = false;
