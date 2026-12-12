@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-12",
+  "slot": "Work session",
+  "status": "partial",
+  "sources": [
+    "https://www.tiktok.com/@linhnhi.2k04/video/7718248597661207829",
+    "https://nhistudio.onrender.com/cua-hang/",
+    "https://github.com/nghihuynh227/linh-nhi-mac-dep/commit/a83f646f5d63d5feb37de65995d482209a189e1a"
+  ],
+  "done": [
+    "Published a revised sizing video with clean footage, AI and promotional labels. The earlier cut remains public because its visibility control was disabled on desktop.",
+    "Production catalog verified at 217 with 55 newly synced SKUs. RioHub confirmed 245 Showcase products, up by 56; one new SKU did not qualify for creator link generation."
+  ],
+  "blocker": "The profile bio was visible as text but a clickable profile website link had not been confirmed. Marketing attribution and fresh orders require authorized dashboards; test activity is excluded.",
+  "next": "Use the existing 17:00 KPI report to distinguish verified public work from unavailable click, order and commission metrics."
+}
