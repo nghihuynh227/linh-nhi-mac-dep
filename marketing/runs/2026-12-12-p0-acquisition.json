@@ -66,5 +66,42 @@
   "evidence_public": [
     "https://www.tiktok.com/@linhnhi.2k04/video/7718265891732851989",
     "https://www.tiktok.com/@linhnhi.2k04/video/7718248597661207829"
-  ]
+  ],
+  "market_intel_checks": {
+    "2026-12-12T17:00:00+07:00-market-intel": {
+      "status": "partial",
+      "observed_at": "2026-12-12T17:03:26+07:00",
+      "findings": [
+        {
+          "id": "1732118564684399723",
+          "type": "catalog_conflict",
+          "observation": "Priority CSV describes V03 as faux-fur A-line short skirt with lining, not lace; avoid lace hook until exact variant confirmed.",
+          "source": "https://github.com/nghihuynh227/linh-nhi-mac-dep/blob/marketing-ops/marketing/nhi-market-priority-2026-12-12.csv"
+        },
+        {
+          "id": "1729985492141705462",
+          "type": "editorial_intent_proxy",
+          "source": "https://thanhnien.vn/thoi-trang-tre/chan-vay-ngan-mua-cuoi-nam-thoat-khoi-loi-mon-dieu-da-185261211153431454.htm",
+          "date": "2026-12-12",
+          "test": "Chân váy mini đen đi cà phê Noel phối áo gì? Show two occasions and actual length; no fit claims."
+        },
+        {
+          "id": "1735250198189999211",
+          "type": "editorial_intent_proxy",
+          "source": "https://meily.vn/outfit-noel-nu",
+          "date": "2026-12-08",
+          "test": "Áo hai dây phối cardigan mỏng đi Noel Sài Gòn; distinguish hero SKU from styling item."
+        },
+        {
+          "id": "1733465756420900119",
+          "type": "commercial_keyword_proxy",
+          "source": "https://kitbuy.vn/%C3%A1o-babydoll-v%C3%A1y-ren",
+          "date": "2026-12-12",
+          "test": "Áo babydoll tay phồng phối chân váy gì? Show actual sleeve and neckline; no bundle implication."
+        }
+      ],
+      "limitations": "Editorial and shopping listings are not observed buyer demographics, search volume, exact SKU sales velocity or conversions. No new release or stock verification.",
+      "next": "Existing MA329 Work handoff remains first; correct V03 hook to A-line skirt pending variant evidence. No additional handoff."
+    }
+  }
 }
