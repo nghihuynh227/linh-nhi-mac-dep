@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-12",
+  "status": "published_verified",
+  "campaign": "babydoll",
+  "production_commit": "72f8490fcc6b24e61159ec66ae727cfeb5a72852",
+  "landing": "https://nhistudio.onrender.com/ao-babydoll-tay-phong-phoi-chan-vay-gi/",
+  "distribution": [
+    {
+      "channel": "RioHub",
+      "public_page": "https://riohub.vn/u/linhnhi.2k04",
+      "card": "Áo babydoll phối chân váy gì?",
+      "campaign_parameters": {
+        "utm_source": "riohub",
+        "utm_medium": "bio",
+        "utm_campaign": "babydoll"
+      },
+      "observed_card_clicks_at_release": 0
+    }
+  ],
+  "acceptance": "Five public product pages opened; each rendered purchase CTA with exact TikTok Product ID. No test redirect clicked. No new catalog products.",
+  "measurement": {
+    "bio_clicks": "Use card counter, distinguish from product clicks.",
+    "affiliate_clicks": null,
+    "orders": null,
+    "impressions": null,
+    "google_indexing": null
+  },
+  "next": "Find one organic owned or expressly permitted placement to send high-intent traffic. Only reuse a TikTok video with its exact current cart verified."
+}
