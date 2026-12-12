@@ -152,6 +152,36 @@
       ],
       "limitations": "No exact TikTok 7/30-day velocity, search volume, female audience metrics or new release verified.",
       "next": "Keep existing MA329 Work handoff; V03 secondary test only, no duplicate handoff or catalog expansion."
+    },
+    "2026-12-12T21:00:00+07:00-market-intel": {
+      "status": "partial",
+      "observed_at": "2026-12-12T21:00:05+07:00",
+      "findings": [
+        {
+          "id": "1734322298467354128",
+          "type": "cross_market_model_match",
+          "source": "https://www.shopeeanalytics.com/vn/shop/kimee-house-853183768",
+          "source_period": "December 2026 report",
+          "observation": "Same shop and KA832 model: 841 units/30 days, 168000 VND on Shopee. TikTok CSV 85751 lifetime units and 156000 VND are separate historical fields. No exact TikTok velocity.",
+          "test": "Compare collar, front tie and back construction using authorized exact variant imagery; buyer question: áo cổ tàu buộc nơ có ôm eo không? Avoid unsupported fit claims."
+        },
+        {
+          "id": "1734322298467354128",
+          "type": "buyer_review_proxy",
+          "source": "https://www.zimken.com/ao-kieu-nu-tay-phong-xinh-xan-co-tau-phoi-vat-ren-that-day-no-mua-he-kimee-ka832.html",
+          "source_date": "2026-08-21 displayed review dates",
+          "observation": "Third-party mirrored reviews mention waist fit, fabric thickness and back elastic. Generic description conflicts with title; review counts differ from other mirrors. Use only as question discovery, not verified ratings or product claims."
+        },
+        {
+          "id": "1729985492141705462",
+          "type": "cross_market_model_match",
+          "source": "https://metric.vn/ereport/chan-vay-ngan",
+          "source_period": "October 2026 report",
+          "observation": "Same shop tiemcuamay.1988 and V4 title; reported 4.8/4047 reviews, 70097 units, 138000 VND. Sales window not established in retrieved excerpt; do not interpret as 30-day velocity. Reinforces existing sizing angle, not new handoff."
+        }
+      ],
+      "limitations": "No verified audience demographics, search volume, current stock, exact TikTok sales velocity or release.",
+      "next": "Retain MA329 handoff; KA832 buyer-question angle available after release gates. No catalog expansion."
     }
   },
   "growth_ops_checks": {
