@@ -449,7 +449,8 @@ def product_detail(row, ready):
 </section></article></div>{others}'''
 
 
-def build_storefront(out, base, preview=False):
+def build_storefront(out, base, preview=False, guide_images=None):
+    import dress_guide as dresses
     copytree(ASSETS, out / "studio", dirs_exist_ok=True)
     verified = catalog(out)
     rows = showcase_rows(verified)
@@ -475,6 +476,10 @@ def build_storefront(out, base, preview=False):
     if not preview:
         guide_link = (f'<p><a class="see-all" href="{BABYDOLL_GUIDE}">'
                       f'Áo babydoll tay phồng phối chân váy gì? {icon("arrow")}</a></p>')
+        available = {row["id"]: row for row in ready if fresh(row["verified_at"], today_vn())}
+        choices = dresses.picks(available)
+        if choices:
+            guide_link = f'<p><a class="see-all" href="{dresses.PATH}">{dresses.TITLE} {icon("arrow")}</a></p>' + guide_link
     home = f'''{hero}{cat_section}<section class="frame section" id="san-pham">
 <div class="section-head"><h2>Khám phá sản phẩm</h2><a class="see-all" href="{SHOP}">Xem tất cả {icon("arrow")}</a></div>
 {holiday_link}{guide_link}
@@ -502,7 +507,13 @@ def build_storefront(out, base, preview=False):
     publish("/privacy/", "Quyền riêng tư | NHI STUDIO", "Cách trang sử dụng dữ liệu trình duyệt và liên kết bên ngoài.", privacy)
     indexed = []
     if not preview:
-        available = {row["id"]: row for row in ready if fresh(row["verified_at"], today_vn())}
+        if choices:
+            body = dresses.render(choices, product_path, image, price_markup, DISCLOSURE)
+            publish(dresses.PATH, dresses.TITLE + " | NHI STUDIO", dresses.DESC,
+                    body + item_list_data(base, choices, dresses.PATH), choices[0]["images"][0]["src"])
+            indexed.append(dresses.PATH)
+            if guide_images is not None:
+                guide_images[dresses.PATH] = [urljoin(base, r["images"][0]["src"]) for r in choices]
         guide_products = [
             {**available[sku], "title": title}
             for sku, title in BABYDOLL_PRODUCTS if sku in available

@@ -411,13 +411,18 @@ write(SEASONAL, "Phối đồ Noel, Tết Dương lịch và Tết 2027 | NHI ST
 {f'<section><h2>Khám phá món đồ cho dịp lễ</h2><p>Xem giá tham khảo và ảnh của từng mẫu trước khi mở TikTok Shop.</p><a href="{HOLIDAY_EDIT}">Xem đầm, áo và set đồ cuối năm</a></section>' if STUDIO else '<section><h2>Danh mục NHI STUDIO</h2><a href="https://nhistudio.onrender.com/cua-hang/">Khám phá sản phẩm từ Showcase</a></section>'}
 </div></article>""")
 urls.append(SEASONAL)
+guide_images = {}
 if STUDIO:
-    urls += ["/lookbook/", *build_storefront(OUT, BASE)]
+    (OUT / "ef78465a03bd4ce3bc840144563bd61e.txt").write_text("ef78465a03bd4ce3bc840144563bd61e", encoding="ascii")
+    urls += ["/lookbook/", *build_storefront(OUT, BASE, guide_images=guide_images)]
 else:
     build_storefront(OUT, BASE, preview=True)
 guide_image = f"<image:image><image:loc>{xml_escape(BASE + '/media/cach-do-ngang-nguc-ao-50-cm.png')}</image:loc></image:image>"
+def image_entries(path):
+    return "".join(f"<image:image><image:loc>{xml_escape(src)}</image:loc></image:image>" for src in guide_images.get(path, ()))
+
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + "".join(
-    f"<url><loc>{xml_escape(BASE + url)}</loc>{video_entries.get(url, '')}{guide_image if url == '/ao-thun/' else ''}</url>" for url in urls
+    f"<url><loc>{xml_escape(BASE + url)}</loc>{image_entries(url)}{video_entries.get(url, '')}{guide_image if url == '/ao-thun/' else ''}</url>" for url in urls
 ) + "</urlset>", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
 
