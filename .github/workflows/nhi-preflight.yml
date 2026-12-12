@@ -2,10 +2,11 @@ name: Nhi video preflight
 on:
   push:
     branches: [main, marketing-ops]
-    paths: ['.github/workflows/nhi-preflight.yml']
+    paths: ['.github/workflows/nhi-preflight.yml','ops/produce.py']
   workflow_dispatch:
   schedule:
-    - cron: '17 1,9,15 * * *'
+    - cron: '17 9,15 * * *'
+    - cron: '17 1 * * *'
 permissions:
   contents: read
 concurrency:
@@ -20,6 +21,11 @@ jobs:
         with:
           persist-credentials: false
           ref: nhi-studio-dev
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: editor
+          ref: ${{ github.sha }}
       - name: Check media and product evidence
         run: |
           set -eu
@@ -58,3 +64,12 @@ jobs:
                   with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print('- '+line,file=f)
           sys.exit(bool(errors))
           PY
+
+      - name: Render and decode new review cut without public upload
+        if: github.event_name != 'schedule' || github.event.schedule == '17 1 * * *'
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy python3-pil fonts-dejavu-core
+          /usr/bin/python3 editor/ops/produce.py dist/media/7691706191306607880.mp4 "$RUNNER_TEMP/nhi-review.mp4"
+          echo 'Rendered for private review only. No distribution or sales claimed.' >> "$GITHUB_STEP_SUMMARY"
