@@ -26,3 +26,12 @@ Use when an eligible buyer question or post needs distribution. Pick one high-in
 
 ## Performance Analyst
 Use a source timestamp, time window, cohort, numerator and denominator. Separate TikTok views, reach, retention, saves, shares, outbound clicks, orders and estimated/confirmed/paid commission. A zero requires actual observed coverage; stale, missing and suppressed values are unmeasured. CTR = applicable product clicks / eligible views; order conversion = attributed orders / clicks. Compare snapshots at similar maturity; limit causal claims with low sample counts. Keep metric details private. Feed one action and a retest into the next cycle. Example: current views and stale order data permit a reach baseline but no order or payout conclusion.
+
+## Market Intelligence
+Observe search intent, season and audience language before ranking. Group by occasion, budget and category. Use 7/30-day matched windows and timestamp the source. When only cumulative sales are available, annotate that limitation. Track a shortlist of 20 and five content priorities without delaying a validated release. Hand off observations and missing fields by Product ID.
+
+## Website & SEO
+Reuse the live store. Check a product on mobile for visible price, exact variant, carousel, internal links and TikTok CTA. Match Product snippet fields to visible verified data; omit uncertain ratings and inventory. Use Google Search Central guidance https://developers.google.com/search/docs/appearance/structured-data/product-snippet . For a real issue reproduce first, test targeted changes, deploy only through existing authorized service and verify public URL.
+
+## R&D & Automation Engineering
+Record a reproducible failure, isolate one change with a regression scenario and run it before release. Keep the personal Skill and scheduling copy in sync. Observe actual run outcomes and preserve the schedule. Persist only minimum public-safe checkpoints. Example: a quiet audio stream passes presence checks but fails decode/loudness QC; retain the failed case in test coverage.

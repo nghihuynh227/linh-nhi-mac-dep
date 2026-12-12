@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status": "partial",
+  "production_catalog_commit": "a83f646f5d63d5feb37de65995d482209a189e1a",
+  "market_rows": 394,
+  "matched_top39": 39,
+  "note": "Historical website_catalog_match is stale for ranks 1–39. Join current catalog on Product ID before adding. This is a content queue, not a fresh eligibility or recent sales ranking.",
+  "top20_review_ids": [
+    "1733465756420900119",
+    "1735653606951192402",
+    "1730106295954410074",
+    "1730273665462798418",
+    "1730370201819777437",
+    "1730708145066445202",
+    "1731025981454059694",
+    "1731289377924287141",
+    "1732106854767560082",
+    "1732118564684399723",
+    "1735250198189999211",
+    "1733051621429642409",
+    "1732875751810434940",
+    "1729985492141705462",
+    "1730710895054260826",
+    "1729899991902358071",
+    "1734322298467354128",
+    "1737719523250111960",
+    "1732249395843336483",
+    "1730535390148200731"
+  ],
+  "priority_review_ids": [
+    "1733465756420900119",
+    "1732118564684399723",
+    "1735250198189999211",
+    "1729985492141705462",
+    "1734322298467354128"
+  ],
+  "work": [
+    {
+      "product_id": "1733465756420900119",
+      "status": "product_page_live",
+      "url": "https://nhistudio.onrender.com/cua-hang/san-pham-1733465756420900119/",
+      "verified": "Five images, reference price 67620 VND and CTA targeting exact Product ID on page.",
+      "next": "Verify current Creator attribution, variant stock and asset rights in Work, then prepare one buyer-intent content test."
+    },
+    {
+      "product_id": "1735005563217348251",
+      "status": "blocked_for_video",
+      "next": "Use authorized original images or confirm same variant footage; check commercial music and audio."
+    }
+  ],
+  "validation": [
+    "Public lookbook contains audible audio",
+    "5115 cut has no audio track",
+    "Silent AAC, incorrect/spoofed product destination and stale evidence rejected"
+  ]
+}
