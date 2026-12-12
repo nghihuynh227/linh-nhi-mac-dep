@@ -102,6 +102,30 @@
       ],
       "limitations": "Editorial and shopping listings are not observed buyer demographics, search volume, exact SKU sales velocity or conversions. No new release or stock verification.",
       "next": "Existing MA329 Work handoff remains first; correct V03 hook to A-line skirt pending variant evidence. No additional handoff."
+    },
+    "2026-12-12T18:00:00+07:00-market-intel": {
+      "status": "partial",
+      "observed_at": "2026-12-12T17:56:36+07:00",
+      "findings": [
+        {
+          "id": "1729985492141705462",
+          "type": "purchase_question_proxy",
+          "source": "https://bazaarvietnam.vn/cach-phoi-do-voi-chan-vay-ngan/",
+          "source_date": "2021-05-02",
+          "observation": "Editorial addresses measuring skirt length before purchase; CSV explicitly warns V4 is very short. Evergreen purchase friction, not fresh trend or measured demand.",
+          "test": "Hook: Chân váy mini V4 dài bao nhiêu? Show verified size chart and waist-to-hem measurement; CTA check exact size before buying. Compare product-click rate against styling hook only after authorized release."
+        },
+        {
+          "id": "1734322298467354128",
+          "type": "styling_reference",
+          "source": "https://thanhnien.vn/thoi-trang-tre/muon-kieu-bien-tau-khi-nang-phoi-do-cung-ao-tay-phong-185260512094053845.htm",
+          "source_date": "2026-05-13",
+          "observation": "Puff-sleeve styling editorial shows skirt pairing and recognizable sleeve silhouette; not evidence of exact KA832 demand.",
+          "test": "Hook: Áo cổ tàu tay phồng phối chân váy gì khi đi hẹn? Show verified collar, bow and sleeve; distinguish styling pieces from hero SKU."
+        }
+      ],
+      "limitations": "No buyer demographics, search volume, exact SKU sales velocity, stock or release verified. No new product substitution justified.",
+      "next": "Retain existing MA329 Work handoff; V4 size-chart angle is a secondary content test, not a new Work handoff."
     }
   },
   "growth_ops_checks": {
