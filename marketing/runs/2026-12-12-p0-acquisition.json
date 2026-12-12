@@ -19,7 +19,15 @@
       "hook": "Áo babydoll tay phồng phối chân váy chữ A",
       "proof": "Demonstrate neckline and sleeve construction",
       "phase": "verify_before_publish",
-      "url": "https://nhistudio.onrender.com/cua-hang/san-pham-1733465756420900119/"
+      "url": "https://nhistudio.onrender.com/cua-hang/san-pham-1733465756420900119/",
+      "observed": {
+        "price_vnd": 67620,
+        "lifetime_units": 80166,
+        "product_rating": 4.7,
+        "ratings_reported": 7455,
+        "source": "https://riohub.vn/tiktok-shop-product-search",
+        "stock_by_variant": null
+      }
     },
     {
       "id": "1732118564684399723",
@@ -54,7 +62,7 @@
       "url": "https://nhistudio.onrender.com/cua-hang/san-pham-1734322298467354128/"
     }
   ],
-  "delivery_handoff": "MA329 first: observed exact product page and active Showcase membership. Confirm creator link and variant-level stock and commercial asset use; then make one product-specific shoppable post and confirm its visible cart. Benchmark only unique content actually observed. Do not count test views or clicks.",
+  "delivery_handoff": "MA329 first: confirm variant-level stock and licensed creative, verify creator attribution and post with exact cart. Exact product page, Showcase membership and current search listing observed. Bio has a website link in the page, but verification obscured the viewer-facing path. Benchmark only unique actually observed items and exclude test traffic.",
   "evidence_public": [
     "https://www.tiktok.com/@linhnhi.2k04/video/7718265891732851989",
     "https://www.tiktok.com/@linhnhi.2k04/video/7718248597661207829"
