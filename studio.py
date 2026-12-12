@@ -35,6 +35,14 @@ CHANNEL = "https://www.tiktok.com/@linhnhi.2k04"
 DISCLOSURE = "Trang có liên kết tiếp thị. Đặt hàng và thanh toán trên TikTok Shop."
 SEASONAL = "/phoi-do-le-tet/"
 HOLIDAY_EDIT = "/goi-y-mua-sam-cuoi-nam/"
+BABYDOLL_GUIDE = "/ao-babydoll-tay-phong-phoi-chan-vay-gi/"
+BABYDOLL_PRODUCTS = (
+    ("1733465756420900119", "Áo babydoll tay phồng MA329"),
+    ("1729985492141705462", "Chân váy mini trơn V4"),
+    ("1732118564684399723", "Chân váy chữ A DAZZI V03"),
+    ("1734322298467354128", "Áo tay phồng cổ tàu Kimee KA832"),
+    ("1735250198189999211", "Áo hai dây viền ren DAZZI A088"),
+)
 HOLIDAY_GROUPS = (
     ("Đầm đi tiệc Noel và tất niên", "Chọn theo dịp: váy chấm bi cho buổi gặp mặt, đầm gấm cho tiệc tối. Đo vòng eo và so chiều dài váy trước khi chọn cỡ.", "/video-vay-nu/",
      ("1736642498967340286", "1731775935398119150", "1737253022294967707", "1737418395297416335")),
@@ -463,15 +471,19 @@ def build_storefront(out, base, preview=False):
     categories = category_tiles(ready)
     cat_section = f'<section class="frame section categories"><h2>Mua theo danh mục</h2>{categories}</section>' if categories else ""
     holiday_link = f'<p><a class="see-all" href="{HOLIDAY_EDIT}">Đầm đi tiệc và set đồ cuối năm {icon("arrow")}</a></p>' if not preview else ""
+    guide_link = ""
+    if not preview:
+        guide_link = (f'<p><a class="see-all" href="{BABYDOLL_GUIDE}">'
+                      f'Áo babydoll tay phồng phối chân váy gì? {icon("arrow")}</a></p>')
     home = f'''{hero}{cat_section}<section class="frame section" id="san-pham">
 <div class="section-head"><h2>Khám phá sản phẩm</h2><a class="see-all" href="{SHOP}">Xem tất cả {icon("arrow")}</a></div>
-{holiday_link}
+{holiday_link}{guide_link}
 {collection_nav(ready)}{style_links(ready)}{catalog_grid(ready, "home")}
 </section>'''
     publish("/", "NHI STUDIO | Thời trang nữ và bí quyết phối đồ",
             "Khám phá đầm, áo và set đồ nữ do Linh Nhi tuyển chọn. Xem hình ảnh, giá và mua đúng sản phẩm trên TikTok Shop.", home)
     listing = f'''<section class="frame section listing" id="san-pham"><h1>Cửa hàng</h1>
-{category_tiles(ready)}{collection_nav(ready)}{catalog_grid(ready, "shop")}</section>'''
+{category_tiles(ready)}{guide_link}{collection_nav(ready)}{catalog_grid(ready, "shop")}</section>'''
     publish(SHOP, "Cửa hàng thời trang nữ | NHI STUDIO", "Tìm đầm, áo nữ và set đồ có ảnh, giá và liên kết mua trên TikTok Shop.",
             listing, noindex=not ready)
     saved = f'''<section class="frame section listing"><h1>Sản phẩm yêu thích</h1>
@@ -491,6 +503,32 @@ def build_storefront(out, base, preview=False):
     indexed = []
     if not preview:
         available = {row["id"]: row for row in ready if fresh(row["verified_at"], today_vn())}
+        guide_products = [
+            {**available[sku], "title": title}
+            for sku, title in BABYDOLL_PRODUCTS if sku in available
+        ]
+        guide_title = "Áo babydoll tay phồng phối chân váy gì?"
+        guide_desc = "Cách phối áo babydoll tay phồng với chân váy chữ A hoặc chân váy mini trơn, mẹo chọn chiều dài và các mẫu tham khảo."
+        guide_body = f'''<article class="frame section prose">
+<p><a href="{SHOP}">Cửa hàng</a> / Gợi ý phối đồ</p>
+<h1>{guide_title}</h1>
+<p>Nếu mặc áo babydoll có tay phồng và thân xòe, hãy thử chân váy chữ A ít chi tiết. Khi đứng thẳng, để gấu váy lộ dưới gấu áo. Khi ngồi, kiểm tra lại chiều dài trước khi chọn mẫu ngắn.</p>
+<h2>Đi cà phê: áo tay phồng và chân váy chữ A</h2>
+<p>Váy chữ A trơn hoặc có họa tiết nhỏ giúp cân bằng phần tay phồng. Phối giày búp bê và túi nhỏ. Nếu áo có nơ ở ngực, thử đeo túi bên hông để dây túi ít đè lên nơ.</p>
+<h2>Đi chơi: áo babydoll và chân váy mini trơn</h2>
+<p>Nếu áo có thân dài, đặt áo và váy đang mặc vừa cạnh nhau để ướm trước. Nếu phần váy lộ quá ít, chọn váy dài hơn một chút. Mang sneaker khi định đi bộ nhiều.</p>
+<h2>Đổi phong cách với cùng chân váy</h2>
+<p>Thử áo tay phồng cổ tàu nếu thích chi tiết nơ và ren, hoặc áo hai dây viền ren phối cardigan mỏng khi muốn phần vai gọn hơn. Các món được bán riêng.</p>
+<h2>Kiểm tra trước khi đặt</h2>
+<p>Đo vòng eo tại vị trí cạp váy và so chiều dài với một chiếc váy bạn đang mặc vừa. Xem ảnh đúng màu, bảng size, giá và tồn kho ngay trên TikTok Shop.</p>
+<p>{DISCLOSURE}</p></article>'''
+        if guide_products:
+            guide_body += (f'<section class="frame section"><h2>Các mẫu để bạn đối chiếu</h2>'
+                           f'{catalog_grid(guide_products, "related")}</section>')
+            guide_body += item_list_data(base, guide_products, BABYDOLL_GUIDE)
+        publish(BABYDOLL_GUIDE, guide_title + " | NHI STUDIO", guide_desc, guide_body,
+                guide_products[0]["images"][0]["src"] if guide_products else HERO)
+        indexed.append(BABYDOLL_GUIDE)
         holiday_groups = []
         holiday_items = []
         for label, tip, clip, ids in HOLIDAY_GROUPS:
@@ -532,6 +570,8 @@ def build_storefront(out, base, preview=False):
         should_index = bool(row.get("affiliate_url") or row["description"])
         picture = row["images"][0]["src"] if row["images"] else "/studio/logo.svg"
         body = product_detail(row, ready)
+        if not preview and any(row["id"] == sku for sku, _ in BABYDOLL_PRODUCTS):
+            body += f'<aside class="frame section" aria-label="Gợi ý phối đồ">{guide_link}</aside>'
         if row.get("affiliate_url") and not preview:
             body += linked_data(base, row)
         publish(path, row["title"] + " | NHI STUDIO", row["description"] or row["title"],
