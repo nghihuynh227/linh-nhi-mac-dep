@@ -103,5 +103,16 @@
       "limitations": "Editorial and shopping listings are not observed buyer demographics, search volume, exact SKU sales velocity or conversions. No new release or stock verification.",
       "next": "Existing MA329 Work handoff remains first; correct V03 hook to A-line skirt pending variant evidence. No additional handoff."
     }
+  },
+  "growth_ops_checks": {
+    "2026-12-12T17:40:00+07:00-growth-ops": {
+      "status": "partial",
+      "production_commit": "72f8490fcc6b24e61159ec66ae727cfeb5a72852",
+      "production_status": "live",
+      "source": "https://github.com/nghihuynh227/linh-nhi-mac-dep/blob/72f8490fcc6b24e61159ec66ae727cfeb5a72852/studio-catalog.json",
+      "findings": "All five P0 IDs present in deployed 217-row catalog, five image references each, positive price, recorded creator_batch_generated and TikTok channel, URL contains exact ID, verified date 2026-12-12. Source purchase and JS expiry gate permit current dates. V03 catalog confirms faux-fur A-line, not lace. Public landing retrieval unavailable for all five; not evidence of HTTP failure. No redirect clicked or release verified.",
+      "decision": "No reproducible conversion defect or eligible new batch; no deploy. Retain existing MA329 Work handoff, no duplicate.",
+      "next": "Work verify MA329 viewer-facing landing/cart, exact variant, rights and creator destination before release."
+    }
   }
 }
