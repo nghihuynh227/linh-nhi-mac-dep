@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-12",
+  "status": "partial",
+  "window_ict": [
+    "2026-12-12T16:50:00+07:00",
+    "2026-12-13T16:50:00+07:00"
+  ],
+  "allocation": {
+    "acquisition": 50,
+    "content": 30,
+    "products": 10,
+    "site_and_skills": 10
+  },
+  "baseline_note": "Account metrics are private. Consult TikTok Studio and RioHub with Work access. Report public release versus review/draft and freshness of orders.",
+  "priorities": [
+    {
+      "id": "1733465756420900119",
+      "name": "MA329",
+      "hook": "Áo babydoll tay phồng phối chân váy chữ A",
+      "proof": "Demonstrate neckline and sleeve construction",
+      "phase": "verify_before_publish",
+      "url": "https://nhistudio.onrender.com/cua-hang/san-pham-1733465756420900119/"
+    },
+    {
+      "id": "1732118564684399723",
+      "name": "DAZZI V03",
+      "hook": "Chân váy ren đi cà phê phối áo gì?",
+      "proof": "Show silhouette and actual variant detail",
+      "phase": "verify_before_publish",
+      "url": "https://nhistudio.onrender.com/cua-hang/san-pham-1732118564684399723/"
+    },
+    {
+      "id": "1735250198189999211",
+      "name": "DAZZI A088",
+      "hook": "Áo hai dây viền ren phối cardigan",
+      "proof": "Show neckline and layering",
+      "phase": "verify_before_publish",
+      "url": "https://nhistudio.onrender.com/cua-hang/san-pham-1735250198189999211/"
+    },
+    {
+      "id": "1729985492141705462",
+      "name": "Mini skirt V4",
+      "hook": "Chân váy mini đen phối hai dịp",
+      "proof": "Show length on a verified sample; avoid unsupported fit claims",
+      "phase": "verify_before_publish",
+      "url": "https://nhistudio.onrender.com/cua-hang/san-pham-1729985492141705462/"
+    },
+    {
+      "id": "1734322298467354128",
+      "name": "Kimee KA832",
+      "hook": "Áo tay phồng cổ tàu phối đi hẹn",
+      "proof": "Show bow and lace from authorized source",
+      "phase": "verify_before_publish",
+      "url": "https://nhistudio.onrender.com/cua-hang/san-pham-1734322298467354128/"
+    }
+  ],
+  "delivery_handoff": "MA329 first: observed exact product page and active Showcase membership. Confirm creator link and variant-level stock and commercial asset use; then make one product-specific shoppable post and confirm its visible cart. Benchmark only unique content actually observed. Do not count test views or clicks.",
+  "evidence_public": [
+    "https://www.tiktok.com/@linhnhi.2k04/video/7718265891732851989",
+    "https://www.tiktok.com/@linhnhi.2k04/video/7718248597661207829"
+  ]
+}
