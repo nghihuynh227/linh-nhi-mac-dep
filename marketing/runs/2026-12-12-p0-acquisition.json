@@ -126,6 +126,32 @@
       ],
       "limitations": "No buyer demographics, search volume, exact SKU sales velocity, stock or release verified. No new product substitution justified.",
       "next": "Retain existing MA329 Work handoff; V4 size-chart angle is a secondary content test, not a new Work handoff."
+    },
+    "2026-12-12T19:00:00+07:00-market-intel": {
+      "status": "partial",
+      "observed_at": "2026-12-12T19:03:32+07:00",
+      "findings": [
+        {
+          "ids": [
+            "1732118564684399723",
+            "1735250198189999211"
+          ],
+          "type": "cross_market_model_match",
+          "source": "https://www.shopeeanalytics.com/vn/shop/dazzi-brand-852388548",
+          "source_period": "December 2026 report; comparison from 09/11",
+          "observation": "Third-party Shopee report matches DAZZI model names V03 and A088, not TikTok listing IDs. V03 4,219 units/30d, reported increase 2,388; A088 671 units/30d. Shopee prices 95,000 and 89,900 VND respectively. Not TikTok velocity, stock or verified buyer demographics.",
+          "decision": "V03 is the stronger secondary content candidate after MA329, pending variant and release checks. Hook: Chân váy chữ A lông thỏ có lót trong: xem khóa sau và dáng váy trước khi chọn size. Do not claim actual rabbit fur or lace."
+        },
+        {
+          "id": "1733465756420900119",
+          "type": "purchase_question_proxy",
+          "source": "https://taphoanhonho.vn/ao-babydoll-tay-bong-dang-xoe-co-che-bung-khong/",
+          "observation": "Public article addresses garment proportions and petite fit; not measured search demand.",
+          "test": "Áo babydoll tay phồng cho nàng nhỏ nhắn: xem chiều dài áo và phối chân váy cạp cao. Show verified measurements only; no guaranteed fit."
+        }
+      ],
+      "limitations": "No exact TikTok 7/30-day velocity, search volume, female audience metrics or new release verified.",
+      "next": "Keep existing MA329 Work handoff; V03 secondary test only, no duplicate handoff or catalog expansion."
     }
   },
   "growth_ops_checks": {
