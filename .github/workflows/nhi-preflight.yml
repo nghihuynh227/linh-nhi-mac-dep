@@ -1,0 +1,60 @@
+name: Nhi video preflight
+on:
+  push:
+    branches: [main, marketing-ops]
+    paths: ['.github/workflows/nhi-preflight.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1,9,15 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: nhi-preflight
+  cancel-in-progress: false
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: nhi-studio-dev
+      - name: Check media and product evidence
+        run: |
+          set -eu
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 - . <<'PY'
+          import json, hashlib, subprocess, pathlib, re, sys, os
+          from datetime import date,datetime,timezone,timedelta
+          root=pathlib.Path(sys.argv[1])
+          today=datetime.now(timezone(timedelta(hours=7))).date()
+          catalog={p['id']:p for p in json.loads((root/'studio-catalog.json').read_text())['products']}
+          queue=[('7691706191306607880','1732160116215482094'),('7684542321530096917','1737380492187240274'),('7684993639185141012','1737280958503552290')]
+          def check(vid,pid):
+              row=catalog.get(pid)
+              if not row:return 'catalog_missing'
+              flags=[]
+              if row.get('attribution_channel')!='tiktok' or not row.get('affiliate_url','').startswith('https://www.tiktok.com/view/product/'+pid+'?'): flags.append('verify_destination')
+              if not 0<=(today-date.fromisoformat(row['verified_at'])).days<7:flags.append('refresh_needed')
+              src=root/'dist/media'/(vid+'.mp4')
+              if not src.is_file():return ','.join(flags+['source_missing'])
+              sha=hashlib.sha256(src.read_bytes()).hexdigest()
+              if vid=='7691706191306607880' and sha!='bb84a3449d2e6f61aee68b59dd1e8f7415c3b3b7f0aee91166f4ed3c3b9326e8':flags.append('source_changed')
+              d=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(src)],timeout=15))
+              v=next(s for s in d['streams'] if s['codec_type']=='video')
+              if v['width']*16!=v['height']*9:flags.append('aspect')
+              out=subprocess.run(['ffmpeg','-nostdin','-xerror','-i',str(src),'-af','volumedetect','-f','null','-'],capture_output=True,text=True,timeout=80,check=True)
+              m=re.search(r'mean_volume: (-?[0-9.]+) dB',out.stderr)
+              if not m or float(m[1]) < -45:flags.append('audio_review')
+              return ','.join(flags+[str(v['width'])+'x'+str(v['height']),str(round(float(v['duration']),2))+'s','mean '+(m[1] if m else '?')+' dB','review_music_variant_cart_consent'])
+          errors=0
+          for vid,pid in queue:
+              try: state=check(vid,pid)
+              except Exception as ex:state=type(ex).__name__;errors+=1
+              line=vid+' / '+pid+' / '+state+' / NOT PUBLISHED'
+              print(line)
+              if os.getenv('GITHUB_STEP_SUMMARY'):
+                  with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print('- '+line,file=f)
+          sys.exit(bool(errors))
+          PY
