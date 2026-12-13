@@ -1,0 +1,21 @@
+{
+  "channel": "@linhnhi.2k04",
+  "references": [
+    {
+      "handle": "@thien.kim_2k2",
+      "profile": "https://www.tiktok.com/@thien.kim_2k2",
+      "priority": 1,
+      "source": "owner_recommendation",
+      "last_attempt_utc": "2026-12-13",
+      "access": "verification_required",
+      "sales_rank": null,
+      "verified_videos": []
+    }
+  ],
+  "comparison_fields": ["video_url", "observed_at", "first_two_seconds", "first_product_frame_seconds", "fit_or_size_evidence", "shot_count", "duration_seconds", "cta", "product_id", "public_views", "attributed_orders", "orders_source", "measurement_window"],
+  "rules": [
+    "Chỉ ghi đặc điểm từ video đã xem. Giữ null khi thiếu dữ liệu.",
+    "Chỉ so thứ hạng nếu cùng thị trường, ngành hàng, kỳ đo và chỉ số.",
+    "Tách lượt xem khỏi đơn hàng. Không sao chép hình ảnh, giọng nói hay nhạc của kênh tham chiếu."
+  ]
+}
