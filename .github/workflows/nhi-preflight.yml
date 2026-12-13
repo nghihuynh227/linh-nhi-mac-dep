@@ -26,6 +26,25 @@ jobs:
           persist-credentials: false
           path: editor
           ref: ${{ github.sha }}
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: market
+          ref: marketing-ops
+          sparse-checkout: marketing
+      - name: Match current catalog with latest market snapshot
+        run: |
+          set -eu
+          snapshot=$(find market/marketing -maxdepth 1 -name 'nhi-market-priority-????-??-??.csv' | sort | tail -1)
+          test -f "$snapshot"
+          python3 editor/ops/campaign.py . "$snapshot" "$RUNNER_TEMP/picks" --rank-only
+          python3 - "$RUNNER_TEMP/picks/queue.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          queue = json.load(open(sys.argv[1]))
+          print('Candidates requiring live verification:', len(queue['candidates']))
+          for row in queue['candidates'][:5]:
+              print('-', row['product_id'])
+          PY
       - name: Check media and product evidence
         run: |
           set -eu
@@ -58,6 +77,11 @@ jobs:
           for vid,pid in queue:
               try: state=check(vid,pid)
               except Exception as ex:state=type(ex).__name__;errors+=1
+              if any(flag in state.split(',') for flag in (
+                  'source_missing','source_changed','catalog_missing','verify_destination',
+                  'refresh_needed','aspect','audio_review')):
+                  errors+=1
+                  print('::error::Blocked media or catalog check for '+pid)
               line=vid+' / '+pid+' / '+state+' / NOT PUBLISHED'
               print(line)
               if os.getenv('GITHUB_STEP_SUMMARY'):
@@ -65,11 +89,38 @@ jobs:
           sys.exit(bool(errors))
           PY
 
-      - name: Render and decode new review cut without public upload
-        if: github.event_name != 'schedule' || github.event.schedule == '17 1 * * *'
+  private-review:
+    if: github.event_name == 'workflow_dispatch' && github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: nhi-studio-dev
+          path: source
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: marketing-ops
+          path: market
+          sparse-checkout: marketing
+      - name: Build draft without posting
         run: |
           set -eu
           sudo apt-get update -qq
-          sudo apt-get install -y python3-numpy python3-pil fonts-dejavu-core
-          /usr/bin/python3 editor/ops/produce.py dist/media/7691706191306607880.mp4 "$RUNNER_TEMP/nhi-review.mp4"
-          echo 'Rendered for private review only. No distribution or sales claimed.' >> "$GITHUB_STEP_SUMMARY"
+          sudo apt-get install -y ffmpeg python3-numpy python3-pil fonts-dejavu-core
+          snapshot=$(find market/marketing -maxdepth 1 -name 'nhi-market-priority-????-??-??.csv' | sort | tail -1)
+          /usr/bin/python3 ops/campaign.py source "$snapshot" "$RUNNER_TEMP/review" || {
+            test "$?" = 2 && test -s "$RUNNER_TEMP/review/review.json" || exit 1
+            echo '::warning::Release blocked. Private review only.'
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: private-review
+          path: ${{ runner.temp }}/review/
+          if-no-files-found: error
+          retention-days: 1
