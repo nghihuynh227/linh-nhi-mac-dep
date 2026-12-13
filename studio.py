@@ -380,17 +380,18 @@ def gallery(row):
 
 def purchase(row):
     url = row.get("affiliate_url")
-    if url and fresh(row["verified_at"], today_vn()):
-        return (f'<div class="purchase"><a class="button buy" href="{e(url)}" target="_blank" '
-                f'rel="sponsored noopener noreferrer" data-affiliate-verified="{e(row["verified_at"])}" '
-                f'data-outbound="affiliate" data-product-id="{e(row["id"])}" hidden>'
-                f'{icon("shop")} Mua ngay trên TikTok<span class="buy-price">{money(row.get("price_vnd"))}</span>{icon("expand")}</a>'
-                f'<a class="button buy" href="{SHOWCASE}" data-buy-fallback hidden target="_blank" rel="sponsored noopener noreferrer">Xem gian hàng TikTok</a>'
-                '<noscript><p>Bật JavaScript để kiểm tra liên kết mua hàng.</p></noscript></div>')
-    if row.get("shown_in_showcase"):
-        return (f'<div class="purchase"><a class="button buy" href="{SHOWCASE}" target="_blank" '
-                f'rel="sponsored noopener noreferrer" data-outbound="showcase">{icon("shop")} Xem gian hàng TikTok</a></div>')
-    return ""
+    active = url and fresh(row["verified_at"], today_vn())
+    direct = ""
+    if active:
+        direct = (f'<a class="button buy" href="{e(url)}" target="_blank" '
+                  f'rel="sponsored noopener noreferrer" data-affiliate-verified="{e(row["verified_at"])}" '
+                  f'data-outbound="affiliate" data-product-id="{e(row["id"])}" hidden>'
+                  f'{icon("shop")} Mua ngay trên TikTok<span class="buy-price">{money(row.get("price_vnd"))}</span>{icon("expand")}</a>')
+    fallback = (f'<div data-buy-fallback><p>Chưa xác minh được liên kết mua mẫu này.</p>'
+                f'<a class="button buy" href="{SHOWCASE}" target="_blank" '
+                f'rel="sponsored noopener noreferrer" data-outbound="showcase">{icon("shop")} Khám phá gian hàng TikTok</a>'
+                f'<p><a href="{e(category_path(row))}">Xem thêm trong mục {e(category_name(row))}</a></p></div>')
+    return f'<div class="purchase">{direct}{fallback}</div>'
 
 
 def product_sizes(row):
@@ -437,7 +438,7 @@ def product_detail(row, ready):
     others = f'<section class="frame section related"><h2>Sản phẩm tương tự</h2><div class="product-grid">{product_cards(related)}</div></section>' if related else ""
     return f'''<div class="frame"><nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span>
 <a href="{category_path(row)}">{e(category_name(row))}</a><span aria-hidden="true">/</span><span>{e(row["name"])}</span></nav>
-<article class="pdp-grid{' text-detail' if not row["images"] else ""}" data-detail-slug="{e(row["slug"])}">{gallery(row)}
+<article class="pdp-grid{' text-detail' if not row["images"] else ""}" data-detail-slug="{e(row["slug"])}" data-product-id="{e(row["id"])}">{gallery(row)}
 <section class="pdp-info"><p class="pdp-shop">{e(row["shop"])}</p><h1>{e(row["name"])}</h1>
 {product_meta(row, review_link=True)}{price_markup(row)}
 {"<p class='price-note'>Giá tham khảo, xem giá hiện tại khi mua.</p>" if row.get("price_vnd") else ""}

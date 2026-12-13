@@ -278,7 +278,10 @@
       script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
       document.head.append(script);
       trackEvent("page_view");
-      if (detail) trackEvent("view_item", { items: [{ item_id: detail.dataset.detailSlug }] });
+      if (detail?.dataset.productId) {
+        const item_id = detail.dataset.productId;
+        trackEvent("view_item", { item_id, items: [{ item_id }] });
+      }
     }
     try {
       const allowed = localStorage.getItem(consentKey) === "yes";
@@ -299,19 +302,21 @@
     const until = Date.parse(link.dataset.affiliateVerified + "T00:00:00+07:00") + 7 * 86400000;
     const fallback = link.parentElement.querySelector("[data-buy-fallback]");
     function refreshLink() {
-      const active = Number.isFinite(until) && Date.now() < until;
+      const now = Date.now();
+      const active = now >= until - 7 * 86400000 && now < until;
       link.hidden = !active;
       if (fallback) fallback.hidden = active;
       return active;
     }
-    refreshLink();
+    if (refreshLink()) setTimeout(refreshLink, Math.max(0, until - Date.now()) + 1);
+    window.addEventListener("pageshow", refreshLink);
     window.addEventListener("focus", refreshLink);
     link.addEventListener("click", event => {
       if (!refreshLink()) {
         event.preventDefault();
         return;
       }
-      trackEvent("affiliate_click", { item_id: link.dataset.productId });
+      trackEvent("affiliate_click", { item_id: link.dataset.productId, items: [{ item_id: link.dataset.productId }] });
     });
   }
 })();
